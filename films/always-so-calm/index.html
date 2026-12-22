@@ -21,7 +21,9 @@
   <meta property="og:image:alt" content="A red-eyed shadow towers behind an office worker.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="../../fonts/BebasNeue_400Regular.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="../film.css?v=1">
+  <link rel="stylesheet" href="../film.css?v=2">
+  <link rel="stylesheet" href="../../wallpapers/walls.css?v=1">
+  <script defer src="../../wallpapers/walls.js?v=1"></script>
   <script defer src="../film.js?v=1"></script>
 </head>
 <body style="--tint:255,120,115">
@@ -53,8 +55,33 @@
         <span id="notice" role="status"></span>
       </div>
       <nav aria-label="Explore this film">
-        <a href="#character">Character</a><a href="#sound">Sound</a><a href="#poster">Poster</a>
+        <a href="#wallpaper">Wallpaper</a><a href="#character">Character</a><a href="#sound">Sound</a><a href="#poster">Poster</a>
       </nav>
+    </section>
+    <section class="wall-set wall-solo" id="wallpaper" aria-label="Phone wallpaper">
+      <article class="wall-item" data-id="always-so-calm" data-title="Last Train Home" data-alt="A horned shadow stares out of the window behind a tired subway passenger." data-quote="You heard “of course.” I swallowed the rest.">
+      <a class="wall-open" href="../../wallpapers/always-so-calm-quote.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open Last Train Home with quote at full size">
+        <img src="../../wallpapers/preview/always-so-calm-quote.webp" alt="A horned shadow stares out of the window behind a tired subway passenger. You heard “of course.” I swallowed the rest." width="450" height="1000" loading="lazy" decoding="async">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg>
+      </a>
+      <div class="wall-details">
+        <span class="label">Phone wallpaper</span>
+        <h2>Last Train Home</h2>
+        <p>1440 × 3200 · JPG</p>
+        <div class="wall-switch" role="group" aria-label="Wallpaper style" hidden>
+      <button type="button" data-style="quote" aria-pressed="true">With quote</button>
+      <button type="button" data-style="clean" aria-pressed="false">No text</button>
+    </div>
+        <div class="wall-actions">
+          <a class="wall-save" href="../../wallpapers/always-so-calm-quote.jpg" download="Still-Here-always-so-calm-quote.jpg" aria-label="Download Last Train Home with quote"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save JPG</a>
+          <button type="button" class="wall-share" hidden aria-label="Share Last Train Home with quote as an image" title="Share image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg></button>
+        </div>
+        <noscript><a class="wall-plain" href="../../wallpapers/always-so-calm.jpg" download="Still-Here-always-so-calm.jpg">Save without text</a></noscript>
+        <span class="wall-notice" role="status"></span>
+        <p class="wall-note">Tap a wallpaper for the full-size image. Press and hold it to save to Photos.</p>
+        <a class="action" href="../../wallpapers/">All wallpapers <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </article>
     </section>
     <section class="portrait" id="character" aria-labelledby="name">
       <a href="../../#meet/quiet-one" class="picture" aria-label="View portrait of The Quiet One">
@@ -67,15 +94,6 @@
         <a class="action" href="../../#meet/quiet-one">View portrait <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
       </div>
     </section>
-    <a class="book" href="../../of-course/">
-      <img src="../../library/of-course/cover.webp" alt="" loading="lazy" width="1200" height="800">
-      <div>
-        <span class="label">Graphic novel · 36 frames</span>
-        <h2>Of Course</h2>
-        <p>My little brother had his first show. I had one small part to play from the front row.</p>
-        <strong class="action">Read the story <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></strong>
-      </div>
-    </a>
     <div class="extras">
       <section id="sound" aria-labelledby="sound-title">
         <span class="label">Sound</span>

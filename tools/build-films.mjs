@@ -1,12 +1,13 @@
 // Run node tools/build-films.mjs after changing the home shelf or collection.
 // Each permalink works on GitHub Pages even without JavaScript.
+import { buildWalls } from './wallpapers.mjs';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { strict as assert } from 'node:assert';
 import { fileURLToPath } from 'node:url';
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 globalThis.window = {};
 await import('../collection.js');
-const { characters, stories, art } = window.stillCollection;
+const { characters, art } = window.stillCollection;
 const home = readFileSync('index.html', 'utf8');
 const root = home.match(/<link rel="canonical" href="([^"]+)"/)[1];
 const support = home.match(/<a data-support [^>]*href="([^"]+)"/)[1];
@@ -40,20 +41,7 @@ const films = [...home.matchAll(/<a class="film" (.*?)<\/a>/gs)].map(([,card]) =
 });
 assert.equal(films.length, Object.keys(palettes).length);
 const external = 'target="_blank" rel="noopener noreferrer"';
-function storyLink(id) {
-  if (!id) return '';
-  const book = stories.find(b => b.id === id);
-  return `
-    <a class="book" href="../../${id}/">
-      <img src="../../${book.src}" alt="" loading="lazy" width="1200" height="800">
-      <div>
-        <span class="label">Graphic novel · ${book.pages.length} frames</span>
-        <h2>${esc(book.title)}</h2>
-        <p>${esc(book.blurb)}</p>
-        <strong class="action">Read the story ${icon('arrow')}</strong>
-      </div>
-    </a>`;
-}
+const wallSection = buildWalls({films, home, root, support, external, icon});
 function page(film, i) {
   const {id,title,summary,duration,hero,poster,mix} = film;
   const [accent,tint] = palettes[id];
@@ -84,7 +72,9 @@ function page(film, i) {
   <meta property="og:image:alt" content="${esc(poster.alt)}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="../../fonts/BebasNeue_400Regular.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="../film.css?v=1">
+  <link rel="stylesheet" href="../film.css?v=2">
+  <link rel="stylesheet" href="../../wallpapers/walls.css?v=1">
+  <script defer src="../../wallpapers/walls.js?v=1"></script>
   <script defer src="../film.js?v=1"></script>
 </head>
 <body style="--tint:${tint}">
@@ -116,9 +106,9 @@ function page(film, i) {
         <span id="notice" role="status"></span>
       </div>
       <nav aria-label="Explore this film">
-        <a href="#character">Character</a><a href="#sound">Sound</a><a href="#poster">Poster</a>
+        <a href="#wallpaper">Wallpaper</a><a href="#character">Character</a><a href="#sound">Sound</a><a href="#poster">Poster</a>
       </nav>
-    </section>
+    </section>${wallSection(film)}
     <section class="portrait" id="character" aria-labelledby="name">
       <a href="../../#meet/${hero.id}" class="picture" aria-label="View portrait of ${esc(hero.title)}">
         <img src="../../${hero.src}" loading="lazy" alt="${esc(hero.alt)}">
@@ -129,7 +119,7 @@ function page(film, i) {
         <p>${esc(hero.bio)}</p>
         <a class="action" href="../../#meet/${hero.id}">View portrait ${icon('arrow')}</a>
       </div>
-    </section>${storyLink(hero.story)}
+    </section>
     <div class="extras">
       <section id="sound" aria-labelledby="sound-title">
         <span class="label">Sound</span>

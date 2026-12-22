@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#060f1b">
   <title>Still Here — Films, Artwork &amp; Music</title>
-  <meta name="description" content="Read Of Course, an original graphic novel by Still Here. Watch short films and download the music and artwork.">
+  <meta name="description" content="Watch short animated films by Still Here. Download phone wallpapers with or without quotes, music and original artwork.">
   <meta property="og:title" content="Still Here — Films, Artwork &amp; Music">
-  <meta property="og:description" content="Animated films, artwork and music by Still Here.">
+  <meta property="og:description" content="Animated films, phone wallpapers, artwork and music by Still Here.">
   <meta property="og:image" content="https://stillherecore.github.io/art/preview.jpg">
   <meta property="og:image:alt" content="Two figures share a glowing yellow umbrella in the rain.">
   <meta property="og:url" content="https://stillherecore.github.io/">
@@ -22,9 +22,11 @@
 <link rel="stylesheet" href="studio.css?v=5">
 <script defer src="atmosphere.js?v=5"></script>
 <script defer src="studio.js?v=5"></script>
-  <link rel="stylesheet" href="library.css?v=4">
-  <script defer src="collection.js?v=4"></script>
-  <script defer src="library.js?v=3"></script>
+  <link rel="stylesheet" href="library.css?v=5">
+  <script defer src="collection.js?v=5"></script>
+  <script defer src="library.js?v=4"></script>
+  <link rel="stylesheet" href="wallpapers/walls.css?v=1">
+  <script defer src="wallpapers/walls.js?v=1"></script>
   <link rel="canonical" href="https://stillherecore.github.io/">
 </head>
 <body>
@@ -144,14 +146,103 @@
   <div class="section-title">
     <h2 id="library-title">Stickman library</h2>
     <div id="shelves" role="group" aria-label="Browse the library">
-      <a href="#stories" aria-current="true">Stories</a>
+      <a href="#wallpapers" aria-current="true">Wallpapers</a>
       <a href="#characters">Characters</a>
       <a href="#art">Artwork</a>
     </div>
   </div>
-  <div id="library-items"></div>
-  <div id="reading-options" hidden><button type="button" id="reading-restart">Start from the beginning</button></div>
-  <noscript><a href="of-course/">Read Of Course</a> · Turn on JavaScript to browse characters and artwork.</noscript>
+  <!-- begin generated wallpapers -->
+  <div id="wallpapers" class="wall-set wall-grid">
+    <div class="wall-top">
+      <div><h3><a href="wallpapers/">Phone wallpapers <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a></h3>
+        <p>1440 × 3200 · JPG</p>
+      </div>
+      <div class="wall-switch" role="group" aria-label="Wallpaper style" hidden>
+      <button type="button" data-style="quote" aria-pressed="true">With quote</button>
+      <button type="button" data-style="clean" aria-pressed="false">No text</button>
+    </div>
+    </div>
+    <div class="wall-tiles">
+      <article class="wall-item" data-id="price-of-your-dream" data-title="First Light" data-alt="A gardener holds a seedling beneath a tree made of gold light." data-quote="You see the tree. I remember the dirt.">
+      <a class="wall-open" href="wallpapers/price-of-your-dream-quote.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open First Light with quote at full size">
+        <img src="wallpapers/preview/price-of-your-dream-quote.webp" alt="A gardener holds a seedling beneath a tree made of gold light. You see the tree. I remember the dirt." width="450" height="1000" loading="lazy" decoding="async">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg>
+      </a>
+      <div class="wall-details">
+        <a class="wall-name" href="films/price-of-your-dream/" aria-label="Watch They Never See the Price of Your Dream">First Light</a>
+        <div class="wall-actions">
+          <a class="wall-save" href="wallpapers/price-of-your-dream-quote.jpg" download="Still-Here-price-of-your-dream-quote.jpg" aria-label="Download First Light with quote"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save JPG</a>
+          <button type="button" class="wall-share" hidden aria-label="Share First Light with quote as an image" title="Share image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg></button>
+        </div>
+        <noscript><a class="wall-plain" href="wallpapers/price-of-your-dream.jpg" download="Still-Here-price-of-your-dream.jpg">Save without text</a></noscript>
+        <span class="wall-notice" role="status"></span>
+      </div>
+    </article>
+      <article class="wall-item" data-id="making-a-living" data-title="His Empire" data-alt="Two workers lift a mountain of coins with a crowned figure at the top." data-quote="We held it up. He called it his.">
+      <a class="wall-open" href="wallpapers/making-a-living-quote.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open His Empire with quote at full size">
+        <img src="wallpapers/preview/making-a-living-quote.webp" alt="Two workers lift a mountain of coins with a crowned figure at the top. We held it up. He called it his." width="450" height="1000" loading="lazy" decoding="async">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg>
+      </a>
+      <div class="wall-details">
+        <a class="wall-name" href="films/making-a-living/" aria-label="Watch The Price of Making a Living">His Empire</a>
+        <div class="wall-actions">
+          <a class="wall-save" href="wallpapers/making-a-living-quote.jpg" download="Still-Here-making-a-living-quote.jpg" aria-label="Download His Empire with quote"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save JPG</a>
+          <button type="button" class="wall-share" hidden aria-label="Share His Empire with quote as an image" title="Share image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg></button>
+        </div>
+        <noscript><a class="wall-plain" href="wallpapers/making-a-living.jpg" download="Still-Here-making-a-living.jpg">Save without text</a></noscript>
+        <span class="wall-notice" role="status"></span>
+      </div>
+    </article>
+      <article class="wall-item" data-id="keep-going" data-title="One More Step" data-alt="A figure carries a fractured slab uphill with fire streaming behind him." data-quote="I got back up because you did.">
+      <a class="wall-open" href="wallpapers/keep-going-quote.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open One More Step with quote at full size">
+        <img src="wallpapers/preview/keep-going-quote.webp" alt="A figure carries a fractured slab uphill with fire streaming behind him. I got back up because you did." width="450" height="1000" loading="lazy" decoding="async">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg>
+      </a>
+      <div class="wall-details">
+        <a class="wall-name" href="films/keep-going/" aria-label="Watch Someone Needs You to Keep Going">One More Step</a>
+        <div class="wall-actions">
+          <a class="wall-save" href="wallpapers/keep-going-quote.jpg" download="Still-Here-keep-going-quote.jpg" aria-label="Download One More Step with quote"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save JPG</a>
+          <button type="button" class="wall-share" hidden aria-label="Share One More Step with quote as an image" title="Share image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg></button>
+        </div>
+        <noscript><a class="wall-plain" href="wallpapers/keep-going.jpg" download="Still-Here-keep-going.jpg">Save without text</a></noscript>
+        <span class="wall-notice" role="status"></span>
+      </div>
+    </article>
+      <article class="wall-item" data-id="survive-alone" data-title="The Last Inch" data-alt="A climber in a red scarf catches a falling stranger over a blue mountain gorge." data-quote="I let go. You didn’t.">
+      <a class="wall-open" href="wallpapers/survive-alone-quote.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open The Last Inch with quote at full size">
+        <img src="wallpapers/preview/survive-alone-quote.webp" alt="A climber in a red scarf catches a falling stranger over a blue mountain gorge. I let go. You didn’t." width="450" height="1000" loading="lazy" decoding="async">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg>
+      </a>
+      <div class="wall-details">
+        <a class="wall-name" href="films/survive-alone/" aria-label="Watch We Were Never Meant to Survive Alone">The Last Inch</a>
+        <div class="wall-actions">
+          <a class="wall-save" href="wallpapers/survive-alone-quote.jpg" download="Still-Here-survive-alone-quote.jpg" aria-label="Download The Last Inch with quote"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save JPG</a>
+          <button type="button" class="wall-share" hidden aria-label="Share The Last Inch with quote as an image" title="Share image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg></button>
+        </div>
+        <noscript><a class="wall-plain" href="wallpapers/survive-alone.jpg" download="Still-Here-survive-alone.jpg">Save without text</a></noscript>
+        <span class="wall-notice" role="status"></span>
+      </div>
+    </article>
+      <article class="wall-item" data-id="always-so-calm" data-title="Last Train Home" data-alt="A horned shadow stares out of the window behind a tired subway passenger." data-quote="You heard “of course.” I swallowed the rest.">
+      <a class="wall-open" href="wallpapers/always-so-calm-quote.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open Last Train Home with quote at full size">
+        <img src="wallpapers/preview/always-so-calm-quote.webp" alt="A horned shadow stares out of the window behind a tired subway passenger. You heard “of course.” I swallowed the rest." width="450" height="1000" loading="lazy" decoding="async">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg>
+      </a>
+      <div class="wall-details">
+        <a class="wall-name" href="films/always-so-calm/" aria-label="Watch “You’re Always So Calm.”">Last Train Home</a>
+        <div class="wall-actions">
+          <a class="wall-save" href="wallpapers/always-so-calm-quote.jpg" download="Still-Here-always-so-calm-quote.jpg" aria-label="Download Last Train Home with quote"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save JPG</a>
+          <button type="button" class="wall-share" hidden aria-label="Share Last Train Home with quote as an image" title="Share image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg></button>
+        </div>
+        <noscript><a class="wall-plain" href="wallpapers/always-so-calm.jpg" download="Still-Here-always-so-calm.jpg">Save without text</a></noscript>
+        <span class="wall-notice" role="status"></span>
+      </div>
+    </article>
+    </div>
+    <p class="wall-note">Tap a wallpaper for the full-size image. Press and hold it to save to Photos.</p>
+  </div>
+  <!-- end generated wallpapers -->
+  <div id="library-items" hidden></div>
 </section>
 <section class="wrap score section-block" id="music" aria-labelledby="scoreTitle">
   <div class="section-title"><h2 id="scoreTitle">Music library</h2><button class="share-song" id="songLink" aria-label="Copy track link"><svg class="i" aria-hidden="true"><use href="#link"/></svg><span>Copy track link</span></button></div>
@@ -247,7 +338,6 @@
       <p id="reader-text" aria-live="polite" aria-atomic="true"></p>
       <div id="reader-extra">
         <a id="reader-related"></a>
-        <a id="reader-novel" href="#read/of-course" hidden>Read Of Course</a>
         <a id="reader-save" download target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#downloadIcon"/></svg> Save art</a>
       </div>
       <div class="reader-controls">
@@ -259,7 +349,7 @@
     </div>
   </div>
 </dialog>
-<dialog id="privacy" aria-labelledby="privacyTitle"><button class="close" aria-label="Close privacy information"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button><h2 id="privacyTitle">Privacy</h2><p>Still Here hosts the films and music on GitHub Pages. Reading progress is saved only in this browser. This page uses no analytics scripts or tracking cookies.</p><p>GitHub logs IP addresses for security. YouTube, Instagram and Tribute have their own privacy policies when you open their links.</p></dialog>
+<dialog id="privacy" aria-labelledby="privacyTitle"><button class="close" aria-label="Close privacy information"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button><h2 id="privacyTitle">Privacy</h2><p>Still Here hosts the films and music on GitHub Pages. This page uses no analytics scripts or tracking cookies.</p><p>GitHub logs IP addresses for security. YouTube, Instagram and Tribute have their own privacy policies when you open their links.</p></dialog>
 <canvas id="ambient" aria-hidden="true"></canvas>
 <dialog id="player" aria-labelledby="filmName">
   <div class="player-panel">

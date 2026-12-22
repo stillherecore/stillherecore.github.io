@@ -1,4 +1,4 @@
-/* One gallery for all three collections. */
+/* Character and poster gallery. */
 #shelves,.mix-row,.mix-download,.get-file,.full-download,
 .reader-head,.reader-meta,#reader-extra,.reader-controls,.reader-controls button,
 #reader-save,#reader-related,#reader-share,#reader .close{display:flex;align-items:center}
@@ -14,22 +14,17 @@
 .profile-note{display:block;color:#cedbe8;font-size:clamp(1rem,1.08vw,1.15rem);line-height:1.55;margin-top:12px;max-width:39ch}
 #library[data-shelf=characters] .synopsis{color:var(--accent);font-size:.92rem}
 #library[data-shelf=art] #library-items{grid-template-columns:repeat(5,minmax(0,1fr))}
-.library-card,.library-frame,.library-frame img,.library-title,.synopsis,.open-book{display:block}
+.library-card,.library-frame,.library-frame img,.library-title,.synopsis{display:block}
 .library-frame{aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#0e1c2c}
 .library-frame img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
-#library[data-shelf=stories] .library-frame{aspect-ratio:1.04}
 #library[data-shelf=characters] .library-frame{aspect-ratio:2/3}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  .library-card:hover img{transform:scale(1.045)}
 }
 .library-title{margin-top:16px}
 .library-title strong{display:block;font:400 clamp(1.55rem,2.1vw,2.25rem)/1.04 Screen,Impact,sans-serif;letter-spacing:.02em}
-#library[data-shelf=stories] .library-title strong{font-size:clamp(2rem,3vw,3rem)}
 .library-card:hover strong{color:var(--accent)}
 .synopsis,.mix-note,.full-download small{color:var(--ash);font-size:.96rem;line-height:1.4;margin-top:6px}
-#library[data-shelf=stories] .synopsis{font-size:clamp(1rem,1.15vw,1.2rem)}
-.open-book{font-weight:bold;font-size:.92rem;color:var(--accent);margin-top:11px}
-.open-book:after{content:' →';padding-inline-start:4px}
 .full-download{padding:18px 0;justify-content:space-between;border-bottom:1px solid var(--line);gap:10px}
 .full-download strong,.full-download small{display:block}
 .full-download small{font-size:.875rem;margin-top:2px}
@@ -66,7 +61,7 @@
 #reader-progress .lit{background:var(--accent)}
 #reader-text{font-size:1.1rem;line-height:1.43;margin-top:12px;text-wrap:pretty;min-height:4.29em}
 #reader-text strong{display:block;font:400 1.65rem/1.06 Screen,Impact,sans-serif;letter-spacing:.02em;margin-bottom:6px}
-#reader:not([data-kind=stories]) #reader-text{font-size:1rem;color:#d4dfeb;min-height:0}
+#reader #reader-text{font-size:1rem;color:#d4dfeb;min-height:0}
 #reader-extra{justify-content:space-between;gap:6px;font-size:.94rem;font-weight:bold;margin-top:6px;border-bottom:1px solid var(--line)}
 #reader-save{gap:6px}
 .reader-controls{justify-content:space-between;margin-top:12px;gap:6px}
@@ -94,8 +89,6 @@
  #shelves{margin-top:18px}
  #shelves a{flex:auto;font-size:.915rem;padding:11px 6px}
  #library-items{grid-template-columns:1fr;gap:20px 14px}
- #library[data-shelf=stories] .library-card{display:grid;align-items:center;gap:16px;grid-template-columns:36% minmax(0,1fr)}
- #library[data-shelf=stories] .library-frame{aspect-ratio:4/5}
  #library[data-shelf=characters] #library-items{grid-template-columns:1fr}
  #library[data-shelf=characters] .library-card{display:grid;grid-template-columns:35% minmax(0,1fr);align-items:center;gap:clamp(12px,4vw,25px)}
  #library[data-shelf=characters] .library-frame{aspect-ratio:2/3}
@@ -104,10 +97,7 @@
  .profile-note{font-size:clamp(.895rem,3.8vw,1.05rem);line-height:1.38;margin-top:8px}
  #library[data-shelf=art] #library-items{grid-template-columns:repeat(2,minmax(0,1fr))}
  .library-title{margin-top:10px}
- #library[data-shelf=stories] .library-title{margin:0}
- #library[data-shelf=stories] .library-title strong{font-size:clamp(1.6rem,6.8vw,2.5rem)}
- .synopsis,#library[data-shelf=stories] .synopsis{font-size:.92rem}
- .open-book{font-size:.84rem;margin-top:8px}
+ .synopsis{font-size:.92rem}
  .library-title strong{font-size:clamp(1.48rem,5vw,2rem)}
  .full-download{flex-wrap:wrap}
  .get-file{font-size:.92rem;padding:0 12px}
@@ -132,9 +122,7 @@
  .full-download strong{font-size:.92rem}
  .full-download small{font-size:.8rem}
  .get-file{font-size:.87rem;gap:6px;padding:0 10px}
- .open-book:after{display:none}
  #versions .mix-row button .i{display:none}
- #library[data-shelf=stories] .library-card{gap:12px}
 }
 @media(max-width:359px){
  .topbar .brand span{display:none}
@@ -153,67 +141,8 @@
  #reader-next{padding-inline:10px}
 }
 
-/* The first volume opens directly from the Stories shelf. */
-#library[data-shelf=stories] #library-items {grid-template-columns:1fr}
-#library[data-shelf=stories] .library-card {
-  display:grid;grid-template-columns:54% 46%;align-items:center;
-  background:linear-gradient(112deg,#231920,#131c29 72%,#101927);
-  overflow:hidden;border-radius:17px;border:1px solid var(--line);gap:0
-}
-#library[data-shelf=stories] .library-frame {border-radius:0;aspect-ratio:1.5;width:100%;height:auto;align-self:stretch}
-#library[data-shelf=stories] .library-frame img {object-position:58% center}
-#library[data-shelf=stories] .library-title {margin:0;padding:clamp(23px,3.8vw,68px)}
-.edition {color:var(--accent);font:400 clamp(.73rem,1vw,.94rem)/1.5 Mono,monospace;text-transform:uppercase;letter-spacing:.1em}
-#library[data-shelf=stories] .library-title strong {font-size:clamp(3.1rem,6.2vw,7.4rem);line-height:1;margin:13px 0}
-#library[data-shelf=stories] .synopsis {line-height:1.5;color:#d6dfe9;max-width:35ch;text-wrap:pretty}
-#library[data-shelf=stories] .open-book {display:inline-flex;align-items:center;min-height:46px;background:#ffc159;color:#130e08;padding:10px 19px;border-radius:12px;margin-top:22px;font-size:1rem}
-#library[data-shelf=stories] .open-book:after {display:inline;content:'→';padding-left:.6em}
-#reading-options {text-align:right}
-#reading-restart {min-height:44px;font-size:.95rem;color:var(--ash);text-decoration:underline;text-underline-offset:.2em}
-#reader-novel {display:flex;align-items:center;color:var(--accent);text-decoration:underline;text-underline-offset:.22em}
-#reader-extra {flex-wrap:wrap;row-gap:0}
-#reader[data-kind=stories] {background:#08111c;max-width:100vw}
-#reader[data-kind=stories] .reader-stage {background:#03080e;cursor:pointer}
-#reader[data-kind=stories] #reader-text {
-  white-space:pre-line;text-wrap:balance;text-align:center;line-height:1.3;
-  font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.13rem,4.95vw,1.35rem);
-  min-height:3.9em;display:grid;align-content:center;margin-top:5px
-}
-#reader[data-kind=stories] #reader-position {white-space:nowrap;letter-spacing:.025em}
-#reader[data-kind=stories] #reader-progress {gap:2px;min-width:0}
-#reader[data-kind=stories] #reader-progress i {min-width:1px;height:3px}
-#reader[data-kind=stories] #reader-progress i:nth-child(4n):not(:last-child) {margin-right:2px}
-#reader[data-kind=stories] .reader-controls {margin-top:5px;line-height:1.2}
-#reader[data-kind=stories] #reader-next {min-width:88px}
-#reader[data-kind=stories] #reader-next[data-reply=true] .i {display:none}
-#reader[data-kind=stories] #reader-music {font-size:.875rem;min-width:5.8rem}
-#reader[data-kind=stories] #reader-music[aria-pressed=true] {color:var(--accent)}
-@media(max-width:760px) {
-  #library[data-shelf=stories] .library-card {grid-template-columns:1fr}
-  #library[data-shelf=stories] .library-title {padding:20px 22px 24px}
-  #library[data-shelf=stories] .library-title strong {margin:8px 0 5px}
-  #library[data-shelf=stories] .synopsis {font-size:1.02rem;max-width:45ch}
-  #library[data-shelf=stories] .open-book {margin-top:16px}
-}
-@media(max-width:400px) {
-  #reader[data-kind=stories] .reader-body {padding:10px 12px}
-  #reader[data-kind=stories] .reader-controls button {gap:3px}
-  #reader[data-kind=stories] #reader-next {padding:0 10px}
-  #reader[data-kind=stories] #reader-music {min-width:0}
-  #reader[data-kind=stories] #reader-text {font-size:1.13rem}
-}
-@media(max-width:359px) {
-  #reader[data-kind=stories] #reader-music .i {display:none}
-  #reader-extra {font-size:.82rem}
-  #reader[data-kind=stories] #reader-text {font-size:1.06rem}
-  #library[data-shelf=stories] .library-title {padding:18px}
-}
-@media(orientation:landscape) and (max-height:600px) {
-  #reader[data-kind=stories] .reader-layout {grid-template-columns:36% minmax(0,1fr)}
-  #reader[data-kind=stories] #reader-text {font-size:1.05rem}
-  #reader[data-kind=stories] .reader-stage {min-height:0}
-}
-
+#reader-extra{flex-wrap:wrap;row-gap:0}
+@media(max-width:359px){#reader-extra{font-size:.82rem}}
 .more-audio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .sound-preview{display:flex;align-items:center;gap:12px;min-width:0;flex:1;min-height:74px;padding:8px;font-weight:bold;line-height:1.25}
 .sound-preview span{flex:1;text-wrap:balance}

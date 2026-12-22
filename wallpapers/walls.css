@@ -1,0 +1,103 @@
+/* Shared by the library, the collection permalink and the film pages. */
+.wall-set{--highlight:var(--tone,#ffc159);--muted:#becdda;--line:#cfe2ff29;--focus:#ffca70;min-width:0}
+.wall-set [hidden]{display:none!important}
+.wall-set .icon{display:inline-block;flex:none;width:1.16em;height:1.16em;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.wall-set :focus-visible{outline:2px solid white;outline-offset:3px}
+.wall-set a,.wall-set button{touch-action:manipulation}
+.wall-top,.wall-switch,.wall-actions,.wall-save,.wall-share,.wall-name,.wall-top h3 a,.wall-switch button{display:flex;align-items:center}
+.wall-top{position:sticky;z-index:3;top:0;gap:12px;justify-content:space-between;padding:12px 0;margin-bottom:12px;background:#060e18ed;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.wall-top h3{margin:0;font:700 clamp(1.05rem,1.7vw,1.38rem)/1.3 DM,Arial,sans-serif}
+.wall-top h3 a{gap:6px;min-height:30px}
+.wall-top h3 a:hover,.wall-name:hover,.wall-plain{color:var(--highlight)}
+.wall-top h3 .icon{color:var(--highlight);width:1em}
+.wall-top p,.wall-details p{margin:0;font-size:.95rem;color:var(--muted)}
+.wall-switch{max-width:100%;width:fit-content;padding:3px;gap:3px;background:#0a192a;border-radius:12px;border:1px solid var(--line);flex-shrink:0}
+.wall-switch button{flex:1 0 auto;justify-content:center;min-height:44px;padding:0 18px;font:700 .95rem DM,Arial,sans-serif;color:var(--muted);border-radius:8px}
+.wall-switch button[aria-pressed=true]{color:#fffaf0;box-shadow:inset 0 0 0 1px #8aa6bf50;background:#284057}
+.wall-switch button[aria-pressed=false]:hover{color:white;background:#19314a}
+.wall-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.7vw,28px)}
+.wall-item{min-width:0}
+.wall-open{display:block;position:relative;overflow:hidden;isolation:isolate;width:100%;border-radius:16px;aspect-ratio:9/20;background:#0e1e30}
+.wall-open:after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff25;pointer-events:none}
+.wall-open img{display:block;width:100%;height:100%;object-fit:contain}
+.wall-open .icon{position:absolute;right:9px;top:10px;width:29px;height:29px;padding:6px;border-radius:50%;background:#03091277;color:#dbe4ef}
+.wall-open:hover .icon{background:#152331;color:white}
+.wall-name{width:fit-content;min-height:48px;color:var(--paper);font:400 clamp(1.32rem,1.95vw,1.9rem)/1.12 Screen,Impact,sans-serif;letter-spacing:.025em}
+.wall-actions{gap:7px;min-width:0}
+.wall-actions>*{border-radius:10px;justify-content:center;min-height:48px}
+.wall-save{gap:8px;background:var(--highlight);color:#110f0b;font:700 1rem DM,Arial,sans-serif;flex:1}
+.wall-save:hover{filter:brightness(1.1)}
+.wall-share{min-width:46px;color:white;background:#132537;border:1px solid var(--line)}
+.wall-share[disabled]{opacity:.64}
+.wall-share:hover{color:var(--highlight);border-color:var(--highlight)}
+.wall-plain{display:inline-flex;align-items:center;min-height:44px;font-size:.93rem;text-decoration:underline}
+.wall-notice:not(:empty){display:block;font-size:.86rem;color:#dce7f1;margin-top:8px}
+.wall-set .wall-note{margin-top:20px;max-width:100%;font-size:.92rem;line-height:1.45;color:var(--muted)}
+.wall-solo{border-top:1px solid var(--line);padding:clamp(36px,5vw,68px) 4%}
+.wall-solo .wall-item{display:grid;grid-template-columns:35% minmax(0,1fr);align-items:center;gap:8%}
+.wall-solo .wall-open{width:min(100%,268px);justify-self:center}
+.wall-solo .wall-switch,.wall-solo .wall-actions{width:min(100%,315px);margin-top:12px}
+.wall-solo .wall-switch{margin-top:22px}
+.wall-solo .wall-note{max-width:35ch;margin-top:14px}
+.walls-page{background:radial-gradient(ellipse at 30% 0%,#152a3e,transparent 58%),#060e18}
+.walls-page header,.walls-page main,.walls-page footer{width:min(90%,1360px)}
+.walls-page main{padding-block:clamp(18px,3vw,48px) 48px}
+.walls-page h1{margin:0 0 8px;font-size:min(11vw,5.6rem)}
+.walls-page .wall-top{background:transparent}
+.walls-page .wall-top:before{content:'';z-index:-1;position:absolute;inset:0 -1.5vw;background:linear-gradient(180deg,#071523de,#07152390);border-radius:14px}
+.walls-page .wall-top p{font:400 .9rem/1.35 Mono,monospace;color:#dbe4ef}
+@media(min-width:761px) and (max-width:1010px){
+ .wall-tiles{gap:12px}
+ .wall-name{font-size:1.26rem}
+ .wall-actions{gap:5px}
+ .wall-save{font-size:.86rem;gap:4px}
+ .wall-share{min-width:44px}
+ .wall-save:has(+.wall-share:not([hidden])) .icon{display:none}
+}
+@media(max-width:760px){
+ .wall-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+ .wall-grid .wall-item:last-child:nth-child(odd){grid-column:span 2;width:calc(50% - 7px);justify-self:center}
+ .wall-name{min-height:44px;font-size:clamp(1.2rem,4.9vw,1.66rem)}
+ .wall-open{border-radius:12px}
+ .wall-switch button{font-size:.9rem;padding-inline:12px}
+ .wall-solo{padding-inline:0}
+ .wall-solo .wall-item{grid-template-columns:38% minmax(0,1fr);gap:6%}
+ .wall-top{margin-bottom:5px;gap:6px;padding:9px 0}
+ .wall-top h3{font-size:1rem}
+ .wall-top p{font-size:.86rem}
+ .wall-save{font-size:.94rem;gap:5px}
+ .wall-share{min-width:44px}
+ .wall-actions{gap:6px}
+ .wall-set .wall-note{font-size:.87rem}
+ .walls-page main{padding:14px 0 30px}
+}
+@media(max-width:550px){
+ .wall-top{position:static;flex-wrap:wrap;background:none;padding:0;margin:0 0 16px}
+ .wall-top>div:first-child{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}
+ .wall-top h3{font-size:.98rem}
+ .wall-top h3 .icon{width:.9em}
+ .wall-top p,.walls-page .wall-top p{font:400 .8rem/1.35 DM,Arial,sans-serif}
+ .wall-top .wall-switch{width:100%}
+ .walls-page .wall-top:before{display:none}
+ .wall-grid .wall-top{position:sticky;top:0;padding:7px 0 9px;background:#060e18f2;z-index:3}
+ .wall-solo .wall-item{display:flex;flex-direction:column;gap:18px;text-align:center}
+ .wall-solo .wall-open{width:min(70%,24vh);width:min(70%,24svh)}
+ .wall-solo .wall-details{width:100%}
+ .wall-solo .wall-switch,.wall-solo .wall-actions,.wall-solo p{margin-inline:auto}
+ .wall-solo .wall-switch{margin-top:14px}
+ .wall-solo h2{font-size:2.1rem}
+ .wall-solo .label{font-size:.72rem}
+ .wall-solo .wall-note{max-width:33ch}
+ .wall-save:has(+.wall-share:not([hidden])) .icon{display:none}
+}
+@media(max-width:374px){
+ .wall-top h3{font-size:.9rem}
+ .wall-top p{font-size:.76rem}
+ .wall-name{font-size:1.13rem;letter-spacing:.01em}
+ .wall-save{font-size:.85rem}
+ .wall-tiles{column-gap:10px}
+ .wall-share{min-width:44px}
+ .wall-actions{gap:4px}
+ .wall-open .icon{width:25px;height:25px;right:6px;top:6px}
+ #shelves a{padding-inline:3px;font-size:.835rem}
+}

@@ -28,7 +28,7 @@ header a,footer a,nav a,.action{min-height:44px}
 .brand img{width:1.55em;margin-left:-.12em}
 .donate{gap:8px;color:var(--gold);white-space:nowrap}
 .donate:hover .icon{fill:currentColor}
-.all:hover,footer a:hover,.next:hover h2,.book:hover h2,nav a:hover{color:var(--tone)}
+.all:hover,footer a:hover,.next:hover h2,nav a:hover{color:var(--tone)}
 .label{font:400 .85rem/1.4 Mono,monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--tone)}
 .feature{display:grid;grid-template-columns:55% minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;
  grid-template-areas:"heading video" "lead video" "share video" "nav video";padding:clamp(18px,3vw,36px) 0 clamp(56px,6vw,82px)}
@@ -54,21 +54,17 @@ video:focus-visible,#play:focus-visible{outline-offset:-4px}
 #copy:hover{border-color:var(--tone);color:var(--tone)}
 #send:hover{filter:brightness(1.08)}
 #notice:not(:empty){position:absolute;bottom:calc(100% + 6px);left:0;padding:7px 16px;border:1px solid var(--line);border-radius:8px;background:#0c1a28;box-shadow:0 8px 26px #0005;color:white;font-size:.9rem}
-nav{grid-area:nav;align-self:start;margin-top:8px;gap:22px;color:#cbd9e7;font-size:.95rem}
+nav{grid-area:nav;flex-wrap:wrap;align-self:start;margin-top:8px;gap:22px;color:#cbd9e7;font-size:.95rem}
 nav a{text-decoration:underline;text-underline-offset:.32em;text-decoration-color:#cfe2ff55}
 .portrait,.extras,aside,.next,footer{border-top:1px solid var(--line)}
-.portrait,.book,#poster,.extras{display:grid;align-items:center}
+.portrait,#poster,.extras{display:grid;align-items:center}
 .portrait{grid-template-columns:35% minmax(0,1fr);gap:8%;padding:clamp(44px,6vw,76px) 4%}
 .picture{display:block;border-radius:13px;overflow:hidden}
 .portrait .picture{aspect-ratio:2/3;width:min(100%,320px);justify-self:center}
 .picture img{height:100%;object-fit:cover}
-.portrait p,.book p{font-size:clamp(1.1rem,1.68vw,1.5rem);color:#dae4ee;max-width:39ch}
+.portrait p{font-size:clamp(1.1rem,1.68vw,1.5rem);color:#dae4ee;max-width:39ch}
 .action{display:inline-flex;font-weight:700;gap:8px;color:var(--tone);margin-top:13px}
 .action:hover{text-decoration:underline;text-underline-offset:.25em}
-.book{grid-template-columns:52% 48%;overflow:hidden;border-radius:16px;background:#0e1e30;margin-bottom:clamp(40px,6vw,75px);--tone:var(--gold)}
-.book img{height:100%;object-fit:cover;object-position:58% center}
-.book div{padding:clamp(22px,3.8vw,56px)}
-.book h2{color:#fffaf0}
 .extras{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7%;padding:clamp(40px,5vw,68px) 0}
 #poster{grid-template-columns:43% minmax(0,1fr);gap:7%}
 #poster .picture{aspect-ratio:3/4}
@@ -103,18 +99,16 @@ footer a:first-child{margin-right:auto}
  h1{font-size:min(11.45vw,55px);margin:0 0 18px}
  .theatre{width:min(100%,355px,35vh);width:min(100%,355px,35svh);border-radius:13px}
  .lead{order:1;font-size:1.04rem;max-width:min(35ch,100%);margin-top:18px;text-wrap:balance}
- nav{order:2;align-self:center;justify-content:center;gap:23px;margin-top:4px}
+ nav{order:2;align-self:center;justify-content:center;gap:0 clamp(12px,4vw,23px);margin-top:4px}
  .share{margin-top:18px;gap:9px}
  .share button{min-height:48px}
  #copy{width:48px}
  #send{padding:0 18px}
  .label{font-size:.78rem}
  .portrait{grid-template-columns:36% minmax(0,1fr);gap:6%;padding:34px 0}
- .portrait p,.book p{font-size:1.03rem}
- .portrait h2,.book h2{font-size:clamp(2.1rem,7.6vw,3rem)}
+ .portrait p{font-size:1.03rem}
+ .portrait h2{font-size:clamp(2.1rem,7.6vw,3rem)}
  .portrait .label:before{display:none}
- .book{grid-template-columns:1fr}
- .book img{height:auto;aspect-ratio:1.5}
  .extras{grid-template-columns:100%;padding:0;gap:0}
  #poster,#sound{padding:32px 0}
  #sound{border-bottom:1px solid var(--line)}
@@ -170,11 +164,13 @@ footer a:first-child{margin-right:auto}
  .share button{min-height:44px}
  #send{padding:0 10px;font-size:.87rem;gap:6px}
  #copy{width:44px}
- nav{align-self:start;justify-content:flex-start;gap:16px;font-size:.88rem;margin:0}
+ nav{align-self:start;justify-content:flex-start;gap:0 12px;font-size:.88rem;margin:0}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
- .picture img,.next .icon,.book .icon{transition:transform .35s}
+ .picture img,.next .icon{transition:transform .35s}
  .picture:hover img{transform:scale(1.035)}
- .next:hover .icon,.book:hover .icon{transform:translateX(5px)}
+ .next:hover .icon{transform:translateX(5px)}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+@media(max-width:380px){nav{font-size:.86rem;column-gap:11px}}
