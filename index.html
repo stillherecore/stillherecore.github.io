@@ -16,14 +16,14 @@
   <meta name="referrer" content="no-referrer">
   <link rel="icon" type="image/svg+xml" href="art/mark.svg">
   <link rel="preload" href="fonts/BebasNeue_400Regular.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="still.css?v=4">
+  <link rel="stylesheet" href="still.css?v=5">
   <link rel="preload" as="image" href="art/shelter.webp">
-  <script defer src="still.js?v=6"></script>
+  <script defer src="still.js?v=7"></script>
 <link rel="stylesheet" href="studio.css?v=5">
 <script defer src="atmosphere.js?v=5"></script>
 <script defer src="studio.js?v=5"></script>
-  <link rel="stylesheet" href="library.css?v=3">
-  <script defer src="collection.js?v=3"></script>
+  <link rel="stylesheet" href="library.css?v=4">
+  <script defer src="collection.js?v=4"></script>
   <script defer src="library.js?v=3"></script>
   <link rel="canonical" href="https://stillherecore.github.io/">
 </head>
@@ -81,6 +81,7 @@
   <div class="section-title"><h2 id="filmsTitle">Popular films</h2>
   <a class="channel" aria-label="More on YouTube" href="https://www.youtube.com/@stillherecore" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i"><use href="#youtube"/></svg><span>More on YouTube</span></a></div>
   <div class="shelf">
+    <article class="film-card">
     <a class="film" id="film-price-of-your-dream" href="#watch/price-of-your-dream" aria-label="Watch They Never See the Price of Your Dream, 0:53" data-summary="What would you give up to keep one small dream alive?" data-slug="price-of-your-dream">
       <div class="cover">
         <img src="art/price-of-your-dream.webp" width="600" height="800" alt="A tiny golden sprout lights up the hands of a kneeling figure in an orchard." decoding="async">
@@ -89,6 +90,9 @@
       </div>
       <h3>They Never See the Price of Your Dream</h3>
     </a>
+    <a class="film-more" href="films/price-of-your-dream/" aria-label="Explore They Never See the Price of Your Dream">Explore film <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </article>
+    <article class="film-card">
     <a class="film" id="film-making-a-living" href="#watch/making-a-living" aria-label="Watch The Price of Making a Living, 0:38" data-summary="The coins keep coming. So does the weight from above." data-slug="making-a-living">
       <div class="cover">
         <img src="art/making-a-living.webp" width="600" height="800" alt="Two workers hold up a platform while a crowned figure sits among gold coins." decoding="async">
@@ -97,6 +101,9 @@
       </div>
       <h3>The Price of Making a Living</h3>
     </a>
+    <a class="film-more" href="films/making-a-living/" aria-label="Explore The Price of Making a Living">Explore film <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </article>
+    <article class="film-card">
     <a class="film" id="film-keep-going" href="#watch/keep-going" aria-label="Watch Someone Needs You to Keep Going, 0:36" data-summary="When you’re struggling to stand, you rarely notice who’s watching." data-slug="keep-going">
       <div class="cover">
         <img src="art/keep-going.webp" width="600" height="800" alt="A figure surrounded by red flames strains under a stack of cracked slabs." decoding="async">
@@ -105,6 +112,9 @@
       </div>
       <h3>Someone Needs You to Keep Going</h3>
     </a>
+    <a class="film-more" href="films/keep-going/" aria-label="Explore Someone Needs You to Keep Going">Explore film <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </article>
+    <article class="film-card">
     <a class="film" id="film-survive-alone" href="#watch/survive-alone" aria-label="Watch We Were Never Meant to Survive Alone, 0:44" data-summary="How much strength does it take to reach for someone else?" data-slug="survive-alone">
       <div class="cover">
         <img src="art/survive-alone.webp" width="600" height="800" alt="Two figures reach for each other across the edge of a cliff." decoding="async">
@@ -113,6 +123,9 @@
       </div>
       <h3>We Were Never Meant to Survive Alone</h3>
     </a>
+    <a class="film-more" href="films/survive-alone/" aria-label="Explore We Were Never Meant to Survive Alone">Explore film <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </article>
+    <article class="film-card">
     <a class="film" id="film-always-so-calm" href="#watch/always-so-calm" aria-label="Watch “You’re Always So Calm.”, 0:57" data-summary="Everyone at the office sees his composure. Nobody sees what happens after work." data-slug="always-so-calm">
       <div class="cover">
         <img src="art/always-so-calm.webp" width="600" height="800" alt="A calm office worker stands in front of a towering shadow with glowing red eyes." decoding="async">
@@ -121,6 +134,8 @@
       </div>
       <h3>“You’re Always So Calm.”</h3>
     </a>
+    <a class="film-more" href="films/always-so-calm/" aria-label="Explore “You’re Always So Calm.”">Explore film <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </article>
   </div>
   <noscript><p>Open the films directly</p><a href="films/price-of-your-dream.mp4">They Never See the Price of Your Dream</a> · <a href="films/making-a-living.mp4">The Price of Making a Living</a> · <a href="films/keep-going.mp4">Someone Needs You to Keep Going</a> · <a href="films/survive-alone.mp4">We Were Never Meant to Survive Alone</a> · <a href="films/always-so-calm.mp4">“You’re Always So Calm.”</a></noscript>
 </section>
@@ -182,6 +197,18 @@
   <h3 class="subheading">Film mixes</h3>
   <p class="mix-note">Three edits of Fragile Minor Key with sound effects from the films. Download each mix as an M4A file.</p>
   <div id="versions"><div class="mix-row"><button data-version="always-so-calm" aria-label="Play film mix for “You’re Always So Calm.”"><img width="58" height="58" loading="lazy" src="art/always-so-calm.webp" alt=""><span>“You’re Always So Calm.”</span><small>0:57</small><svg class="i" aria-hidden="true"><use href="#play"/></svg></button><a class="mix-download" href="music/always-so-calm.m4a" download="Still Here - always-so-calm - Film Mix.m4a" aria-label="Download “You’re Always So Calm.” film mix as M4A" title="Download M4A" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#downloadIcon"/></svg></a></div><div class="mix-row"><button data-version="making-a-living" aria-label="Play film mix for The Price of Making a Living"><img width="58" height="58" loading="lazy" src="art/making-a-living.webp" alt=""><span>The Price of Making a Living</span><small>0:38</small><svg class="i" aria-hidden="true"><use href="#play"/></svg></button><a class="mix-download" href="music/making-a-living.m4a" download="Still Here - making-a-living - Film Mix.m4a" aria-label="Download The Price of Making a Living film mix as M4A" title="Download M4A" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#downloadIcon"/></svg></a></div><div class="mix-row"><button data-version="price-of-your-dream" aria-label="Play film mix for They Never See the Price of Your Dream"><img width="58" height="58" loading="lazy" src="art/price-of-your-dream.webp" alt=""><span>They Never See the Price of Your Dream</span><small>0:53</small><svg class="i" aria-hidden="true"><use href="#play"/></svg></button><a class="mix-download" href="music/price-of-your-dream.m4a" download="Still Here - price-of-your-dream - Film Mix.m4a" aria-label="Download They Never See the Price of Your Dream film mix as M4A" title="Download M4A" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#downloadIcon"/></svg></a></div></div>
+  <h3 class="subheading">More film audio</h3>
+  <p class="mix-note">Listen on each film’s page or download the audio with sound effects.</p>
+  <div class="more-audio">
+    <div class="mix-row">
+      <a class="sound-preview" href="films/keep-going/#sound"><img width="58" height="58" loading="lazy" src="art/keep-going.webp" alt=""><span>Someone Needs You to Keep Going</span><small>0:36</small><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="mix-download" href="music/keep-going.m4a" download="Still Here - keep-going - Film Audio.m4a" aria-label="Download Someone Needs You to Keep Going film audio as M4A" title="Download M4A"><svg class="i" aria-hidden="true"><use href="#downloadIcon"/></svg></a>
+    </div>
+    <div class="mix-row">
+      <a class="sound-preview" href="films/survive-alone/#sound"><img width="58" height="58" loading="lazy" src="art/survive-alone.webp" alt=""><span>We Were Never Meant to Survive Alone</span><small>0:44</small><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="mix-download" href="music/survive-alone.m4a" download="Still Here - survive-alone - Film Audio.m4a" aria-label="Download We Were Never Meant to Survive Alone film audio as M4A" title="Download M4A"><svg class="i" aria-hidden="true"><use href="#downloadIcon"/></svg></a>
+    </div>
+  </div>
 </section>
 <section class="wrap creator" id="about" aria-labelledby="artist">
   <div class="study" aria-hidden="true">
@@ -243,7 +270,10 @@
   <p>Your support helps me create the next one.</p>
   <a href="https://web.tribute.tg/d/XbK" class="button primary" data-support target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#heart"/></svg>Support Still Here</a>
   <small>Via Tribute in EUR · Fees may apply</small>
-  <button type="button" class="replay"><svg class="i" aria-hidden="true"><use href="#replay"/></svg> Watch again</button></div>
+  <div class="after-film">
+    <button type="button" class="replay"><svg class="i" aria-hidden="true"><use href="#replay"/></svg> Watch again</button>
+    <a id="filmExplore" href="#films">Explore film <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div></div>
 </div><div id="playbackError" hidden><p>Couldn’t load this film.</p><a class="button secondary" id="direct">Open video</a></div></div>
     <p class="sr" id="summary"></p>
     <div class="player-actions"><button data-copy><svg aria-hidden="true" class="i"><use href="#link"/></svg><span>Copy link</span></button><a data-support class="tip-link" href="https://web.tribute.tg/d/XbK" target="_blank" rel="noopener noreferrer" aria-label="Support my work on Tribute (opens in a new tab)"><svg aria-hidden="true" class="i"><use href="#heart"/></svg>Support</a><button id="next">Next film <svg aria-hidden="true" class="i"><use href="#skipIcon"/></svg></button></div>

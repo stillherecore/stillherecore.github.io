@@ -7,7 +7,10 @@
 #shelves a[aria-current=true]{color:#1b1307;background:var(--accent)}
 #shelves a[aria-current=false]:hover{color:white;background:#19314a}
 #library-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(16px,2vw,38px)}
-#library[data-shelf=characters] #library-items{grid-template-columns:repeat(3,minmax(0,1fr))}
+#library[data-shelf=characters] #library-items{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(min-width:761px) and (max-width:1099px){
+ #library[data-shelf=characters] #library-items{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 .profile-note{display:block;color:#cedbe8;font-size:clamp(1rem,1.08vw,1.15rem);line-height:1.55;margin-top:12px;max-width:39ch}
 #library[data-shelf=characters] .synopsis{color:var(--accent);font-size:.92rem}
 #library[data-shelf=art] #library-items{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -15,7 +18,7 @@
 .library-frame{aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#0e1c2c}
 .library-frame img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
 #library[data-shelf=stories] .library-frame{aspect-ratio:1.04}
-#library[data-shelf=characters] .library-frame{aspect-ratio:4/5}
+#library[data-shelf=characters] .library-frame{aspect-ratio:2/3}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  .library-card:hover img{transform:scale(1.045)}
 }
@@ -210,3 +213,20 @@
   #reader[data-kind=stories] #reader-text {font-size:1.05rem}
   #reader[data-kind=stories] .reader-stage {min-height:0}
 }
+
+.more-audio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.sound-preview{display:flex;align-items:center;gap:12px;min-width:0;flex:1;min-height:74px;padding:8px;font-weight:bold;line-height:1.25}
+.sound-preview span{flex:1;text-wrap:balance}
+.sound-preview:hover{background:#172a3d;color:#ffcb6f}
+.sound-preview img{object-fit:cover;border-radius:6px}
+.sound-preview small{font:400 .8rem Mono,monospace;color:#aec4d9}
+.sound-preview .i{width:17px}
+@media(max-width:930px){
+ .more-audio{gap:12px}
+ .sound-preview{font-size:.92rem;gap:9px}
+ .sound-preview img{width:44px;height:44px}
+}
+@media(max-width:760px){
+ .more-audio{grid-template-columns:1fr;gap:8px}
+}
+@media(max-width:380px){.sound-preview small{display:none}}

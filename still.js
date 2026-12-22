@@ -23,9 +23,7 @@ for(const button of $$('[data-copy]')) {
   const label=button.querySelector('span'),initial=label.textContent;
   let timer;
   button.onclick=async()=>{
-    const url=new URL(location.href);
-    url.search='';
-    if(!player.open) url.hash='';
+    const url=new URL(player.open ? $('#filmExplore').href : './',location.href);
     try{
       await navigator.clipboard.writeText(url.href);
       label.textContent='Copied!';
@@ -77,6 +75,7 @@ function openFilm(n,auto){
   const {slug,summary}=films[n].dataset;
   const path='films/'+slug+'.mp4';
   $('#filmName').textContent=titles[n];
+  $('#filmExplore').href='films/'+slug+'/';
   document.title=titles[n]+' — Still Here';
   $('#summary').textContent=summary;
   $('#next').setAttribute('aria-label','Next film, '+titles[(n+1)%films.length]);

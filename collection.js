@@ -66,6 +66,18 @@ window.stillCollection = {
       src:'library/characters/6.webp', related:'#watch/price-of-your-dream',
       alt:'A gardener cups a tiny golden sprout under the trees.',
       bio:'He keeps a photograph of an empty patch of dirt. Nobody else remembers what it took to get the first leaf.'
+    },
+    {
+      id:'worker', title:'The Worker', subtitle:'The Price of Making a Living',
+      src:'library/characters/7.webp', related:'#watch/making-a-living',
+      alt:'A worker in a turquoise headband sits on the factory steps with a single gold coin in his palm.',
+      bio:'He used to count the coins that fell from the press. Now he counts the seconds between the hiss of the piston and the moment he has to lift his arms.'
+    },
+    {
+      id:'witness', title:'The Witness', subtitle:'Someone Needs You to Keep Going',
+      src:'library/characters/8.webp', related:'#watch/keep-going',
+      alt:'A figure pushes up from the rubble as a glowing ember drifts down into the pit.',
+      bio:'For days he heard a scraping sound through the wall. He thought it was the concrete giving way. Then he heard someone stop to catch their breath.'
     }
   ],
   art: [
