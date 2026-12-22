@@ -43,7 +43,7 @@ audio.loop=true;
 audio.volume=.68;
 let ambience=false;
 function refreshAudio(){
-  const wanted=ambience && $('#track').paused && !document.hidden && !player.open;
+  const wanted=ambience && $('#track').paused && !document.hidden && !player.open && !reader.open;
   if(!wanted) audio.pause();
   else {
     if(!audio.getAttribute('src'))audio.src='art/rain.mp3';
@@ -171,7 +171,7 @@ preference.addEventListener('change',()=>{paused=preference.matches;syncMotion()
 document.addEventListener('visibilitychange',syncMotion);
 window.addEventListener('pageshow',syncMotion);
 new IntersectionObserver(es=>{shown=es[0].isIntersecting;syncMotion()}).observe(shot);
-const modalObserver = new MutationObserver(syncMotion);
+const modalObserver = new MutationObserver(()=>{syncMotion();refreshAudio()});
 for(const modal of [player, reader]) modalObserver.observe(modal,{attributes:true,attributeFilter:['open']});
 syncMotion();
 

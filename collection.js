@@ -2,6 +2,52 @@
 // Each story has a cover and numbered WebP pages under library/<id>/.
 // A page pairs the line to read with an image description for screen readers.
 window.stillCollection = {
+  stories: [{
+    id:'of-course',
+    title:'Of Course',
+    src:'library/of-course/cover.webp',
+    blurb:'My little brother had his first show. I had one small part to play from the front row.',
+    replyFrame:34,
+    sounds:{1:'two',2:'reply',3:'rehearsal',17:'first',18:'second',20:'desk',23:'reply',24:'stage',34:'two',35:'reply',36:'home'},
+    pages:[
+      ["My little brother knocked twice before every song.", "A boy in a yellow hoodie raises a fist above his acoustic guitar."],
+      ["He waited for me to knock back.", "His big brother taps the back of a wooden chair."],
+      ["For six months, I was his entire audience.", "In a sunlit attic the boy plays between two curtains. His brother sits in the only chair."],
+      ["Tonight, for the first time, I needed a ticket.", "The boy hands him a little ticket marked A1 with a gold star."],
+      ["“You’ll do your part, right?”", "The boy grips his brother’s sleeve at the front door."],
+      ["“Of course.”", "The brothers touch foreheads."],
+      ["I could see the theater from my desk.", "Across the rainy street, the theater lights come on."],
+      ["He marked my seat so he’d know where to look.", "Before the doors open, the boy fixes a gold star to a front-row seat."],
+      ["At six thirty, I was on my way out.", "His ticket in his pocket, the older brother heads for the exit with his jacket."],
+      ["“Can you stay and finish this?”", "A hand in a suit sleeve sets a thick red folder on the desk."],
+      ["I typed, “I can’t. My little brother’s on at seven.”", "He types with the star ticket propped against his monitor."],
+      ["My contract was up for renewal on Friday.", "His finger holds down the backspace key."],
+      ["“Of course.”", "He hangs his head in the blue light of his monitor."],
+      ["“Knew I could count on you.”", "His boss leaves him alone with the file in the empty office."],
+      ["Seven o’clock.", "The boy peers out from behind the red curtain."],
+      ["", "The auditorium is full except for the front-row seat with the golden star."],
+      ["Knock.", "The boy stands alone in a pool of stage light, guitar against his chest."],
+      ["Knock.", "His fist lands on the guitar again."],
+      ["", "He waits, eyes searching the front row."],
+      ["I knocked back. On my desk.", "The older brother taps his desk next to the unused ticket."],
+      ["My brother walked off the stage.", "The boy goes down the steps into the audience with his guitar."],
+      ["", "He stops beside the empty seat with the star."],
+      ["Knock.", "The boy taps the wooden armrest himself."],
+      ["", "Back in the spotlight, the boy plays."],
+      ["I signed the last page at 8:42.", "His brother runs through the rain toward the theater."],
+      ["“Did I miss him?”", "He shows his ticket as the crowd streams out."],
+      ["", "The curtains are closed. He stands alone in the aisle."],
+      ["“I asked why he came down here. He said, ‘That’s my brother’s part.’”", "An usher shines a light at the star on the seat."],
+      ["I tried out a dozen apologies on the way home.", "He rests his forehead against the apartment door."],
+      ["", "The boy has fallen asleep on the couch beside his guitar."],
+      ["There was something on my chair.", "The wooden chair is marked with a yellow star. A slip of paper lies on the seat."],
+      ["", "A handmade ticket reads ‘Second show. When you get home. Seat A1.’"],
+      ["“I’m sorry I missed it.”\n“Do you still know your part?”", "The older brother kneels beside the couch with the guitar. The boy opens his eyes."],
+      ["Knock. Knock.", "The boy looks up at his brother as he knocks twice on his guitar."],
+      ["“Of course.”", "His brother’s knuckles touch the wooden chair beside the star."],
+      ["", "At home, the little brother is playing again. His only audience, still in his work shirt, is in the front row."]
+    ]
+  }],
   characters: [
     {
       id:'climber', title:'The Climber', subtitle:'We Were Never Meant to Survive Alone',
@@ -10,7 +56,7 @@ window.stillCollection = {
       bio:'On every climb she counts the people behind her. Once, halfway up a mountain, someone forgot to count her.'
     },
     {
-      id:'quiet-one', title:'The Quiet One', subtitle:'“You’re Always So Calm.”',
+      id:'quiet-one', title:'The Quiet One', story:'of-course', subtitle:'“You’re Always So Calm.”',
       src:'library/characters/5.webp', related:'#watch/always-so-calm',
       alt:'A tired office worker rolls up a sleeve over red cracks in his arm.',
       bio:'He types a long reply, deletes it and sends “Of course.” The first draft stays with him all the way home.'

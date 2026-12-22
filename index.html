@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#060f1b">
   <title>Still Here — Films, Artwork &amp; Music</title>
-  <meta name="description" content="Watch Still Here films, meet the characters and download the music and artwork.">
+  <meta name="description" content="Read Of Course, an original graphic novel by Still Here. Watch short films and download the music and artwork.">
   <meta property="og:title" content="Still Here — Films, Artwork &amp; Music">
   <meta property="og:description" content="Animated films, artwork and music by Still Here.">
   <meta property="og:image" content="https://stillherecore.github.io/art/preview.jpg">
@@ -18,13 +18,13 @@
   <link rel="preload" href="fonts/BebasNeue_400Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="still.css?v=4">
   <link rel="preload" as="image" href="art/shelter.webp">
-  <script defer src="still.js?v=5"></script>
+  <script defer src="still.js?v=6"></script>
 <link rel="stylesheet" href="studio.css?v=5">
 <script defer src="atmosphere.js?v=5"></script>
 <script defer src="studio.js?v=5"></script>
-  <link rel="stylesheet" href="library.css?v=2">
-  <script defer src="collection.js?v=2"></script>
-  <script defer src="library.js?v=2"></script>
+  <link rel="stylesheet" href="library.css?v=3">
+  <script defer src="collection.js?v=3"></script>
+  <script defer src="library.js?v=3"></script>
   <link rel="canonical" href="https://stillherecore.github.io/">
 </head>
 <body>
@@ -129,12 +129,14 @@
   <div class="section-title">
     <h2 id="library-title">Stickman library</h2>
     <div id="shelves" role="group" aria-label="Browse the library">
-      <a href="#characters" aria-current="true">Characters</a>
+      <a href="#stories" aria-current="true">Stories</a>
+      <a href="#characters">Characters</a>
       <a href="#art">Artwork</a>
     </div>
   </div>
   <div id="library-items"></div>
-  <noscript>Turn on JavaScript to browse the characters and artwork.</noscript>
+  <div id="reading-options" hidden><button type="button" id="reading-restart">Start from the beginning</button></div>
+  <noscript><a href="of-course/">Read Of Course</a> · Turn on JavaScript to browse characters and artwork.</noscript>
 </section>
 <section class="wrap score section-block" id="music" aria-labelledby="scoreTitle">
   <div class="section-title"><h2 id="scoreTitle">Music library</h2><button class="share-song" id="songLink" aria-label="Copy track link"><svg class="i" aria-hidden="true"><use href="#link"/></svg><span>Copy track link</span></button></div>
@@ -218,6 +220,7 @@
       <p id="reader-text" aria-live="polite" aria-atomic="true"></p>
       <div id="reader-extra">
         <a id="reader-related"></a>
+        <a id="reader-novel" href="#read/of-course" hidden>Read Of Course</a>
         <a id="reader-save" download target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#downloadIcon"/></svg> Save art</a>
       </div>
       <div class="reader-controls">
@@ -229,7 +232,7 @@
     </div>
   </div>
 </dialog>
-<dialog id="privacy" aria-labelledby="privacyTitle"><button class="close" aria-label="Close privacy information"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button><h2 id="privacyTitle">Privacy</h2><p>Still Here hosts the films and music on GitHub Pages. This page uses no analytics scripts or tracking cookies.</p><p>GitHub logs IP addresses for security. YouTube, Instagram and Tribute have their own privacy policies when you open their links.</p></dialog>
+<dialog id="privacy" aria-labelledby="privacyTitle"><button class="close" aria-label="Close privacy information"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button><h2 id="privacyTitle">Privacy</h2><p>Still Here hosts the films and music on GitHub Pages. Reading progress is saved only in this browser. This page uses no analytics scripts or tracking cookies.</p><p>GitHub logs IP addresses for security. YouTube, Instagram and Tribute have their own privacy policies when you open their links.</p></dialog>
 <canvas id="ambient" aria-hidden="true"></canvas>
 <dialog id="player" aria-labelledby="filmName">
   <div class="player-panel">
