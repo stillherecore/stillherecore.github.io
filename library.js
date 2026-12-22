@@ -7,6 +7,7 @@
   const picture = $('#reader-art'), stage = $('.reader-stage'), next = $('#reader-next');
   const track = $('#track'), music = $('#reader-music'), share = $('#reader-share');
   const notice = $('#reader-notice'), originalTitle = document.title;
+  const homeShelf = tabs[0].hash.slice(1);
   const slugs = {stories:'read', characters:'meet', art:'art'};
   let shelf, current, page, lastFocus, noticeTimer, startTouch, musicWasPlaying;
 
@@ -40,6 +41,7 @@
         text.append(element('span','open-book','Read story  ·  ' + item.pages.length + ' frames'));
       } else {
         text.append(element('span','synopsis',item.subtitle));
+        if (kind === 'characters') text.append(element('span','profile-note',item.bio));
       }
       card.append(art,text);
       return card;
@@ -51,7 +53,7 @@
     const [prefix, id, n] = location.hash.slice(1).split('/');
     if (!id) return;
     const kind = Object.keys(slugs).find(k => slugs[k] === prefix);
-    if (!kind) return;
+    if (!kind || !shelves[kind]) return;
     const item = shelves[kind].find(entry => entry.id === id);
     if (!item) return;
     const i = item.pages ? Math.max(0, Math.min(item.pages.length - 1, (parseInt(n,10) || 1) - 1)) : 0;
@@ -120,9 +122,14 @@
       return;
     }
     if (reader.open) reader.close();
-    const key = location.hash.slice(1);
+    let key = location.hash.slice(1);
+    // Retired links should still take readers to a live shelf.
+    if ((key === 'stories' && !shelves.stories) || /^(read|meet|art)\//.test(key)) {
+      key = key.startsWith('art/') ? 'art' : 'library';
+      history.replaceState(null,'','#' + key);
+    }
     if (Object.hasOwn(shelves,key) || key === 'library') {
-      showShelf(key === 'library' ? 'stories' : key);
+      showShelf(key === 'library' ? homeShelf : key);
       library.scrollIntoView({block:'start',behavior:'instant'});
     }
   }
@@ -221,6 +228,6 @@
     catch { window.prompt('Copy the link',url); }
   };
   window.addEventListener('hashchange',route);
-  if (!decodeHash() && !Object.hasOwn(shelves,location.hash.slice(1))) showShelf('stories');
+  if (!decodeHash() && !Object.hasOwn(shelves,location.hash.slice(1))) showShelf(homeShelf);
   route();
 })();
