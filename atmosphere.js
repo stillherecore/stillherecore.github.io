@@ -183,8 +183,10 @@ function draw(ms){
  if(key)paint(sky,key,t,box.open&&!film.paused?energy(key,film):soundLevel);
  else if(prevSky)fit(sky);prevSky=key;
 }
-function reset(){cancelAnimationFrame(id);if(!document.hidden){last=0;id=requestAnimationFrame(draw)}}
+const reader=$('#reader');
+function reset(){cancelAnimationFrame(id);if(!document.hidden&&!reader.open){last=0;id=requestAnimationFrame(draw)}}
 motion.addEventListener('change',()=>{for(const c of document.querySelectorAll('.dust,#ambient'))fit(c);reset()});
+new MutationObserver(reset).observe(reader,{attributes:true,attributeFilter:['open']});
 document.addEventListener('visibilitychange',reset);
 window.addEventListener('resize',()=>{if(motion.matches)scene(performance.now()/1000)});
 reset();

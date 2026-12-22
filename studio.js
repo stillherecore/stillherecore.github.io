@@ -11,16 +11,9 @@ const edit={
  'making-a-living':{length:37.61,drop:14.3,cuts:[[0,16.177],[19.95,-14.076],[22.6,51.07]]},
  'price-of-your-dream':{length:53,drop:27.5,cuts:[[0,113.391]]}
 };
-const headers={'Content-Type':'application/json','X-Still-Here':'1'};
-const apiBase='https://stillherecore.fairsycamore32.chatgpt.site/api/';
-const post=(path,payload)=>fetch(apiBase+path,{method:'POST',headers,mode:'cors',credentials:'omit',body:JSON.stringify(payload),keepalive:true});
-function log(event,item){post('event',{event,item}).catch(()=>{})}
-log('visit','home');
-$('#discover').addEventListener('click',()=>log('secret','rain'));
 $('.privacy').onclick=()=>$('#privacy').showModal();
 for(const link of all('a[data-support]'))link.addEventListener('click',()=>{
   audio.pause();film.pause();
-  log('tribute',link.dataset.support||(link.closest('#about')?'about':link.closest('#player')?'player':'home'));
 });
 let toastId;
 function say(msg){
@@ -28,7 +21,7 @@ function say(msg){
  clearTimeout(toastId);toastId=setTimeout(()=>tip.classList.remove('toast'),2100);
 }
 const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-let active=playlist[0],source=full,started=false,watched=false,lastClip=0;
+let active=playlist[0],source=full,lastClip=0;
 let envelopes={},position=0;
 const icon=(button,id)=>button.querySelector('use').setAttribute('href','#'+id);
 const total=()=>Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:source===full?187.2:edit[source].length;
@@ -81,7 +74,7 @@ function resume(){
 }
 function change(id,at,autoplay){
  if(source!==id){
-   audio.pause();source=id;started=false;
+   audio.pause();source=id;
    audio.src=id===full?master:'music/'+id+'.m4a';
    audio.load();
  }
@@ -129,13 +122,10 @@ seek.addEventListener('input',()=>{
 audio.addEventListener('loadedmetadata',()=>syncTime());
 audio.addEventListener('timeupdate',()=>{if(audio.readyState>0)syncTime()});
 audio.addEventListener('pause',syncPlayer);
-audio.addEventListener('playing',()=>{
- if(!started){started=true;log('music_start',source)}
- syncPlayer();
-});
+audio.addEventListener('playing',syncPlayer);
 audio.addEventListener('error',()=>{$('#songError').hidden=false;syncPlayer()});
 audio.addEventListener('ended',()=>{
- log('music_finish',source);started=false;end.hidden=false;syncPlayer();
+ end.hidden=false;syncPlayer();
  if(song.contains(document.activeElement))end.querySelector('h3').focus({preventScroll:true});
 });
 end.querySelector('.replay').onclick=()=>change(source,0,true);
@@ -156,13 +146,8 @@ function deepLink(){
  song.scrollIntoView({behavior:'instant'});
 }
 window.addEventListener('hashchange',deepLink);
-player.addEventListener('scenechange',()=>{watched=false;clipEnd.hidden=true});
-film.addEventListener('playing',()=>{
- if(!watched){watched=true;log('film_start',player.dataset.slug)}
- clipEnd.hidden=true;
-});
+film.addEventListener('playing',()=>{clipEnd.hidden=true});
 film.addEventListener('ended',()=>{
- watched=false;log('film_finish',player.dataset.slug);
  clipEnd.hidden=false;clipEnd.querySelector('h3').focus({preventScroll:true});
 });
 clipEnd.querySelector('.replay').onclick=()=>{clipEnd.hidden=true;film.currentTime=0;film.play().catch(()=>{})};
@@ -173,44 +158,4 @@ $('#toTrack').onclick=e=>{
  song.scrollIntoView({behavior:'instant'});change(full,toMusic(active,stamp),true);
 };
 syncPlayer();syncTime(0);deepLink();
-
-// Poll results come from the shared database, never from estimated or seeded votes.
-const options=all('[data-story]'),refresh=$('#refreshVotes'),note=$('#ballotStatus'),error=$('#pollError');
-const remember=(k,value)=>{try{if(value===undefined)return localStorage.getItem('sh-'+k);localStorage.setItem('sh-'+k,value)}catch{}};
-let voter=remember('poll-1'),choice=remember('pick-1')||'',pending=false;
-if(!voter||!/^[a-f0-9]{32}$/.test(voter)){
- voter=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');choice='';
-}
-function renderResults(data){
- const total=options.reduce((n,el)=>n+data[el.dataset.story],0);
- if(!Number.isFinite(total))throw Error();
- for(const button of options){
-  const k=button.dataset.story,selected=choice===k,percent=total?Math.round(data[k]*100/total):0;
-  button.setAttribute('aria-pressed',String(selected));
-  button.querySelector('.decision b').textContent=selected?'✓ Your vote':choice?'Switch':'Vote';
-  button.querySelector('.decision em').textContent=percent+'% · '+data[k];
-  button.querySelector('.tally span').style.width=percent+'%';
- }
- note.textContent=total+(total===1?' vote':' votes')+(choice?' · You can change your vote.':' · Tap a story to vote.');
- refresh.textContent='Refresh results';
-}
-async function poll(story){
- if(pending)return;
- pending=true;error.hidden=true;
- options.forEach(b=>b.disabled=true);refresh.disabled=true;
- try{
-  const request=story?post('poll',{story,voter}):fetch(apiBase+'poll',{cache:'no-store',mode:'cors',credentials:'omit'});
-  const result=await request;if(!result.ok)throw Error();
-  const data=await result.json();
-  if(story){choice=story;remember('poll-1',voter);remember('pick-1',choice)}
-  renderResults(data);
- }catch(e){error.textContent=story?'Couldn’t confirm your vote. Tap the story to try again.':'Couldn’t load the votes. Try again.';
-  const backup=document.createElement('a');backup.textContent='Open the original poll';
-  backup.href='https://stillherecore.fairsycamore32.chatgpt.site/#vote';backup.target='_blank';backup.rel='noopener noreferrer';
-  error.append(' ',backup);error.hidden=false}
- finally{pending=false;options.forEach(b=>b.disabled=false);refresh.disabled=false}
-}
-options.forEach(b=>b.onclick=()=>poll(b.dataset.story));
-refresh.onclick=()=>poll();
-if(choice)poll();
 })();

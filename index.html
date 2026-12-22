@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#060f1b">
-  <title>Still Here — Short Animated Films</title>
-  <meta name="description" content="Watch short animated films by Still Here, listen to Fragile Minor Key and vote for the next story.">
-  <meta property="og:title" content="Still Here — Short Animated Films">
-  <meta property="og:description" content="Short animated films and original music by Still Here.">
+  <title>Still Here — Films, Stories &amp; Music</title>
+  <meta name="description" content="Watch Still Here films, read illustrated stories, meet the characters and download the music and artwork.">
+  <meta property="og:title" content="Still Here — Films, Stories &amp; Music">
+  <meta property="og:description" content="Animated films, illustrated stories, artwork and music by Still Here.">
   <meta property="og:image" content="https://stillherecore.github.io/art/preview.jpg">
   <meta property="og:image:alt" content="Two figures share a glowing yellow umbrella in the rain.">
   <meta property="og:url" content="https://stillherecore.github.io/">
@@ -18,10 +18,13 @@
   <link rel="preload" href="fonts/BebasNeue_400Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="still.css?v=4">
   <link rel="preload" as="image" href="art/shelter.webp">
-  <script defer src="still.js?v=4"></script>
-<link rel="stylesheet" href="studio.css?v=4">
-<script defer src="atmosphere.js?v=4"></script>
-<script defer src="studio.js?v=4"></script>
+  <script defer src="still.js?v=5"></script>
+<link rel="stylesheet" href="studio.css?v=5">
+<script defer src="atmosphere.js?v=5"></script>
+<script defer src="studio.js?v=5"></script>
+  <link rel="stylesheet" href="library.css?v=1">
+  <script defer src="collection.js?v=1"></script>
+  <script defer src="library.js?v=1"></script>
   <link rel="canonical" href="https://stillherecore.github.io/">
 </head>
 <body>
@@ -34,12 +37,14 @@
 <symbol id="link" viewBox="0 0 24 24"><path d="M10 14l4-4M7 10l-2 2a5 5 0 0 0 7 7l2-2M10 7l2-2a5 5 0 0 1 7 7l-2 2"/></symbol>
 <symbol id="skipIcon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m4 5 12 7-12 7zM17 5h2v14h-2z"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4h4v16H6zm8 0h4v16h-4z"/></symbol>
-<symbol id="phones" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0 1 18 0v4M3 15a2 2 0 0 1 2-2h2v8H5a2 2 0 0 1-2-2Zm18 0a2 2 0 0 0-2-2h-2v8h2a2 2 0 0 0 2-2Z"/></symbol><symbol id="musicnote" viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2M9 17q0 4-4 4c-4 0-4-5 0-5h4M21 15q0 4-4 4c-4 0-4-5 0-5h4"/></symbol><symbol id="replay" viewBox="0 0 24 24"><path d="M4 10a8.6 8.6 0 1 1 .8 7M4 4v6h6"/></symbol><symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol><symbol id="reel" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 4v16m8 0V4M4 9h4m-4 6h4m8-6h4m-4 6h4M8 12h8"/></symbol><symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="bars" viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-16v12m5-8v4"/></symbol></defs></svg>
+<symbol id="phones" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0 1 18 0v4M3 15a2 2 0 0 1 2-2h2v8H5a2 2 0 0 1-2-2Zm18 0a2 2 0 0 0-2-2h-2v8h2a2 2 0 0 0 2-2Z"/></symbol><symbol id="musicnote" viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2M9 17q0 4-4 4c-4 0-4-5 0-5h4M21 15q0 4-4 4c-4 0-4-5 0-5h4"/></symbol><symbol id="replay" viewBox="0 0 24 24"><path d="M4 10a8.6 8.6 0 1 1 .8 7M4 4v6h6"/></symbol><symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol><symbol id="reel" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 4v16m8 0V4M4 9h4m-4 6h4m8-6h4m-4 6h4M8 12h8"/></symbol><symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="bars" viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-16v12m5-8v4"/></symbol><symbol id="downloadIcon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+<symbol id="shareIcon" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></symbol></defs></svg>
 <a class="skip" href="#films">Skip to films</a>
 <header id="home">
   <div class="wrap topbar">
     <a class="brand" href="#home" aria-label="Still Here home"><img width="52" height="48" src="art/mark.svg" alt=""><span>Still Here</span></a>
-    <nav aria-label="Main"><a href="#films">Films</a><a class="toMusic" href="#music"><svg class="i" aria-hidden="true"><use href="#phones"/></svg> Music</a><a href="#vote">Vote</a><a href="#about">About</a></nav>
+    <nav aria-label="Main"><a href="#films">Films</a><a class="toLibrary" href="#library">Library</a><a class="toMusic" href="#music"><svg class="i" aria-hidden="true"><use href="#phones"/></svg> Music</a><a href="#about">About</a></nav>
     <div class="socials">
       <a href="https://www.youtube.com/@stillherecore" target="_blank" rel="noopener noreferrer" aria-label="Still Here on YouTube"><svg aria-hidden="true" class="i"><use href="#youtube"/></svg><span>YouTube</span></a>
       <a href="https://www.instagram.com/stillhere.again/" target="_blank" rel="noopener noreferrer" aria-label="Still Here on Instagram"><svg aria-hidden="true" class="i"><use href="#instagram"/></svg><span>Instagram</span></a>
@@ -60,7 +65,7 @@
         <path d="M5 19C45 10 101 5 152 4C216 1 270 5 305 10L295 11L301 13C277 12 244 9 225 10L242 12C171 10 111 12 50 19L57 17L4 23L13 20Z"/>
         <path d="M24 15Q91 0 201 2C113 4 58 11 24 15ZM50 22Q158 8 268 15Q175 10 50 22Z"/>
     </svg></span></h1>
-    <p>I make short films about the things we feel but rarely say out loud.</p>
+    <p>I make films and picture stories about the things we feel but rarely say out loud.</p>
     <div class="actions">
       <a data-support class="button primary" href="https://web.tribute.tg/d/X9c" target="_blank" rel="noopener noreferrer" aria-label="Support my work on Tribute (opens in a new tab)"><svg aria-hidden="true" class="i"><use href="#heart"/></svg>Support my work</a>
       <a class="button secondary" href="#watch/price-of-your-dream" id="watch"><svg aria-hidden="true" class="i"><use href="#play"/></svg>Watch films</a>
@@ -120,8 +125,20 @@
   <noscript><p>Open the films directly</p><a href="films/price-of-your-dream.mp4">They Never See the Price of Your Dream</a> · <a href="films/making-a-living.mp4">The Price of Making a Living</a> · <a href="films/keep-going.mp4">Someone Needs You to Keep Going</a> · <a href="films/survive-alone.mp4">We Were Never Meant to Survive Alone</a> · <a href="films/always-so-calm.mp4">“You’re Always So Calm.”</a></noscript>
 </section>
 
+<section class="wrap section-block" id="library" aria-labelledby="library-title">
+  <div class="section-title">
+    <h2 id="library-title">Stickman library</h2>
+    <div id="shelves" role="group" aria-label="Browse the library">
+      <a href="#stories" aria-current="true">Stories</a>
+      <a href="#characters">Characters</a>
+      <a href="#art">Artwork</a>
+    </div>
+  </div>
+  <div id="library-items"></div>
+  <noscript>Turn on JavaScript to read the illustrated stories and browse the gallery.</noscript>
+</section>
 <section class="wrap score section-block" id="music" aria-labelledby="scoreTitle">
-  <div class="section-title"><h2 id="scoreTitle">Music from the films</h2><button class="share-song" id="songLink" aria-label="Copy track link"><svg class="i" aria-hidden="true"><use href="#link"/></svg><span>Copy track link</span></button></div>
+  <div class="section-title"><h2 id="scoreTitle">Music library</h2><button class="share-song" id="songLink" aria-label="Copy track link"><svg class="i" aria-hidden="true"><use href="#link"/></svg><span>Copy track link</span></button></div>
   <div id="fragile-minor-key" class="deck">
     <div class="artwork">
       <img src="art/always-so-calm.webp" alt="" loading="lazy" width="600" height="800">
@@ -139,7 +156,7 @@
       <div class="wave"><canvas aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="187.2" value="0" step="0.1" aria-label="Seek through track"></div>
       <div class="clock"><span id="elapsed">0:00</span><button id="drop"><svg class="i" aria-hidden="true"><use href="#bolt"/></svg> Jump to drop</button><span id="length">3:07</span></div>
       <div class="transport">
-        <a data-support="music" href="https://web.tribute.tg/d/X9c" target="_blank" rel="noopener noreferrer" aria-label="Support Still Here on Tribute" title="Support Still Here"><svg class="i" aria-hidden="true"><use href="#heart"/></svg></a>
+        <a data-support href="https://web.tribute.tg/d/X9c" target="_blank" rel="noopener noreferrer" aria-label="Support Still Here on Tribute" title="Support Still Here"><svg class="i" aria-hidden="true"><use href="#heart"/></svg></a>
         <button id="before" aria-label="Previous film mix"><svg class="i" aria-hidden="true"><use href="#skipIcon"/></svg></button>
         <button id="listen" aria-label="Play music"><svg class="i" aria-hidden="true"><use href="#play"/></svg></button>
         <button id="after" aria-label="Next film mix"><svg class="i" aria-hidden="true"><use href="#skipIcon"/></svg></button>
@@ -152,20 +169,18 @@
       <button type="button" id="backToSong" aria-label="Back to music player"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button>
   <div><svg class="i" aria-hidden="true"><use href="#heart"/></svg><h3 tabindex="-1">Every story starts<br>with a single frame.</h3>
   <p>Your support helps me create the next one.</p>
-  <a href="https://web.tribute.tg/d/X9c" class="button primary" data-support="music_end" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#heart"/></svg>Support Still Here</a>
+  <a href="https://web.tribute.tg/d/X9c" class="button primary" data-support target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#heart"/></svg>Support Still Here</a>
   <small>Via Tribute in RUB · Fees may apply</small>
   <button type="button" class="replay"><svg class="i" aria-hidden="true"><use href="#replay"/></svg> Listen again</button></div>
 </div>
   </div>
-  <h3 class="subheading">Hear it in these films</h3>
-  <div id="versions"><button data-version="always-so-calm" aria-label="Play film mix for “You’re Always So Calm.”"><img width="58" height="58" loading="lazy" src="art/always-so-calm.webp" alt=""><span>“You’re Always So Calm.”</span><small>0:57</small><svg class="i" aria-hidden="true"><use href="#play"/></svg></button><button data-version="making-a-living" aria-label="Play film mix for The Price of Making a Living"><img width="58" height="58" loading="lazy" src="art/making-a-living.webp" alt=""><span>The Price of Making a Living</span><small>0:38</small><svg class="i" aria-hidden="true"><use href="#play"/></svg></button><button data-version="price-of-your-dream" aria-label="Play film mix for They Never See the Price of Your Dream"><img width="58" height="58" loading="lazy" src="art/price-of-your-dream.webp" alt=""><span>They Never See the Price of Your Dream</span><small>0:53</small><svg class="i" aria-hidden="true"><use href="#play"/></svg></button></div>
-</section>
-<section class="wrap ballot section-block" id="vote" aria-labelledby="voteTitle">
-  <div class="section-title"><h2 id="voteTitle">Choose the next story</h2></div>
-  <p>Which film would you like me to make next?</p>
-  <div id="choices"><button class="choice" data-story="match" aria-pressed="false"><span class="frame"><img loading="lazy" alt="" src="art/futures.webp" style="left:-0%"></span><span class="pitch"><strong>The Last Match</strong><span>Two strangers in a blizzard. Only one match left.</span><span class="tally"><span></span></span><span class="decision"><b>Vote</b><em></em></span></span></button><button class="choice" data-story="time" aria-pressed="false"><span class="frame"><img loading="lazy" alt="" src="art/futures.webp" style="left:-100%"></span><span class="pitch"><strong>Borrowed Time</strong><span>He can buy more time. Someone else pays.</span><span class="tally"><span></span></span><span class="decision"><b>Vote</b><em></em></span></span></button><button class="choice" data-story="mirror" aria-pressed="false"><span class="frame"><img loading="lazy" alt="" src="art/futures.webp" style="left:-200%"></span><span class="pitch"><strong>The Other Side</strong><span>One night, his reflection walks away.</span><span class="tally"><span></span></span><span class="decision"><b>Vote</b><em></em></span></span></button></div>
-  <div class="vote-info"><span id="ballotStatus" role="status">Tap a story to vote.</span><button id="refreshVotes">Show results</button></div>
-  <p id="pollError" role="alert" hidden></p>
+  <div class="full-download">
+    <div><strong>Fragile Minor Key</strong><small>Full track · 3:07 · 4.2 MB</small></div>
+    <a class="get-file" aria-label="Download the full track Fragile Minor Key as MP3" href="music/fragile-minor-key.mp3" download="Still Here - Fragile Minor Key.mp3" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#downloadIcon"/></svg> Download MP3</a>
+  </div>
+  <h3 class="subheading">Film mixes</h3>
+  <p class="mix-note">Three edits of Fragile Minor Key with sound effects from the films. Download each mix as an M4A file.</p>
+  <div id="versions"><div class="mix-row"><button data-version="always-so-calm" aria-label="Play film mix for “You’re Always So Calm.”"><img width="58" height="58" loading="lazy" src="art/always-so-calm.webp" alt=""><span>“You’re Always So Calm.”</span><small>0:57</small><svg class="i" aria-hidden="true"><use href="#play"/></svg></button><a class="mix-download" href="music/always-so-calm.m4a" download="Still Here - always-so-calm - Film Mix.m4a" aria-label="Download “You’re Always So Calm.” film mix as M4A" title="Download M4A" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#downloadIcon"/></svg></a></div><div class="mix-row"><button data-version="making-a-living" aria-label="Play film mix for The Price of Making a Living"><img width="58" height="58" loading="lazy" src="art/making-a-living.webp" alt=""><span>The Price of Making a Living</span><small>0:38</small><svg class="i" aria-hidden="true"><use href="#play"/></svg></button><a class="mix-download" href="music/making-a-living.m4a" download="Still Here - making-a-living - Film Mix.m4a" aria-label="Download The Price of Making a Living film mix as M4A" title="Download M4A" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#downloadIcon"/></svg></a></div><div class="mix-row"><button data-version="price-of-your-dream" aria-label="Play film mix for They Never See the Price of Your Dream"><img width="58" height="58" loading="lazy" src="art/price-of-your-dream.webp" alt=""><span>They Never See the Price of Your Dream</span><small>0:53</small><svg class="i" aria-hidden="true"><use href="#play"/></svg></button><a class="mix-download" href="music/price-of-your-dream.m4a" download="Still Here - price-of-your-dream - Film Mix.m4a" aria-label="Download They Never See the Price of Your Dream film mix as M4A" title="Download M4A" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#downloadIcon"/></svg></a></div></div>
 </section>
 <section class="wrap creator" id="about" aria-labelledby="artist">
   <div class="study" aria-hidden="true">
@@ -185,7 +200,37 @@
   <div><h2>Follow Still Here</h2><p>Watch new shorts on YouTube and Instagram.</p></div>
   <div class="network"><a href="https://www.youtube.com/@stillherecore" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i"><use href="#youtube"/></svg>@stillherecore</a><a href="https://www.instagram.com/stillhere.again/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i"><use href="#instagram"/></svg>@stillhere.again</a></div>
 </div><div class="wrap bottom"><a class="brand" href="#home" aria-label="Still Here home"><img width="52" height="48" src="art/mark.svg" alt=""><span>Still Here</span></a><button class="copy-site" data-copy><svg aria-hidden="true" class="i"><use href="#link"/></svg><span>Copy site link</span></button><button class="privacy">Privacy</button><span>© 2026 Still Here</span></div></footer>
-<dialog id="privacy" aria-labelledby="privacyTitle"><button class="close" aria-label="Close privacy information"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button><h2 id="privacyTitle">Privacy</h2><p>This site counts visits, play starts, completions, hidden scene discoveries and clicks to Tribute by day. These counters contain no names or profiles.</p><p>If you vote, your browser saves a random voting key and the story you picked. The poll stores the key with your choice so you can change your vote. Other visitors see totals only.</p><p>Donations open on Tribute. Its payment terms and privacy policy apply there.</p></dialog>
+<dialog id="reader" aria-labelledby="reader-title" aria-describedby="reader-text">
+  <div class="reader-layout">
+    <div class="reader-head">
+      <h2 id="reader-title"></h2>
+      <button id="reader-share" title="Share link" aria-label="Share link"><svg class="i" aria-hidden="true"><use href="#shareIcon"/></svg></button>
+      <button class="close" aria-label="Close reader"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="reader-stage">
+      <img id="reader-art" alt="" draggable="false">
+      <p id="reader-error" hidden>Image unavailable. <button id="reader-retry">Try again</button></p>
+    </div>
+    <div class="reader-body">
+      <div class="reader-meta">
+        <span id="reader-position"></span>
+        <span id="reader-progress" aria-hidden="true"></span>
+      </div>
+      <p id="reader-text" aria-live="polite" aria-atomic="true"></p>
+      <div id="reader-extra">
+        <a id="reader-related"></a>
+        <a id="reader-save" download target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#downloadIcon"/></svg> Save art</a>
+      </div>
+      <div class="reader-controls">
+        <button id="reader-prev" aria-label="Previous"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg> Back</button>
+        <button id="reader-music" aria-pressed="false" aria-label="Play music"><svg class="i" aria-hidden="true"><use href="#phones"/></svg><span>Music</span></button>
+        <button id="reader-next"><span>Next</span> <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <span id="reader-notice" role="status"></span>
+    </div>
+  </div>
+</dialog>
+<dialog id="privacy" aria-labelledby="privacyTitle"><button class="close" aria-label="Close privacy information"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button><h2 id="privacyTitle">Privacy</h2><p>Still Here hosts the films and music on GitHub Pages. This page uses no analytics scripts or tracking cookies.</p><p>GitHub logs IP addresses for security. YouTube, Instagram and Tribute have their own privacy policies when you open their links.</p></dialog>
 <canvas id="ambient" aria-hidden="true"></canvas>
 <dialog id="player" aria-labelledby="filmName">
   <div class="player-panel">
@@ -194,7 +239,7 @@
     <div class="finale" hidden id="filmThanks" role="group" aria-label="Thanks for watching">
   <div><svg class="i" aria-hidden="true"><use href="#heart"/></svg><h3 tabindex="-1">Every story starts<br>with a single frame.</h3>
   <p>Your support helps me create the next one.</p>
-  <a href="https://web.tribute.tg/d/X9c" class="button primary" data-support="film_end" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#heart"/></svg>Support Still Here</a>
+  <a href="https://web.tribute.tg/d/X9c" class="button primary" data-support target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#heart"/></svg>Support Still Here</a>
   <small>Via Tribute in RUB · Fees may apply</small>
   <button type="button" class="replay"><svg class="i" aria-hidden="true"><use href="#replay"/></svg> Watch again</button></div>
 </div><div id="playbackError" hidden><p>Couldn’t load this film.</p><a class="button secondary" id="direct">Open video</a></div></div>

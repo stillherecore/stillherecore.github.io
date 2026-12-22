@@ -38,7 +38,7 @@ button,a{touch-action:manipulation}
 .wave canvas,.wave input{position:absolute;inset:0;height:100%;width:100%;margin:0}
 .wave input{cursor:pointer;opacity:0}
 .wave:focus-within{outline:2px solid #ffc159;border-radius:3px;outline-offset:3px}
-.clock,.transport,.vote-info{display:flex;align-items:center;justify-content:space-between}
+.clock,.transport{display:flex;align-items:center;justify-content:space-between}
 .clock{font:.875rem/1 Mono,monospace;color:#cadaea}
 .clock button{font:700 .94rem DM,sans-serif;color:var(--accent)}
 .clock button .i{width:17px}
@@ -69,25 +69,6 @@ button,a{touch-action:manipulation}
 .replay:hover{color:var(--accent)}
 #filmThanks{padding:12px}
 #songThanks{--glow:255,176,51}
-#vote .section-title{margin-bottom:10px}
-.ballot p{font-size:clamp(1rem,1.3vw,1.3rem);color:var(--ash)}
-#choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,2vw,36px);margin:29px 0 12px}
-.choice{display:flex;flex-direction:column;text-align:left;gap:18px}
-.frame{display:block;position:relative;width:100%;overflow:hidden;aspect-ratio:1.17;border-radius:12px;transition:box-shadow .3s}
-.frame img{width:300%;position:absolute;top:50%;transform:translateY(-50%);transition:width .34s;pointer-events:none}
-.choice[aria-pressed=true] .frame,.choice:hover .frame{box-shadow:0 0 0 2px var(--accent)}
-.pitch{display:flex;flex-direction:column;flex:1;width:100%;gap:7px;line-height:1.37}
-.pitch strong{font:400 clamp(2rem,2.6vw,3rem)/1 Screen,Impact,sans-serif;letter-spacing:.02em}
-.pitch>span:first-of-type{color:var(--ash);max-width:28em;margin-bottom:8px}
-.tally{background:#223448;width:100%;margin-top:auto;height:5px;border-radius:5px;overflow:hidden}
-.tally span{height:100%;width:0;display:block;background:var(--accent);transition:width .35s}
-.decision{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.decision b{font-size:1rem;color:var(--accent);display:inline-flex;align-items:center;gap:5px;min-height:34px}
-.decision em{font:normal .925rem DM,sans-serif;color:#d4deec}
-.choice:disabled{opacity:.68}
-.vote-info{gap:20px;border-top:1px solid var(--line);padding-top:10px;color:var(--ash);font-size:.94rem}
-.vote-info button{min-height:44px;flex-shrink:0;color:#ffcc71;text-decoration:underline;text-underline-offset:4px}
-#pollError{color:#ffb4a1}
 #privacy{padding:32px;background:#0c1a28}
 #privacy h2{font-size:2.2rem}
 #privacy p{color:#cedaea;margin-top:14px}
@@ -131,24 +112,13 @@ button,a{touch-action:manipulation}
  #versions button small,#versions button .i{display:block}
  #versions button .i{margin-right:5px}
  .subheading{margin:25px 0 6px}
- #choices{display:flex;flex-direction:column;gap:21px;margin:20px 0 16px}
- .choice{display:grid;grid-template-columns:34% 1fr;align-items:stretch;gap:16px}
- .frame{height:100%;min-height:144px;aspect-ratio:auto;background:#102338}
- .frame img{height:100%;object-fit:cover;object-position:center}
- .choice:nth-child(1) img{object-position:left}.choice:nth-child(3) img{object-position:right}
- .pitch{padding:4px 0;gap:6px}.pitch strong{font-size:1.775rem}
- .pitch>span:first-of-type{font-size:.965rem}.decision b,.decision em,.vote-info{font-size:.875rem}
  .bottom{gap:8px 16px}.bottom .brand{font-size:1.35rem}
  .player-actions :is(a,button){white-space:nowrap}
- .vote-info{gap:10px}
 }
 @media(max-width:380px){
  .toMusic .i{display:none}.topbar{gap:5px}.brand{font-size:1.32rem}.socials a{min-width:39px}
  #versions button small{display:none}
  .modes button{font-size:.875rem;gap:5px}
- .choice{gap:12px}.pitch strong{font-size:1.65rem}
- .pitch>span:first-of-type{font-size:.9rem}
- .decision b,.decision em{font-size:.82rem}
  #message{font-size:.92rem}
 }
 @media(max-height:430px){.finale>div>.i{display:none}.finale h3{font-size:1.7rem}.finale p{font-size:.93rem;margin-bottom:8px}.finale .button{min-height:40px;padding-block:8px}.finale .replay{margin-top:0}}
@@ -157,7 +127,6 @@ button,a{touch-action:manipulation}
 #player .player-panel{position:relative;z-index:3;isolation:isolate;background:linear-gradient(130deg,rgba(var(--glow),.16),#0b1420 65%),#0a1119}
 #ambient.theater{z-index:1}
 #player::backdrop{backdrop-filter:blur(4px)}
-@media(max-width:760px){.choice:nth-child(1) img{object-position:16.667%}.choice:nth-child(3) img{object-position:83.333%}}
 @media(prefers-reduced-motion:reduce){.dust,#ambient{display:none}}
 #backToSong{position:absolute;top:7px;right:7px;display:grid;place-items:center;width:44px;height:44px;font-size:1.28rem;background:#0b1524dd;border-radius:50%;color:#fff}
 #backToSong:hover{color:var(--accent)}

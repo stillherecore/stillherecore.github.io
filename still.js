@@ -2,7 +2,7 @@
 (() => {
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
-const player = $('#player'), video = $('#player video');
+const player = $('#player'), video = $('#player video'), reader = $('#reader');
 const films = $$('.film');
 const titles = films.map(f => f.querySelector('h3').textContent);
 const initialTitle = document.title;
@@ -154,7 +154,7 @@ function updateMotion(){
   motion.querySelector('use').setAttribute('href',moving?'#pause':'#play');
 }
 function syncMotion(){
-  if(paused||!shown||document.hidden||player.open) shot.pause();
+  if(paused||!shown||document.hidden||player.open||reader.open) shot.pause();
   else if(shot.paused) shot.play().catch(e=>{
     if(e.name!=='AbortError')updateMotion();
   });
@@ -171,7 +171,8 @@ preference.addEventListener('change',()=>{paused=preference.matches;syncMotion()
 document.addEventListener('visibilitychange',syncMotion);
 window.addEventListener('pageshow',syncMotion);
 new IntersectionObserver(es=>{shown=es[0].isIntersecting;syncMotion()}).observe(shot);
-new MutationObserver(syncMotion).observe(player,{attributes:true,attributeFilter:['open']});
+const modalObserver = new MutationObserver(syncMotion);
+for(const modal of [player, reader]) modalObserver.observe(modal,{attributes:true,attributeFilter:['open']});
 syncMotion();
 
 // Draw an original animation study from articulated running poses.
