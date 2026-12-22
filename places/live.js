@@ -1,0 +1,189 @@
+'use strict';
+(function(){
+  const $=s=>document.querySelector(s), A=globalThis.StillArt;
+  const stage=$('[data-scene]'), pause=$('.pl-motion'), mode=stage.dataset.scene;
+  const opt={kind:stage.dataset.kind,time:0,after:0,choice:''};
+  stage.querySelector('svg').insertAdjacentHTML('afterbegin',A.defs);
+  const layer=$('.pl-layer'), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t=1.6,visible=true,last=0,raf=0,stopped=reduced,advance=()=>{},stills=false;
+  // Only one scene is active on a page. No ticking while off screen or in a hidden tab.
+  function paint(){layer.innerHTML=A[mode](t,opt)}
+  function frame(now){
+    raf=0;
+    if(document.hidden||!visible||stopped||stills)return;
+    if(!last||now-last>=49){
+      const dt=last?Math.min(.13,(now-last)/1000):0;
+      last=now;t+=dt;advance(dt);paint();
+    }
+    run();
+  }
+  function run(){
+    if(!document.hidden&&visible&&!stopped&&!stills&&!raf)raf=requestAnimationFrame(frame);
+  }
+  function motion(stop){
+    stopped=stop;last=0;
+    const label=stopped?'Play animation':'Pause animation';
+    pause.setAttribute('aria-label',label);pause.title=label;pause.textContent=stopped?'▶':'Ⅱ';
+    run();
+  }
+  pause.onclick=()=>motion(!stopped);
+  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{
+    visible=e.isIntersecting;last=0;run();
+  }).observe(stage);
+  document.addEventListener('visibilitychange',()=>{last=0;run()});
+  const send=$('[data-share]');
+  if(send)send.onclick=async()=>{
+    const url=$('link[rel="canonical"]').href, title=$('h1').textContent;
+    const status=$('.pl-feedback');
+    status.textContent='';
+    if(navigator.share){
+      try{await navigator.share({title,url});return}catch(err){if(err.name==='AbortError')return}
+    }
+    try{await navigator.clipboard.writeText(url);status.textContent='Link copied.'}
+    catch{window.prompt('Copy this link',url)}
+  };
+  if(mode==='bench'){
+    const key='still-here.bench.1', count=$('[data-count]'),caption=$('[data-caption]'),sit=$('[data-sit]');
+    const words=['','We can sit here without saying a thing.','I brought two this time.','Come a little closer. It’s starting to rain.',
+      'I drew us the way we looked that day.','Look up. There’s the first one.','This time I remembered the umbrella.',
+      'Just five more minutes.','I wonder where it’ll land.','You can keep this one.','I saved you a seat.'];
+    const read=()=>{
+      try{
+        const d=JSON.parse(localStorage.getItem(key));
+        if(Number.isSafeInteger(d?.n)&&d.n>0&&Number.isFinite(d.at)&&d.at>0&&d.at<=Date.now())return d;
+      }catch{}
+      return {n:0,at:0};
+    };
+    const due=d=>!d.at||Date.now()-d.at>=1800000||new Date(d.at).toDateString()!==new Date().toDateString();
+    const chapter=n=>n<=10?n:2+(n-11)%9;
+    let here=false, meeting=read();
+    Object.assign(opt,{hour:new Date().getHours(),chapter:chapter(meeting.n+(due(meeting)?1:0)),elapsed:-1,touch:0});
+    if(meeting.n){
+      caption.textContent=Date.now()-meeting.at>3*86400000?'It’s been a while. I kept your spot.':'You’re back. I’m glad.';
+      count.textContent=`Meeting ${meeting.n+(due(meeting)?1:0)} · By the water`;
+    }
+    function join(){
+      if(here){
+        opt.touch=1;paint();
+        if(stopped)setTimeout(()=>{opt.touch=0;paint()},1100);
+        return;
+      }
+      here=true;
+      meeting=read();
+      if(due(meeting)){
+        meeting={n:meeting.n+1,at:Date.now()};
+        try{localStorage.setItem(key,JSON.stringify(meeting))}
+        catch{$('[data-memory]').textContent='Your browser has disabled saving. You can still sit here.'}
+      }
+      opt.chapter=chapter(meeting.n);opt.elapsed=stopped?6:0;
+      caption.textContent=stopped?words[opt.chapter]:'There you are.';
+      count.textContent=`Meeting ${meeting.n} · By the water`;
+      sit.textContent='Send a heart ♡';paint();
+    }
+    sit.onclick=join;$('.pl-hit').onclick=join;
+    advance=dt=>{
+      opt.hour=new Date().getHours();
+      if(here&&opt.elapsed<6){
+        const prev=opt.elapsed;opt.elapsed+=dt;
+        if(prev<3.6&&opt.elapsed>=3.6)caption.textContent=words[opt.chapter];
+      }
+      opt.touch=Math.max(0,opt.touch-dt*.72);
+    };
+  }
+  if(mode==='weight'||mode==='train'){
+    const prompt=$('[data-prompt]'),opening=prompt.textContent,buttons=$('[data-options]'),end=$('[data-end]');
+    const hold=$('[data-hold]'),start=$('[data-start]'),choices=[...document.querySelectorAll('[data-pick]')];
+    let held=false,auto=false,started=false;
+    const say=msg=>{if(prompt.textContent!==msg)prompt.textContent=msg};
+    function finish(msg){
+      stills=true;pause.hidden=true;
+      buttons.hidden=true;end.hidden=false;say(msg);
+    }
+    $('[data-again]').onclick=()=>{
+      opt.time=opt.after=0;opt.choice='';held=auto=started=stills=false;
+      end.hidden=true;buttons.hidden=pause.hidden=false;
+      $('.pl-feedback').textContent='';say(opening);
+      if(start){start.hidden=false;choices.forEach(b=>b.hidden=true)}
+      if(hold)hold.style.setProperty('--held','0%');
+      paint();motion(reduced);(hold||start).focus({preventScroll:true});
+    };
+    if(hold){
+      function press(){
+        if(opt.time>=6||stills)return;
+        held=true;motion(false);
+      }
+      function release(){
+        if(!held)return;
+        held=false;
+        if(!auto&&opt.time<6)say('Hold again to keep going.');
+      }
+      hold.onpointerdown=e=>{
+        if(e.button!==0||e.isPrimary===false)return;
+        hold.setPointerCapture?.(e.pointerId);press();
+      };
+      for(const event of ['pointerup','pointercancel','lostpointercapture'])hold.addEventListener(event,release);
+      hold.oncontextmenu=e=>e.preventDefault();
+      hold.onkeydown=e=>{
+        if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)press()}
+      };
+      hold.onkeyup=release;hold.onblur=release;
+      window.addEventListener('blur',release);
+      document.addEventListener('visibilitychange',()=>{if(document.hidden)release()});
+      $('[data-auto]').onclick=()=>{auto=true;motion(false)};
+      advance=dt=>{
+        if(!auto&&!held&&opt.time<6)return;
+        opt.time+=dt;
+        if(opt.time<6){
+          hold.style.setProperty('--held',`${opt.time/6*100}%`);
+          say(auto?'He’s trying to stand.':opt.time<2.8?'Keep holding.':'Just a little longer.');
+        }else{
+          buttons.hidden=true;
+          say(opt.time<7.4?'Someone saw you.':opt.time<9.5?'Someone else is coming.':opt.time<11?'Now there are three of you.':'Look around.');
+          if(opt.time>=16.3)finish('How long have you been carrying yours alone?');
+        }
+      };
+    }else{
+      start.onclick=()=>{started=true;start.hidden=true;motion(false)};
+      for(const b of choices)b.onclick=()=>{
+        opt.choice=b.dataset.pick;buttons.hidden=true;motion(false);
+        say(opt.choice==='stay'?'The doors close.':'You leave him something warm.');
+      };
+      advance=dt=>{
+        if(!started)return;
+        if(opt.time<8){
+          opt.time=Math.min(8,opt.time+dt);
+          say(opt.time<3.6?'There’s room now.':opt.time<7.65?'He can barely keep his eyes open.':'This is your stop.');
+          if(opt.time===8)choices.forEach(b=>b.hidden=false);
+        }else if(opt.choice){
+          opt.after+=dt;
+          if(opt.after>=4.25)finish(opt.choice==='stay'?'I stayed so he could sleep. I woke up on his shoulder.':'He never learned my name. He went home in my scarf.');
+        }
+      };
+    }
+  }
+  paint();motion(stopped);
+  const compare=$('[data-compare]');
+  if(compare){
+    const cuts=[...document.querySelectorAll('.pl-cuts video')],error=$('[data-error]');
+    let playing=false,version=0;
+    function stop(){
+      playing=false;version++;
+      cuts.forEach(v=>v.pause());compare.textContent='Replay both cuts';
+    }
+    compare.onclick=async()=>{
+      if(playing){stop();return}
+      const token=++version;
+      error.textContent='';playing=true;compare.textContent='Stop';
+      try{
+        await Promise.all(cuts.map(v=>{v.muted=true;v.currentTime=0;return v.play()}));
+        if(playing&&token===version)cuts.forEach(v=>{v.currentTime=0});
+      }catch{
+        if(token!==version)return;
+        stop();cuts.forEach(v=>{v.controls=true});
+        error.textContent='Use the play buttons to watch the cuts separately.';
+      }
+    };
+    cuts.forEach(v=>v.addEventListener('ended',()=>{if(playing&&cuts.every(c=>c.ended))stop()}));
+    document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()});
+  }
+})();

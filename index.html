@@ -27,6 +27,12 @@
   <script defer src="library.js?v=4"></script>
   <link rel="stylesheet" href="wallpapers/walls.css?v=1">
   <script defer src="wallpapers/walls.js?v=1"></script>
+<!-- places:head -->
+<link rel="stylesheet" href="places/places.css?v=1">
+<script defer src="places/art.js?v=1"></script>
+<script defer src="places/live.js?v=1"></script>
+<script defer src="places/city.js?v=1"></script>
+<!-- /places:head -->
   <link rel="canonical" href="https://stillherecore.github.io/">
 </head>
 <body>
@@ -79,6 +85,25 @@
     <button id="motion" aria-label="Play animation" title="Play animation"><svg aria-hidden="true" class="i"><use href="#play"/></svg></button>
   </div>
 </section>
+<!-- places:visit -->
+<div class="wrap pl-jumps" role="navigation" aria-label="Explore Still Here">
+    <a href="#bench">The bench</a><a href="#interactive">Stories</a><a href="#for-someone">Send a card</a><a href="#behind">Behind the scenes</a><a href="#city">Night city</a>
+  </div>
+  <section class="wrap pl-section" id="bench" aria-label="The bench"><div class="pl-grid pl-meet">
+    <div class="pl-stage pl-bench" data-scene="bench" data-kind="" style="aspect-ratio:900/600">
+      <img src="places/art/quay.webp" width="900" height="600" alt="" loading="lazy">
+      <svg viewBox="0 0 900 600" role="img" aria-label="A friend in a red scarf waits for you on a bench by the water." xmlns="http://www.w3.org/2000/svg"><g class="pl-layer"></g></svg>
+<button class="pl-hit" tabindex="-1" aria-hidden="true">Sit down</button>
+      <button class="pl-motion" aria-label="Pause animation" title="Pause animation">Ⅱ</button>
+    </div>
+    <div class="pl-notes"><div class="pl-meta" data-count>By the water</div>
+      <h2>Stay a little longer</h2>
+      <p class="pl-lead" role="status" data-caption>There’s room for one more.</p>
+      <div class="pl-row"><button class="pl-action" data-sit>Sit with me</button><a class="pl-quiet" href="bench/">Open the bench ↗</a></div>
+      <p class="pl-fine" data-memory>Come back in half an hour or tomorrow. This browser remembers your visits.</p>
+
+    </div></div></section>
+<!-- /places:visit -->
 <section class="wrap collection" id="films" aria-labelledby="filmsTitle">
   <div class="section-title"><h2 id="filmsTitle">Popular films</h2>
   <a class="channel" aria-label="More on YouTube" href="https://www.youtube.com/@stillherecore" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i"><use href="#youtube"/></svg><span>More on YouTube</span></a></div>
@@ -142,6 +167,32 @@
   <noscript><p>Open the films directly</p><a href="films/price-of-your-dream.mp4">They Never See the Price of Your Dream</a> · <a href="films/making-a-living.mp4">The Price of Making a Living</a> · <a href="films/keep-going.mp4">Someone Needs You to Keep Going</a> · <a href="films/survive-alone.mp4">We Were Never Meant to Survive Alone</a> · <a href="films/always-so-calm.mp4">“You’re Always So Calm.”</a></noscript>
 </section>
 
+<!-- places:more -->
+<section class="wrap pl-section" id="interactive" aria-labelledby="interactive-title">
+  <div class="pl-meta">You’re in the film</div><h2 id="interactive-title">Interactive stories</h2>
+  <div class="pl-films">
+    <a class="pl-tile" href="stories/the-weight/">
+      <img width="600" height="600" loading="lazy" src="places/art/the-weight.jpg" alt="">
+      <div><h3>The Weight</h3><p>Can you hold it with him?</p><span>Hold to help →</span></div>
+    </a>
+    <a class="pl-tile" href="stories/one-more-stop/">
+      <img width="600" height="600" loading="lazy" src="places/art/one-more-stop.jpg" alt="">
+      <div><h3>One More Stop</h3><p>Your stop is next. Someone needs a seat.</p><span>Choose an ending →</span></div>
+    </a>
+  </div>
+</section>
+<section class="wrap pl-section" id="for-someone" aria-labelledby="someone-title">
+  <div class="pl-meta">Animated cards</div><h2 id="someone-title">For someone</h2>
+  <p class="pl-line">Pick the words you wish you could say. Send the link to one person.</p>
+  <div class="pl-cards">
+    <a class="pl-tile" href="for-you/shelter/"><img loading="lazy" src="places/art/shelter.jpg" width="600" height="600" alt=""><span>You don’t have to go through this alone.</span></a>
+    <a class="pl-tile" href="for-you/rest/"><img loading="lazy" src="places/art/rest.jpg" width="600" height="600" alt=""><span>I know you’re tired.</span></a>
+    <a class="pl-tile" href="for-you/light/"><img loading="lazy" src="places/art/light.jpg" width="600" height="600" alt=""><span>I’m glad you exist.</span></a>
+    <a class="pl-tile" href="for-you/stars/"><img loading="lazy" src="places/art/stars.jpg" width="600" height="600" alt=""><span>I wish you could see yourself through my eyes.</span></a>
+    <a class="pl-tile" href="for-you/hand/"><img loading="lazy" src="places/art/hand.jpg" width="600" height="600" alt=""><span>I’m still here.</span></a>
+  </div>
+</section>
+<!-- /places:more -->
 <section class="wrap section-block" id="library" aria-labelledby="library-title">
   <div class="section-title">
     <h2 id="library-title">Stickman library</h2>
@@ -301,12 +352,40 @@
     </div>
   </div>
 </section>
+<!-- places:studio -->
+<section class="wrap pl-section pl-grid pl-studio" id="behind" aria-labelledby="behind-title">
+   <div class="pl-notes"><div class="pl-meta">In production · Animation</div>
+    <h2 id="behind-title">Behind Still Here</h2>
+    <h3>RAGE <span>Part II</span></h3>
+    <p class="pl-lead">It’s Sunday. Watch his eyes as the clock gets close to seven.</p>
+    <p class="pl-line">I’m working on the little movements that give his anger away. Here’s the same shot in two cuts, three seconds each.</p>
+    <div class="pl-row"><button class="pl-action" data-compare>Play both cuts</button><a class="pl-quiet" href="#city">Support the next film ↓</a></div>
+    <p class="pl-fine" role="status" data-error></p>
+   </div>
+   <div class="pl-cuts"><figure><video width="540" height="960" preload="none" muted playsinline poster="behind/early.webp" src="behind/early.mp4" aria-label="Earlier cut of RAGE Part II at the desk"></video><figcaption>Earlier cut</figcaption></figure><figure><video width="540" height="960" preload="none" muted playsinline poster="behind/revised.webp" src="behind/revised.mp4" aria-label="Revised cut of RAGE Part II at the desk"></video><figcaption>Revised cut</figcaption></figure></div>
+</section>
+<section class="wrap pl-section" id="city" aria-labelledby="city-title">
+  <div class="pl-meta">A thank you to everyone who helps</div>
+  <h2 id="city-title">A city of lights</h2>
+  <p class="pl-line">Each donation lights one window. I add the lights by hand after Tribute confirms the payments.</p>
+  <div class="pl-town"><svg viewBox="0 0 960 510" aria-label="The night skyline" role="group" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="pl-tally" role="status">Looking for lights…</div>
+  </div>
+  <div class="pl-district" hidden><button class="pl-quiet" data-prev>← Previous</button><span></span><button class="pl-quiet" data-next>Next →</button></div>
+  <div class="pl-city-foot">
+    <div><p data-thanks aria-live="polite">To the people who make time for these films, thank you.</p>
+      <div class="pl-row" data-windows hidden><button class="pl-quiet" data-back>← Earlier light</button><button class="pl-quiet" data-later>Next light →</button></div>
+    </div>
+    <div><a data-support class="pl-action" href="https://web.tribute.tg/d/XbK" target="_blank" rel="noopener noreferrer">Light a window ↗</a><p class="pl-fine">Tribute · EUR · Service fees may apply</p></div>
+  </div>
+</section>
+<!-- /places:studio -->
 <section class="wrap creator" id="about" aria-labelledby="artist">
   <div class="study" aria-hidden="true">
     <canvas id="runner" width="960" height="510"></canvas>
   </div>
   <div class="story">
-    <div class="kicker"><span></span>Behind Still Here</div>
+    <div class="kicker"><span></span>From the creator</div>
     <h2 id="artist">Why I make these films</h2>
     <p>I make these films after work. Most start with a small moment I can’t shake. Someone stays late. Someone reaches back. Someone finally says no.</p>
     <p>If you recognize yourself in one of those moments, I hope you feel a little less alone.</p>
@@ -349,7 +428,10 @@
     </div>
   </div>
 </dialog>
-<dialog id="privacy" aria-labelledby="privacyTitle"><button class="close" aria-label="Close privacy information"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button><h2 id="privacyTitle">Privacy</h2><p>Still Here hosts the films and music on GitHub Pages. This page uses no analytics scripts or tracking cookies.</p><p>GitHub logs IP addresses for security. YouTube, Instagram and Tribute have their own privacy policies when you open their links.</p></dialog>
+<dialog id="privacy" aria-labelledby="privacyTitle"><button class="close" aria-label="Close privacy information"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button><h2 id="privacyTitle">Privacy</h2><p>Still Here hosts the films and music on GitHub Pages. This page uses no analytics scripts or tracking cookies.</p><!-- places:privacy -->
+<p>The bench stores your visit count and last meeting time in this browser. You can clear them in your browser’s site data. They stay on this device.</p>
+<!-- /places:privacy -->
+<p>GitHub logs IP addresses for security. YouTube, Instagram and Tribute have their own privacy policies when you open their links.</p></dialog>
 <canvas id="ambient" aria-hidden="true"></canvas>
 <dialog id="player" aria-labelledby="filmName">
   <div class="player-panel">
