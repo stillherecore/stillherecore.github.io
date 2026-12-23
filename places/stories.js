@@ -72,7 +72,7 @@
       path(`M7 ${h}H${w-7}`,impact>.1?'#ffc278':'#8c7864',3)+
       many(9,i=>oval(15+rand(i+variant)*(.91*w),rand(i+23)*.75*h+5,rand(i+13)*7+1,1.65,'#091a25',.52)),x,y,1,1,a);
   }
-  function brace(x,ground,top,t,c,mirror=1,raise=1){
+  function brace(x,ground,top,t,c,mirror=1,raise=1,look=0,direction=0){
     const reach=Math.min(244,ground-top),strain=clamp((246-reach)/87),hip=-103+57*strain;
     const neck=-reach+120, jitter=sin(t*3)*1.5;
     const dx=14+strain*14;
@@ -81,15 +81,20 @@
       line(`M0 ${hip}L${29+38*strain} ${hip*.71}L48 -6h17`,18)+
       line(`M0 ${hip}L${dx} ${neck}`,26)+
       line(`M${dx} ${neck} L${dx+62} ${neck-36} L${dx+51} ${-reach*raise+6}h18`,15)+
-      scarf(dx,neck,t,c)+head(dx+7,neck-48+jitter,t,.74,31*strain-17+sin(t*2)*2,0,44)+
+      scarf(dx,neck,t,c)+head(dx+7,neck-48+jitter-5*look,t,lerp(.74,direction,look),
+        lerp(31*strain-17,-14*direction,look)+sin(t*2)*2,0,44,rim,look)+
       line(`M${dx-4} ${neck+3}L${dx-63} ${neck-32}L${dx-53} ${-reach*raise+7}h-18`,15),x,ground,mirror,1);
   }
-  function weight(t,{time=0,pressure=0}={}){
+  function weight(t,opt={}){
+    const {time=0,pressure=0,look=0,contact}=opt;
     const p=time, zoom=ease(p,11,16.3), lift=ease(p,0,2.4),friends=ease(p,6.1,10.8);
     const land=[0,2.85,4.7,6.38];
     const hit=land.slice(1).reduce((a,d)=>a+(p>=d?Math.exp(-(p-d)*8):0),0);
     const load=land.slice(1).reduce((a,d)=>a+ease(p,d,d+.17),0);
     const y=429+46*pressure-34*lift+load*21-65*friends+hit*21+shake(t,(1-friends)*2);
+    // Expose the moving stack in scene coordinates for a stable pointer target.
+    opt.base=y;
+    opt.height=72*(1+Math.floor(load));
     const floor=639;
     let world=glow(320,y,329,.25+friends*.38);
     // Each group supports a separate beam revealed as the camera moves back.
@@ -106,7 +111,8 @@
       world+=many(6,i=>group((i<3?-1:1)*(380+(i%3)*340)+320,650,.73,i));
       world+=many(5,i=>group(-630+473*i,1065,1.08,i));
     }
-    world+=brace(320,floor,y,t,red);
+    const direction=Math.max(-1,Math.min(1,((contact?.x??320)-345)/195));
+    world+=brace(320,floor,y,t,red,1,1,look,direction);
     for(const [when,side,color] of [[6.05,-1,blue],[7.95,1,'#ffb03d']]){
       if(p<when)continue;
       const run=ease(p,when,when+1.92),r=ease(run,.86,1);
@@ -121,6 +127,11 @@
       world+=stone(320-w/2,y-(i+1)*72-(1-drop*drop)*522,w,72,i,hit);
     }
     if(hit>.01)world+=many(21,i=>oval(64+rand(i*2)*510,y+rand(i+24)*80*(1-hit),1+rand(i+3)*5,3,gold,hit));
+    if(contact&&look>0){
+      const x=contact.x, cy=contact.y??y-34;
+      world+=glow(x,y-20,110,.48*look)+glow(x,cy,81,look)+
+        oval(x,cy,9,9,'#fff6b8',look)+glow(330,y+56,115,.1*look);
+    }
     const s=1-.647*zoom;
     return g(world,320*(1-s)+shake(t,hit*7),435*(1-s)+shake(t+.75,hit*12),s)+dust(t,640,760,26);
   }

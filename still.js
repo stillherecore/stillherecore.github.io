@@ -9,8 +9,6 @@ const initialTitle = document.title;
 let index = -1;
 let origin = location.hash.startsWith('#watch/') ? '#films' : location.hash;
 const status = s => { $('#status').textContent=s; };
-// Payment takes place on Tribute. Keep the link usable without JavaScript.
-$('.tip-link').addEventListener('click',()=>video.pause());
 $$('dialog').forEach(d=>{
   d.querySelector('.close').onclick=()=>d.close();
   d.addEventListener('click',e=>{
@@ -69,20 +67,30 @@ document.addEventListener('visibilitychange',()=>{
   refreshAudio();
 });
 
-const end=$('#filmThanks'), nextPoster=$('#watch-next');
-let endTimer;
-function hideEnd(){
-  clearTimeout(endTimer);end.hidden=true;
-  video.controls=true;
-}
+const ending=StillAfter(video,player,'./');
+// A section link replaces the current screening. Closing the dialog must not
+// undo that navigation or leave a stale video on the browser's Back stack.
+for(const a of [$('.city-link'),$('#filmThanks')])a.addEventListener('click',event=>{
+  const link=event.target.closest('a[href^="#"]');
+  if(!link||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
+  event.preventDefault();
+  history.replaceState(null,'',link.hash);
+  player.close();
+  window.dispatchEvent(new Event('hashchange'));
+  const section=$(link.hash);
+  section.scrollIntoView({block:'start',behavior:'instant'});
+  section.setAttribute('tabindex','-1');
+  section.focus({preventScroll:true});
+});
 function openFilm(n,auto){
   if(n<0)return;
   index=n;
   $('#track').pause();
-  hideEnd();
+  ending.reset();
   const slugNow=films[n].dataset.slug;
   $('#toTrack').hidden=!document.querySelector('[data-version="'+slugNow+'"]');
   player.dataset.slug=slugNow;
+  ending.select(slugNow);
   player.dispatchEvent(new Event('scenechange'));
   const {slug,summary}=films[n].dataset;
   const path='films/'+slug+'.mp4';
@@ -116,32 +124,13 @@ $('#openScene').addEventListener('click',e=>{
    const n=films.findIndex(f=>f.hash===e.currentTarget.hash);
    if(n>=0){e.preventDefault();goFilm(n)}
  });
-$('#watch').addEventListener('click',e=>{
-  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
-  e.preventDefault();goFilm(0);
-});
 $('#next').onclick=()=>goFilm((index+1)%films.length);
 video.addEventListener('error',()=>{
   if(video.getAttribute('src'))$('#playbackError').hidden=false;
 });
-nextPoster.onclick=()=>$('#next').click();
-for(const evt of ['play','seeking','emptied'])video.addEventListener(evt, hideEnd);
-video.addEventListener('ended',()=>{
-  clearTimeout(endTimer);
-  const old=index,n=(index+1)%films.length;
-  video.controls=false;
-  endTimer=setTimeout(()=>{
-    if(!player.open||old!==index||!video.ended)return;
-    nextPoster.querySelector('img').src=films[n].querySelector('img').src;
-    nextPoster.querySelector('span').textContent=titles[n];
-    nextPoster.setAttribute('aria-label','Play next film, '+titles[n]);
-    end.hidden=false;
-    status('Film finished. Next film: '+titles[n]);
-  },2000);
-});
 player.addEventListener('close',()=>{
   video.pause();
-  hideEnd();
+  ending.reset();
   video.removeAttribute('src');
   video.removeAttribute('poster');
   video.load();
@@ -236,7 +225,16 @@ new ResizeObserver(([entry])=>{
   rain.width=Math.min(1920,Math.round(width*Math.min(devicePixelRatio,2)));
   rain.height=Math.round(height*rain.width/width);
   topOffset=panorama.offsetTop*rain.width/width;
+  redrawRidge();
 }).observe($('.scene'));
+// A still frame also shows the invitation with reduced motion or a paused scene.
+function redrawRidge(){
+  if(!umbrella&&rain.width&&rain.height){
+    ctx.globalAlpha=1;
+    window.stillRidge.frame(ctx,rain.width,rain.height,topOffset,0,innerWidth<=760);
+  }
+}
+$('.hero').addEventListener('ridgechange',redrawRidge);
 function label(button,text){
   button.title=text;
   button.setAttribute('aria-label',text);
@@ -258,6 +256,11 @@ swap.onclick=()=>{
   umbrella=!umbrella;
   panorama.hidden=rain.hidden=umbrella;
   shot.hidden=!umbrella;
+  $('.hero').classList.toggle('umbrella',umbrella);
+  if(!umbrella){
+    topOffset=panorama.offsetTop*rain.width/panorama.offsetWidth;
+    redrawRidge();
+  }
   if(umbrella && !shot.hasAttribute('poster'))shot.poster='art/shelter.webp';
   label(swap,umbrella?'Show red moon scene':'Show umbrella scene');
   syncMotion();

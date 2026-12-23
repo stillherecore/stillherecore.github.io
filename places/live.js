@@ -11,7 +11,8 @@
   const layer=$('.pl-layer'), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let t=1.6,visible=!('IntersectionObserver' in window),last=0,raf=0,stopped=reduced,advance=()=>{},stills=false;
   // Each stage owns its clock and input. Only visible scenes tick.
-  function paint(){layer.innerHTML=A[mode](t,opt)}
+  let updateHit=()=>{};
+  function paint(){layer.innerHTML=A[mode](t,opt);updateHit()}
   let obscured=false;
   function frame(now){
     raf=0;
@@ -86,10 +87,34 @@
     const chapter=n=>n<=10?n:2+(n-11)%9;
     let here=false, meeting=read();
     Object.assign(opt,{hour:new Date().getHours(),chapter:chapter(meeting.n+(due(meeting)?1:0)),elapsed:-1,touch:0});
-    if(meeting.n){
-      caption.textContent=Date.now()-meeting.at>3*86400000?'It’s been a while. I kept your spot.':'You’re back. I’m glad.';
-      count.textContent=`Meeting ${meeting.n+(due(meeting)?1:0)} · By the water`;
+    let reminder;
+    function welcome(){
+      clearTimeout(reminder);
+      const current=read(),ready=current.n>0&&due(current);
+      window.stillRidge?.invite(ready);
+      if(!current.n){
+        if(!here){caption.textContent='There’s room for one more.';count.textContent='By the water'}
+        return;
+      }
+      if(!ready){
+        const midnight=new Date();
+        midnight.setHours(24,0,0,0);
+        reminder=setTimeout(welcome,Math.max(1,Math.min(+midnight,current.at+1800000)-Date.now()+100));
+      }
+      if(here&&!ready)return;
+      here=false;
+      meeting=current;
+      opt.chapter=chapter(meeting.n+(ready?1:0));
+      opt.elapsed=-1;opt.touch=0;
+      sit.textContent='Sit with me';
+      caption.textContent=ready?'I saved you a seat.':'You’re back. I’m glad.';
+      count.textContent=`Meeting ${meeting.n+(ready?1:0)} · By the water`;
+      paint();
     }
+    welcome();
+    window.addEventListener('pageshow',welcome);
+    window.addEventListener('storage',e=>{if(e.key===key||!e.key)welcome()});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)welcome()});
     function join(){
       if(here){
         opt.touch=1;paint();
@@ -107,6 +132,7 @@
       caption.textContent=stopped?words[opt.chapter]:'There you are.';
       count.textContent=`Meeting ${meeting.n} · By the water`;
       sit.textContent='Send a heart ♡';paint();
+      welcome();
     }
     sit.onclick=join;$('.pl-hit').onclick=join;
     advance=dt=>{
@@ -126,46 +152,87 @@
     const say=msg=>{if(prompt.textContent!==msg)prompt.textContent=msg};
     function finish(msg){
       stills=true;pause.hidden=true;
+      buttons.classList.remove('waiting');
+      if(document.body.classList.contains('in-film'))document.body.classList.add('finished');
       buttons.hidden=true;end.hidden=false;say(msg);
     }
     $('[data-again]').onclick=()=>{
+      document.body.classList.remove('finished');
       opt.pressure=0;opt.time=opt.after=0;opt.choice='';held=auto=started=stills=false;
       end.hidden=true;buttons.hidden=pause.hidden=false;
       if($('.pl-feedback'))$('.pl-feedback').textContent='';say(opening);
       if(start){start.hidden=false;choices.forEach(b=>b.hidden=true)}
-      if(hold)hold.style.setProperty('--held','0%');
+      if(hold){opt.look=0;opt.contact=null;hold.style.setProperty('--held','0%')}
       paint();motion(reduced);(hold||start).focus({preventScroll:true});
     };
     if(hold){
-      function press(){
-        if(opt.time>=6||stills)return;
-        held=true;motion(false);
+      if(window.parent!==window&&new URLSearchParams(location.search).has('in-film')){
+        document.body.classList.add('in-film');
+        $('.pl-meta').textContent='Your turn';
+      }
+      // The SVG is redrawn on every frame. Keep capture on a persistent element
+      // over just the slab, so a swipe anywhere else can still scroll the page.
+      const slab=document.createElement('div');
+      slab.className='pl-slab';
+      stage.addEventListener('contextmenu',e=>{if(held||e.target===slab)e.preventDefault()});
+      slab.setAttribute('aria-hidden','true');
+      stage.append(slab);
+      let pointer=null;
+      opt.look=0;
+      updateHit=()=>{
+        slab.hidden=opt.time>=6||auto;
+        if(slab.hidden)return;
+        slab.style.top=(opt.base-opt.height/2)/8+'%';
+        slab.style.height=opt.height/8+'%';
+      };
+      function press(contact={x:320}){
+        if(auto||held||opt.time>=6||stills)return;
+        opt.contact=contact;opt.look=.25;
+        held=true;motion(false);paint();
       }
       function release(){
+        pointer=null;
         if(!held)return;
         held=false;
         if(!auto&&opt.time<6)say('Hold again to keep going.');
       }
-      hold.onpointerdown=e=>{
-        if(e.button!==0||e.isPrimary===false)return;
-        hold.setPointerCapture?.(e.pointerId);press();
-      };
-      for(const event of ['pointerup','pointercancel','lostpointercapture'])hold.addEventListener(event,release);
-      hold.oncontextmenu=e=>e.preventDefault();
+      function point(e){
+        const r=stage.getBoundingClientRect();
+        return {x:(e.clientX-r.left)*640/r.width,y:(e.clientY-r.top)*800/r.height};
+      }
+      for(const target of [hold,slab]){
+        target.onpointerdown=e=>{
+          if(e.button!==0||e.isPrimary===false||held||auto||opt.time>=6)return;
+          pointer=e.pointerId;
+          if(e.pointerType==='touch')e.preventDefault();
+          if(e.isTrusted)target.setPointerCapture?.(pointer);
+          press(target===slab?point(e):undefined);
+        };
+        target.oncontextmenu=e=>e.preventDefault();
+        target.onlostpointercapture=e=>{if(pointer===e.pointerId)release()};
+      }
+      slab.onpointermove=e=>{if(held&&pointer===e.pointerId)opt.contact=point(e)};
+      for(const event of ['pointerup','pointercancel'])window.addEventListener(event,e=>{
+        if(pointer===e.pointerId)release();
+      });
       hold.onkeydown=e=>{
         if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)press()}
       };
       hold.onclick=e=>{if(e.detail===0&&!held&&!opt.time)$('[data-auto]').click()};
-      hold.onkeyup=release;hold.onblur=release;
+      hold.onkeyup=e=>{if(e.key===' '||e.key==='Enter')release()};
+      hold.onblur=()=>{if(pointer===null)release()};
+      pause.onclick=()=>{release();motion(!stopped)};
       window.addEventListener('blur',release);
       document.addEventListener('visibilitychange',()=>{if(document.hidden)release()});
       $('[data-auto]').onclick=()=>{
         // A single, deliberate action also works for users who cannot hold.
-        auto=true;motion(false);
+        release();auto=true;opt.contact={x:320};motion(false);
       };
       advance=dt=>{
+        const active=(held||auto)&&opt.time<6;
+        opt.look=Math.max(0,Math.min(1,opt.look+dt*(active?4:-3.5)));
         if(!auto&&!held&&opt.time<6){
-          opt.pressure=Math.min(1,opt.pressure+dt*.22);return;
+          opt.pressure=Math.min(1,opt.pressure+dt*(opt.time?1.9:.22));return;
         }
         opt.pressure=Math.max(0,opt.pressure-dt*1.1);
         opt.time+=dt;
@@ -173,7 +240,8 @@
           hold.style.setProperty('--held',`${opt.time/6*100}%`);
           say(auto?'He’s trying to stand.':opt.time<2.8?'Keep holding.':'Just a little longer.');
         }else{
-          buttons.hidden=true;
+          if(held)release();
+          if(!buttons.classList.contains('waiting'))buttons.classList.add('waiting');
           say(opt.time<7.4?'Someone saw you.':opt.time<9.5?'Someone else is coming.':opt.time<11?'Now there are three of you.':'Look around.');
           if(opt.time>=16.3)finish('How long have you been carrying yours alone?');
         }

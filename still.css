@@ -52,9 +52,7 @@ dialog::backdrop{background:#030305de;backdrop-filter:blur(10px)}
 .network a{display:flex;gap:10px;align-items:center;font-size:1.04rem;min-height:44px}
 .network .i{height:24px;width:24px}
 .copy-site{gap:.65em;font-size:.95rem;min-height:44px}
-.tip-link{color:var(--accent);font-weight:bold}
-.tip-link:hover{color:#fff}
-.tip-link .i,.text-btn .i{fill:currentColor;stroke-width:1}
+.text-btn .i{fill:currentColor;stroke-width:1}
 .close{display:grid;place-items:center}
 .bottom{padding-bottom:max(32px,env(safe-area-inset-bottom))}
 @media(max-width:1100px){
@@ -83,9 +81,7 @@ dialog::backdrop{background:#030305de;backdrop-filter:blur(10px)}
 }
 @media(max-width:370px){
   .player-actions :is(a,button){font-size:.875rem;gap:3px}
-  .player-actions .tip-link{min-width:40px;justify-content:center}
   .player-actions button .i{display:none}
-  .tip-link .i{height:20px;width:20px}
 }
 @media(orientation:landscape) and (max-height:535px){
   #player{width:min(94vw,740px);max-height:100dvh}

@@ -146,10 +146,6 @@ function deepLink(){
  song.scrollIntoView({behavior:'instant'});
 }
 window.addEventListener('hashchange',deepLink);
-$('#filmThanks .replay').onclick=()=>{
-  $('#filmThanks').hidden=true;film.controls=true;film.currentTime=0;
-  film.play().catch(()=>{});
-};
 $('#toTrack').onclick=e=>{
  e.preventDefault();active=player.dataset.slug;
  const stamp=film.ended?0:film.currentTime;film.pause();

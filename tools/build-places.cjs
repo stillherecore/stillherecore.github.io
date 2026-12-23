@@ -19,7 +19,7 @@
   const split=(x,actions)=>`<div class="pl-row">${x}${actions||''}</div>`;
   const externalIcon='<svg aria-hidden="true" class="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>';
   const linkOut=(label)=>`<a data-support class="pl-action" href="${tribute}" target="_blank" rel="noopener noreferrer">${label}${externalIcon}</a>`;
-  const scripts=(p,stories=false,city=false)=>['art',...(stories?['stories']:[]),'live',...(city?['city']:[])].map(id=>`<script defer src="${p}places/${id}.js?v=${id==='city'?2:id==='art'?1:3}"></script>`).join('\n');
+  const scripts=(p,stories=false,city=false)=>['art',...(stories?['stories']:[]),'live',...(city?['city']:[])].map(id=>`<script defer src="${p}places/${id}.js?v=${id==='city'?2:id==='art'?2:4}"></script>`).join('\n');
   const stage=(p,scene,bg,desc,kind='')=>{
     const [w,h]=({weight:[640,800],bench:[900,600]})[scene]||[600,600];
     return `<div class="pl-stage pl-${scene}" data-scene="${scene}" data-kind="${kind}" style="aspect-ratio:${w}/${h}">
@@ -38,26 +38,29 @@ ${scene==='bench'?'<button class="pl-hit" tabindex="-1" aria-hidden="true">Sit d
       <${tag}>Stay a little longer</${tag}>
       <p class="pl-lead" role="status" data-caption>There’s room for one more.</p>
       ${split('<button class="pl-action" data-sit>Sit with me</button>',p?share('Share bench'):'<a class="pl-quiet" href="bench/">Open the bench'+externalIcon+'</a>')}
-      <p class="pl-fine" data-memory>Come back in half an hour or tomorrow. This browser remembers your visits.</p>
+      <p class="pl-fine" data-memory>I’ll save you a seat.</p>
 ${p?feedback:''}
     </div></div>`;
   const cardList=p=>`<div class="pl-cards">${cards.map(([id,text])=>`
     <a class="pl-tile" href="${p}for-you/${id}/"><img loading="lazy" src="${p}places/art/${id}.jpg" width="600" height="600" alt=""><span>${text}</span></a>`).join('')}
   </div>`;
   const homeBench=`<section class="wrap pl-section" id="bench" aria-label="The bench">${bench('','h2')}</section>`;
+  const weightEnd=p=>`<div data-end hidden class="weight-end">
+        <a class="offer-card" href="${p}for-you/shelter/" target="_top"><img loading="lazy" src="${p}places/art/shelter.jpg" width="56" height="56" alt=""><span>You don’t have to go through this alone.<strong>Send this card →</strong></span></a>
+        <div class="pl-row"><button type="button" class="pl-quiet" data-again>Play again</button><a class="next-story" href="${p}stories/one-more-stop/" target="_top">One More Stop →</a></div>
+      </div>`;
   const features=`<section id="interactive" aria-labelledby="interactive-title">
   <div class="wrap trial">
     ${stage('','weight','trench','A figure buckles under a slab of concrete.')}
     <div class="trial-lines">
       <div class="kicker">Your turn</div>
       <h2 id="interactive-title">The Weight</h2>
-      <p data-prompt class="pl-lead" role="status">How long can he hold it alone?</p>
+      <p data-prompt class="pl-lead" role="status">Hold the slab to help him.</p>
       <div class="pl-row" data-options>
         <button class="pl-action" data-hold>Hold to help</button>
         <button class="pl-quiet" data-auto>Help with one tap</button>
       </div>
-      <div class="pl-row" data-end hidden>${again}<a class="pl-quiet" href="stories/the-weight/">Open story ${externalIcon}</a></div>
-      <a class="next-story" href="stories/one-more-stop/"><span>Next story</span> One More Stop →</a>
+      ${weightEnd('')}
     </div>
   </div>
 </section>`;
@@ -97,7 +100,7 @@ ${p?feedback:''}
     }else if(home.includes(anchor))home=home.replace(anchor,content+'\n'+anchor);
     else throw Error(anchor);
   }
-  block('head','  <link rel="canonical"',`<link rel="stylesheet" href="places/places.css?v=3">\n${scripts('',true,true)}`);
+  block('head','  <link rel="canonical"',`<link rel="stylesheet" href="places/places.css?v=4">\n${scripts('',true,true)}`);
   block('visit','<section class="wrap section-block" id="library"',homeBench);
   block('letter','  <!-- begin generated wallpapers -->',letter);
   block('more','<section class="wrap section-block" id="library"',features);
@@ -115,7 +118,7 @@ ${p?feedback:''}
 <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
 <meta property="og:image" content="${image}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${p}art/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${p}films/film.css?v=3"><link rel="stylesheet" href="${p}places/places.css?v=3">
+<link rel="stylesheet" href="${p}films/film.css?v=3"><link rel="stylesheet" href="${p}places/places.css?v=4">
 ${active?scripts(p,folder!=='bench'):''}
 </head>
 <body class="pl-page" style="--tint:255,193,89">
@@ -147,9 +150,9 @@ ${active?'<noscript>Please enable JavaScript to play this scene.</noscript>':''}
       <div class="pl-heading"><div class="pl-meta">Interactive story</div><h1>${title}</h1></div>
       ${stage('../../',scene,bg,desc)}
       <div class="pl-controls">
-        <p data-prompt class="pl-lead" role="status">${tease}</p>
+        <p data-prompt class="pl-lead" role="status">${heavy?'Hold the slab to help him.':tease}</p>
         <div class="pl-row" data-options>${buttons}</div>
-        <div class="pl-row" data-end hidden>${again}${share()}</div>${feedback}
+        ${heavy?weightEnd('../../'):`<div class="pl-row" data-end hidden>${again}${share()}</div>${feedback}`}
       </div>
     </article>`;
     page('stories/'+id,title,tease,id,content,true,'interactive');

@@ -8,6 +8,17 @@ window.stillRidge = (()=>{
   const plate=new Image();
   plate.src='art/ridge.webp';
   const hero=document.querySelector('.hero');
+  const visit=document.querySelector('#visit'),scene=hero.querySelector('.scene');
+  let coffee=false;
+  function invite(ready){
+    if(coffee===ready)return;
+    coffee=ready;
+    clock=0;
+    visit.hidden=true;
+    delete visit.dataset.frame;
+    hero.dispatchEvent(new Event('ridgechange'));
+  }
+  plate.onload=()=>hero.dispatchEvent(new Event('ridgechange'));
   let dx=0,dy=0,mx=0,my=0,clock=0;
   hero.addEventListener('pointermove',e=>{
     if(e.pointerType!=='mouse')return;
@@ -56,7 +67,7 @@ window.stillRidge = (()=>{
     return [(x+a)*.5-dy*k,(y+b)*.5+dx*k];
   }
   function pose(t){
-    const phase=t%32, stand=phase<18?phase:36-phase;
+    const phase=coffee?3.5:t%32, stand=phase<18?phase:36-phase;
     const walk=smooth(stand,5.5,9),sit=smooth(stand,9.5,11.4);
     const turning=phase>18 && phase<31;
     const face=turning?smooth(phase,24.5,26.8)-smooth(phase,30.1,31):0;
@@ -80,12 +91,29 @@ window.stillRidge = (()=>{
       knee[1]=mix((py+foot[1])*.5,knee[1],moving*bend);
       legs.push([hip,knee,foot,[foot[0]-13+face*26,foot[1]+1]]);
       const shoulder=[neck[0]+side*8,neck[1]+6];
-      const hand=[mix(px+side*(27+29*speed*sin(dist*PI/54)),px+side*35+9,sit),mix(py+16,py-2,sit)];
+      const hand=coffee?[px+side*49,py-22+1.6*bob+side*2]:[mix(px+side*(27+29*speed*sin(dist*PI/54)),px+side*35+9,sit),mix(py+16,py-2,sit)];
       const elbow=joint(shoulder,hand,34,side===1?-1:1);
       elbow[0]=mix((shoulder[0]+hand[0])*.5+3*side,elbow[0],max(speed,sit));
+      if(coffee){elbow[0]=px+side*22;elbow[1]=py-13+bob}
       arms.push([shoulder,elbow,hand]);
     }
     return {hip,neck,head,legs,arms,look:(face*2-1)*(1-glance),angle:mix(-.36,.1,glance)+.4*face+.08*sin(t*1.5),sit};
+  }
+  function warmCup(c,[x,y],t){
+    c.save();c.translate(x,y);
+    const warm=c.createRadialGradient(0,-12,1,0,-12,34);
+    warm.addColorStop(0,'#ffb041aa');warm.addColorStop(1,'#ffae3300');
+    oval(c,0,-12,34,34,warm);
+    c.beginPath();c.moveTo(-12,-22);c.lineTo(12,-22);c.lineTo(9,4);c.lineTo(-9,4);c.closePath();
+    c.fillStyle='#bd551c';c.fill();c.strokeStyle='#ffdd98';c.lineWidth=1.5;c.stroke();
+    line(c,[[-12,-22],[12,-22]],5,'#fff4d7');
+    line(c,[[-8,-10],[8,-10]],7,'#ffbd66');
+    for(let i=0;i<2;i++){
+      const a=i?5:-5,b=sin(2.5*t+i*2)*6;
+      c.beginPath();c.moveTo(a,-28);c.bezierCurveTo(a+b,-37,a-b,-39,a+b,-53);
+      c.strokeStyle='rgba(255,251,226,'+(.63+.18*cos(t*2+i))+')';c.lineWidth=2.2;c.stroke();
+    }
+    oval(c,-4,0,6.6,4.7,'#090709');c.restore();
   }
   function actor(c,t,p){
     c.save();c.lineCap='round';c.lineJoin='round';
@@ -112,6 +140,7 @@ window.stillRidge = (()=>{
       line(c,[[x-17,a+5],[x-8,a+4],[x+10,a-3],[x+19,a-4]],7,i===0?'#700006':'#970409');
       line(c,[[x-16,a+3],[x-10,a+2],[x+10,a-5],[x+18,a-6]],1.3,i===0?'#ff6655':'#e42820');
     }
+    if(coffee)arms.forEach((arm,i)=>warmCup(c,arm[2],t+i));
     c.restore();
   }
   function debris(c,t){
@@ -143,8 +172,16 @@ window.stillRidge = (()=>{
     c.save();c.clip(new Path2D('M664 337L702 333L720 324L900 330L1152 366V471H658L659 407L653 372Z'));
     c.drawImage(plate,0,0,1152,471);c.restore();
     const p=pose(clock);
+    if(coffee && visit.dataset.frame!==[w,h,top,mobile,scene.offsetHeight].join('/')){
+      visit.dataset.frame=[w,h,top,mobile,scene.offsetHeight].join('/');
+      visit.hidden=false;
+      visit.style.left=(left+831*k)*100/w+'%';
+      visit.style.top=(up+205*k)*scene.offsetHeight/h+'px';
+      visit.style.width=155*k*100/w+'%';
+      visit.style.height=214*k*scene.offsetHeight/h+'px';
+    }
     oval(c,p.hip[0]+8,333,53,4,'#080508a0');
     actor(c,clock,p);c.restore();
   }
-  return {frame};
+  return {frame,invite};
 })();

@@ -150,3 +150,49 @@
  .pl-page .pl-play h1{font-size:2rem;margin:0}
  .pl-controls .pl-lead{font-size:1rem;margin:0}
 }
+
+[data-options].waiting{visibility:hidden}
+/* Only the load intercepts a hold. Leave the rest of the artwork scrollable. */
+.pl-weight{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.pl-slab{position:absolute;left:5.5%;width:89%;min-height:44px;transform:translateY(-50%);cursor:grab;touch-action:pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pl-slab:active{cursor:grabbing}
+.weight-end{max-width:380px;margin-top:12px}
+.offer-card{display:flex;align-items:center;text-align:left;gap:14px;padding-block:6px;line-height:1.28;font-size:.95rem}
+.offer-card img{width:60px;height:60px;border-radius:6px}
+.offer-card strong{display:block;color:#ffcb83;margin-top:5px}
+.offer-card:hover strong{color:#fff}
+.weight-end .pl-row{justify-content:space-between;margin-top:6px}
+.weight-end .pl-row .pl-quiet{margin-left:0;font-size:.93rem}
+.weight-end .next-story{display:inline-flex;align-items:center;font-size:.93rem;min-height:44px;font-weight:700;margin:0}
+@media(max-width:760px){.weight-end{margin-inline:auto}}
+/* Same story, compact layout when played inside the film frame. */
+.in-film header,.in-film footer,.in-film h1{display:none}
+body.in-film{background:#0a0c0f}
+.in-film main{width:100%;padding:0}
+.in-film main .pl-play{display:flex;flex-direction:column;justify-content:center;min-height:100vh;gap:0;text-align:center;padding:0 6px}
+.in-film .pl-play .pl-stage{width:min(100%,52vh);max-width:100%;border-radius:0}
+.in-film .pl-stage{background:transparent}
+.in-film .pl-stage img{mask-image:linear-gradient(transparent,black 16%,black 74%,transparent)}
+.in-film .pl-heading,.in-film .pl-controls{align-self:center}
+.in-film .pl-meta{display:block;margin:0;color:#ffbd75;font-size:.89rem;letter-spacing:.14em}
+.in-film .pl-controls{width:100%;max-width:340px}
+.in-film .pl-controls .pl-lead{font-size:.98rem;min-height:0;margin:0 auto 6px;line-height:1.25;color:#faf7ed}
+.in-film main .pl-controls .pl-row{margin:0;gap:0;justify-content:center;min-height:0}
+.in-film .pl-row>*+*{margin-left:12px}
+.in-film .pl-action,.in-film .pl-quiet,.in-film .next-story{font-size:.86rem;min-height:44px}
+.in-film .pl-action{padding:9px 14px}
+.in-film .pl-quiet{color:#d1d1cf}
+.in-film .pl-controls .weight-end{margin:0}
+.in-film .offer-card{gap:8px;font-size:.85rem;padding:0 4px}
+.in-film .offer-card img{height:46px;width:46px}
+.in-film .offer-card strong{margin-top:2px}
+.in-film.finished .pl-play .pl-stage{width:min(95%,max(125px,calc(80vh - 163px)))}
+@media(max-width:275px){
+  .in-film .pl-action,.in-film .pl-quiet,.in-film .next-story{font-size:.78rem}
+  .in-film .pl-action{padding-inline:9px}
+}
+@media(max-height:350px){
+  .in-film .pl-meta{display:none}
+  .in-film.finished .pl-stage{display:none}
+  .in-film .pl-play .pl-stage{width:min(90%,44vh)}
+}

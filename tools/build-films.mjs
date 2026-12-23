@@ -75,13 +75,15 @@ function page(film, i) {
   <link rel="stylesheet" href="../film.css?v=3">
   <link rel="stylesheet" href="../../wallpapers/walls.css?v=2">
   <script defer src="../../wallpapers/walls.js?v=1"></script>
-  <script defer src="../film.js?v=1"></script>
+  <link rel="stylesheet" href="../after.css?v=1">
+  <script defer src="../after.js?v=1"></script>
+  <script defer src="../film.js?v=2"></script>
 </head>
 <body style="--tint:${tint}">
   <header>
     <a class="brand" href="../../" aria-label="Still Here home"><img src="../../art/mark.svg" alt="" width="43" height="38">Still Here</a>
     <a class="all" href="../../#films">All films</a>
-    <a class="donate" href="${support}" data-support ${external} aria-label="Support Still Here on Tribute in euros">${icon('heart')} Support</a>
+    <a class="donate" href="../../#city" aria-label="Support Still Here in the City of lights">${icon('heart')} Support</a>
   </header>
   <main>
     <section class="feature" aria-labelledby="title">
@@ -89,7 +91,7 @@ function page(film, i) {
         <span class="label">Short film &nbsp;/&nbsp; ${duration}</span>
         <h1 id="title">${title.slice(0,-accent.length)}<span>${accent}</span></h1>
       </div>
-      <div class="theatre">
+      <div class="theatre" data-film="${id}">
         <video playsinline controls width="720" height="1280" preload="none" poster="../${id}.webp" src="../${id}.mp4" aria-labelledby="title" aria-describedby="intro">
           <a href="../${id}.mp4">Open film</a>
         </video>
@@ -97,12 +99,17 @@ function page(film, i) {
           <img width="720" height="1280" fetchpriority="high" src="../${id}.webp" alt="">
           <span>${icon('play')} Watch film <small>${duration}</small></span>
         </button>
+        <div class="film-end" role="group" aria-label="After the film" hidden>
+          <div class="continuation"></div>
+          <div class="after-film"><button type="button" class="replay">${icon('replay')} Replay</button></div>
+        </div>
         <a id="open-video" hidden href="../${id}.mp4">Open the video file ${icon('arrow')}</a>
       </div>
       <p class="lead" id="intro">${summary}</p>
       <div class="share" hidden>
         <button id="send">${icon('shareIcon')} Send this to someone</button>
         <button id="copy" aria-label="Copy film link" title="Copy film link">${icon('link')}</button>
+        <button type="button" class="reaction" aria-label="Like this film" aria-pressed="false" title="Like this film">${icon('heart')}</button>
         <span id="notice" role="status"></span>
       </div>
       <nav aria-label="Explore this film">

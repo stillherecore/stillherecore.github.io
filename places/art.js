@@ -21,10 +21,10 @@
     <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#7e4c2b"/><stop offset=".24" stop-color="#493125"/><stop offset="1" stop-color="#201e24"/></linearGradient>
     </defs>`;
   const blink=t=>1-.97*Math.pow(Math.max(0,cos(t*1.77)),125);
-  function head(x,y,t,turn=0,angle=0,closed=0,r=50,edge=rim){
+  function head(x,y,t,turn=0,angle=0,closed=0,r=50,edge=rim,lookUp=0){
     const open=blink(t)*(1-closed);
     const eyes=[-1,1].map(side=>{
-      const dx=16*side+20*turn, dy=3+Math.abs(turn)*2;
+      const dx=16*side+20*turn, dy=3+Math.abs(turn)*2-19*lookUp;
       return open<.1?path(`M${dx-7} ${dy}q7 6 14 0`,'#fffae9',3.3):oval(dx,dy,6.6-side*turn*1.25,Math.max(1.6,13*open),'#fffcf0');
     }).join('');
     return g(oval(0,0,51.7,51.7,edge)+oval(.9,1,50.4,50.4,'url(#face)')+path('M-42 -15 Q-34 -40 -8 -44','#fff7cc',2.2,'none',.65)+eyes,x,y,r/50,r/50,angle);

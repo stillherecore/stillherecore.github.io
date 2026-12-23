@@ -2,6 +2,8 @@
 (() => {
   const $ = s => document.querySelector(s);
   const video = $('video'), audio = $('audio'), play = $('#play');
+  const theatre = $('.theatre');
+  StillAfter(video,$('.feature'),'../../').select(theatre.dataset.film);
   const stop = () => { video.pause(); audio.pause(); };
   const exposeControls = () => {
     play.hidden = true;

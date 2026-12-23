@@ -16,27 +16,29 @@
   <meta name="referrer" content="no-referrer">
   <link rel="icon" type="image/svg+xml" href="art/mark.svg">
   <link rel="preload" href="fonts/DMSans_700Bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="still.css?v=7">
+  <link rel="stylesheet" href="still.css?v=8">
   <link rel="preload" as="image" href="art/lettering.svg">
   <link rel="preload" as="image" href="art/ridge.webp">
-  <script defer src="ridge.js?v=2"></script>
-  <script defer src="still.js?v=9"></script>
+  <script defer src="ridge.js?v=3"></script>
+  <link rel="stylesheet" href="films/after.css?v=1">
+  <script defer src="films/after.js?v=1"></script>
+  <script defer src="still.js?v=10"></script>
 <link rel="stylesheet" href="studio.css?v=6">
 <script defer src="atmosphere.js?v=7"></script>
-<script defer src="studio.js?v=7"></script>
+<script defer src="studio.js?v=8"></script>
   <link rel="stylesheet" href="library.css?v=6">
   <script defer src="collection.js?v=5"></script>
   <script defer src="library.js?v=6"></script>
   <link rel="stylesheet" href="wallpapers/walls.css?v=2">
   <script defer src="wallpapers/walls.js?v=1"></script>
 <!-- places:head -->
-<link rel="stylesheet" href="places/places.css?v=3">
-<script defer src="places/art.js?v=1"></script>
-<script defer src="places/stories.js?v=3"></script>
-<script defer src="places/live.js?v=3"></script>
+<link rel="stylesheet" href="places/places.css?v=4">
+<script defer src="places/art.js?v=2"></script>
+<script defer src="places/stories.js?v=4"></script>
+<script defer src="places/live.js?v=4"></script>
 <script defer src="places/city.js?v=2"></script>
 <!-- /places:head -->
-  <link rel="stylesheet" href="home.css?v=3">
+  <link rel="stylesheet" href="home.css?v=4">
   <link rel="canonical" href="https://stillherecore.github.io/">
 </head>
 <body id="home">
@@ -70,13 +72,13 @@
         <div class="menu-links">
           <a class="menu-main" href="#films">Films</a>
           <a class="menu-main" href="#interactive">Interactive stories</a>
-          <a class="menu-main" href="#library">Library</a>
-          <a href="#for-someone">Send a card</a>
           <a href="#bench">The bench</a>
-          <a href="#city">Night city</a>
-          <a href="#music">Music</a>
-          <a href="https://www.youtube.com/@stillherecore" target="_blank" rel="noopener noreferrer">YouTube<svg class="i" aria-hidden="true"><use href="#up-right"/></svg></a>
-          <a href="https://www.instagram.com/stillhere.again/" target="_blank" rel="noopener noreferrer">Instagram*<svg class="i" aria-hidden="true"><use href="#up-right"/></svg></a>
+          <a class="menu-main" href="#library">Library</a>
+          <a href="#city">City of lights</a>
+          <div class="menu-socials">
+            <a href="https://www.youtube.com/@stillherecore" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg class="i" aria-hidden="true"><use href="#youtube"/></svg></a>
+            <a href="https://www.instagram.com/stillhere.again/" target="_blank" rel="noopener noreferrer" aria-label="Instagram*" title="Instagram*"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><sup>*</sup></a>
+          </div>
         </div>
       </details>
     </nav>
@@ -104,12 +106,12 @@
   </div>
   <div class="wrap introduction">
     <h1 id="name"><img src="art/lettering.svg" alt="Still Here" width="796" height="194"></h1>
-    <p>I make short animated films about the things we don’t say out loud.</p>
     <div class="actions">
-      <a class="button primary" href="films/price-of-your-dream/" id="watch"><svg aria-hidden="true" class="i"><use href="#play"/></svg>Watch films</a>
-      <a class="button secondary" href="#interactive"><svg aria-hidden="true" class="i"><use href="#branch"/></svg>Interactive stories</a>
+      <a class="button primary" href="#films" id="watch"><svg aria-hidden="true" class="i"><use href="#reel"/></svg>All films</a>
+      <a class="button secondary" href="#interactive"><svg aria-hidden="true" class="i"><use href="#branch"/></svg>He needs your help</a>
     </div>
   </div>
+  <a id="visit" href="#bench" hidden aria-label="I saved you a seat. Go to the bench." title="I saved you a seat."><span>I saved you a seat.</span></a>
   <div class="media-tools" hidden role="group" aria-label="Background scene">
     <button id="swap" aria-label="Show umbrella scene" title="Show umbrella scene"><svg aria-hidden="true" class="i"><use href="#landscape"/></svg></button>
     <button id="motion" aria-label="Pause animation" title="Pause animation"><svg aria-hidden="true" class="i"><use href="#pause"/></svg></button>
@@ -195,13 +197,15 @@
     <div class="trial-lines">
       <div class="kicker">Your turn</div>
       <h2 id="interactive-title">The Weight</h2>
-      <p data-prompt class="pl-lead" role="status">How long can he hold it alone?</p>
+      <p data-prompt class="pl-lead" role="status">Hold the slab to help him.</p>
       <div class="pl-row" data-options>
         <button class="pl-action" data-hold>Hold to help</button>
         <button class="pl-quiet" data-auto>Help with one tap</button>
       </div>
-      <div class="pl-row" data-end hidden><button class="pl-action" data-again>Play again</button><a class="pl-quiet" href="stories/the-weight/">Open story <svg aria-hidden="true" class="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-      <a class="next-story" href="stories/one-more-stop/"><span>Next story</span> One More Stop →</a>
+      <div data-end hidden class="weight-end">
+        <a class="offer-card" href="for-you/shelter/" target="_top"><img loading="lazy" src="places/art/shelter.jpg" width="56" height="56" alt=""><span>You don’t have to go through this alone.<strong>Send this card →</strong></span></a>
+        <div class="pl-row"><button type="button" class="pl-quiet" data-again>Play again</button><a class="next-story" href="stories/one-more-stop/" target="_top">One More Stop →</a></div>
+      </div>
     </div>
   </div>
 </section>
@@ -218,7 +222,7 @@
       <h2>Stay a little longer</h2>
       <p class="pl-lead" role="status" data-caption>There’s room for one more.</p>
       <div class="pl-row"><button class="pl-action" data-sit>Sit with me</button><a class="pl-quiet" href="bench/">Open the bench<svg aria-hidden="true" class="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-      <p class="pl-fine" data-memory>Come back in half an hour or tomorrow. This browser remembers your visits.</p>
+      <p class="pl-fine" data-memory>I’ll save you a seat.</p>
 
     </div></div></section>
 <!-- /places:visit -->
@@ -384,7 +388,7 @@
       <div class="wave"><canvas aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="187.2" value="0" step="0.1" aria-label="Seek through track"></div>
       <div class="clock"><span id="elapsed">0:00</span><button id="drop"><svg class="i" aria-hidden="true"><use href="#bolt"/></svg> Jump to drop</button><span id="length">3:07</span></div>
       <div class="transport">
-        <a data-support href="https://web.tribute.tg/d/XbK" target="_blank" rel="noopener noreferrer" aria-label="Support Still Here on Tribute" title="Support Still Here"><svg class="i" aria-hidden="true"><use href="#heart"/></svg></a>
+        <a class="music-support" href="#city">Support</a>
         <button id="before" aria-label="Previous film mix"><svg class="i" aria-hidden="true"><use href="#skipIcon"/></svg></button>
         <button id="listen" aria-label="Play music"><svg class="i" aria-hidden="true"><use href="#play"/></svg></button>
         <button id="after" aria-label="Next film mix"><svg class="i" aria-hidden="true"><use href="#skipIcon"/></svg></button>
@@ -459,22 +463,22 @@
 <dialog id="privacy" aria-labelledby="privacyTitle"><button class="close" aria-label="Close privacy information"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button><h2 id="privacyTitle">Privacy</h2><p>Still Here hosts the films and music on GitHub Pages. This page uses no analytics scripts or tracking cookies.</p><!-- places:privacy -->
 <p>The bench stores your visit count and last meeting time in this browser. You can clear them in your browser’s site data. They stay on this device.</p>
 <!-- /places:privacy -->
+<p>Film hearts stay in this tab for the current session. They are never sent to a server.</p>
 <p>GitHub logs IP addresses for security. YouTube, Instagram* and Tribute have their own privacy policies when you open their links.</p><p>*Instagram is a service of Meta Platforms Inc., whose activities have been recognized as extremist and prohibited in the Russian Federation.</p></dialog>
 <canvas id="ambient" aria-hidden="true"></canvas>
 <dialog id="player" aria-labelledby="filmName">
   <div class="player-panel">
     <div class="player-bar"><h2 id="filmName">Still Here</h2><a id="toTrack" aria-label="Play the soundtrack" title="Play the soundtrack" href="#music/fragile-minor-key"><svg class="i" aria-hidden="true"><use href="#phones"/></svg></a><button class="close" aria-label="Close film"><svg aria-hidden="true" class="i"><use href="#close"/></svg></button></div>
     <div class="screen"><video playsinline controls preload="none" aria-labelledby="filmName" aria-describedby="summary" controlslist="nodownload"></video>
-    <div hidden id="filmThanks" role="group" aria-label="After the film">
-      <div class="kicker">Up next</div>
-      <button id="watch-next"><img width="54" height="72" alt=""><span></span><svg class="i" aria-hidden="true"><use href="#play"/></svg></button>
+    <div hidden id="filmThanks" class="film-end" role="group" aria-label="After the film">
+      <div class="continuation"></div>
       <div class="after-film">
         <button type="button" class="replay"><svg class="i" aria-hidden="true"><use href="#replay"/></svg> Replay</button>
-        <a id="filmExplore" href="#films">Explore film <svg class="i" aria-hidden="true"><use href="#up-right"/></svg></a>
+        <a id="filmExplore" href="#films">Film details <svg class="i" aria-hidden="true"><use href="#up-right"/></svg></a>
       </div>
     </div><div id="playbackError" hidden><p>Couldn’t load this film.</p><a class="button secondary" id="direct">Open video</a></div></div>
     <p class="sr" id="summary"></p>
-    <div class="player-actions"><button data-copy><svg aria-hidden="true" class="i"><use href="#shareIcon"/></svg><span>Share film</span></button><a data-support class="tip-link" href="https://web.tribute.tg/d/XbK" target="_blank" rel="noopener noreferrer" aria-label="Support my work on Tribute (opens in a new tab)"><svg aria-hidden="true" class="i"><use href="#heart"/></svg></a><button id="next">Next film <svg aria-hidden="true" class="i"><use href="#skipIcon"/></svg></button></div>
+    <div class="player-actions"><button data-copy><svg aria-hidden="true" class="i"><use href="#shareIcon"/></svg><span>Share film</span></button><button type="button" class="reaction" aria-label="Like this film" aria-pressed="false" title="Like this film"><svg aria-hidden="true" class="i"><use href="#heart"/></svg></button><a href="#city" class="city-link">Support</a><button id="next">Next film <svg aria-hidden="true" class="i"><use href="#skipIcon"/></svg></button></div>
   </div>
 </dialog>
 <div id="status" role="status" class="sr"></div>

@@ -24,13 +24,15 @@
   <link rel="stylesheet" href="../film.css?v=3">
   <link rel="stylesheet" href="../../wallpapers/walls.css?v=2">
   <script defer src="../../wallpapers/walls.js?v=1"></script>
-  <script defer src="../film.js?v=1"></script>
+  <link rel="stylesheet" href="../after.css?v=1">
+  <script defer src="../after.js?v=1"></script>
+  <script defer src="../film.js?v=2"></script>
 </head>
 <body style="--tint:255,119,82">
   <header>
     <a class="brand" href="../../" aria-label="Still Here home"><img src="../../art/mark.svg" alt="" width="43" height="38">Still Here</a>
     <a class="all" href="../../#films">All films</a>
-    <a class="donate" href="https://web.tribute.tg/d/XbK" data-support target="_blank" rel="noopener noreferrer" aria-label="Support Still Here on Tribute in euros"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 5.85a5.25 5.25 0 0 0-7.45 0L12 7.12l-1.25-1.27a5.28 5.28 0 0 0-7.45 7.5L12 21.6l8.7-8.25a5.32 5.32 0 0 0 0-7.5Z"/></svg> Support</a>
+    <a class="donate" href="../../#city" aria-label="Support Still Here in the City of lights"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 5.85a5.25 5.25 0 0 0-7.45 0L12 7.12l-1.25-1.27a5.28 5.28 0 0 0-7.45 7.5L12 21.6l8.7-8.25a5.32 5.32 0 0 0 0-7.5Z"/></svg> Support</a>
   </header>
   <main>
     <section class="feature" aria-labelledby="title">
@@ -38,7 +40,7 @@
         <span class="label">Short film &nbsp;/&nbsp; 0:36</span>
         <h1 id="title">Someone Needs You <span>to Keep Going</span></h1>
       </div>
-      <div class="theatre">
+      <div class="theatre" data-film="keep-going">
         <video playsinline controls width="720" height="1280" preload="none" poster="../keep-going.webp" src="../keep-going.mp4" aria-labelledby="title" aria-describedby="intro">
           <a href="../keep-going.mp4">Open film</a>
         </video>
@@ -46,12 +48,17 @@
           <img width="720" height="1280" fetchpriority="high" src="../keep-going.webp" alt="">
           <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4.65Q5 2.45 7 3.55L20 11Q21.7 12 20 13L7 20.45Q5 21.55 5 19.35Z"/></svg> Watch film <small>0:36</small></span>
         </button>
+        <div class="film-end" role="group" aria-label="After the film" hidden>
+          <div class="continuation"></div>
+          <div class="after-film"><button type="button" class="replay"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8.6 8.6 0 1 1 .8 7M4 4v6h6"/></svg> Replay</button></div>
+        </div>
         <a id="open-video" hidden href="../keep-going.mp4">Open the video file <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
       </div>
       <p class="lead" id="intro">When you’re struggling to stand, you rarely notice who’s watching.</p>
       <div class="share" hidden>
         <button id="send"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg> Send this to someone</button>
         <button id="copy" aria-label="Copy film link" title="Copy film link"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14l4-4M7 10l-2 2a5 5 0 0 0 7 7l2-2M10 7l2-2a5 5 0 0 1 7 7l-2 2"/></svg></button>
+        <button type="button" class="reaction" aria-label="Like this film" aria-pressed="false" title="Like this film"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 5.85a5.25 5.25 0 0 0-7.45 0L12 7.12l-1.25-1.27a5.28 5.28 0 0 0-7.45 7.5L12 21.6l8.7-8.25a5.32 5.32 0 0 0 0-7.5Z"/></svg></button>
         <span id="notice" role="status"></span>
       </div>
       <nav aria-label="Explore this film">
