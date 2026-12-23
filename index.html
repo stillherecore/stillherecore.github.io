@@ -39,7 +39,6 @@
 <svg width="0" height="0" aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4.65Q5 2.45 7 3.55L20 11Q21.7 12 20 13L7 20.45Q5 21.55 5 19.35Z"/></symbol>
 <symbol id="heart" viewBox="0 0 24 24"><path d="M20.7 5.85a5.25 5.25 0 0 0-7.45 0L12 7.12l-1.25-1.27a5.28 5.28 0 0 0-7.45 7.5L12 21.6l8.7-8.25a5.32 5.32 0 0 0 0-7.5Z"/></symbol>
-<symbol id="instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.1"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.6" r="1.25" fill="currentColor" stroke="none"/></symbol>
 <symbol id="youtube" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M23.2 6.6C22.8 4.9 21.6 4.25 20 4 17.8 3.65 14 3.6 12 3.6S6.2 3.65 4 4C2.4 4.25 1.2 4.9.8 6.6a36 36 0 0 0 0 10.8c.4 1.7 1.6 2.35 3.2 2.6 2.2.35 6 .4 8 .4s5.8-.05 8-.4c1.6-.25 2.8-.9 3.2-2.6a36 36 0 0 0 0-10.8ZM9.7 8.3l6.5 3.7-6.5 3.7Z"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
 <symbol id="link" viewBox="0 0 24 24"><path d="M10 14l4-4M7 10l-2 2a5 5 0 0 0 7 7l2-2M10 7l2-2a5 5 0 0 1 7 7l-2 2"/></symbol>
@@ -55,7 +54,7 @@
     <nav aria-label="Main"><a href="#films">Films</a><a class="toLibrary" href="#library">Library</a><a class="toMusic" href="#music"><svg class="i" aria-hidden="true"><use href="#phones"/></svg> Music</a><a href="#about">About</a></nav>
     <div class="socials">
       <a href="https://www.youtube.com/@stillherecore" target="_blank" rel="noopener noreferrer" aria-label="Still Here on YouTube"><svg aria-hidden="true" class="i"><use href="#youtube"/></svg><span>YouTube</span></a>
-      <a href="https://www.instagram.com/stillhere.again/" target="_blank" rel="noopener noreferrer" aria-label="Still Here on Instagram"><svg aria-hidden="true" class="i"><use href="#instagram"/></svg><span>Instagram</span></a>
+      <a href="https://www.instagram.com/stillhere.again/" target="_blank" rel="noopener noreferrer" aria-label="Still Here on Instagram (external link)" title="Instagram — external link"><svg aria-hidden="true" class="i"><use href="#link"/></svg><span>Instagram*</span></a>
     </div>
   </div>
 </header>
@@ -78,7 +77,7 @@
       <a data-support class="button primary" href="https://web.tribute.tg/d/XbK" target="_blank" rel="noopener noreferrer" aria-label="Support my work on Tribute (opens in a new tab)"><svg aria-hidden="true" class="i"><use href="#heart"/></svg>Support my work</a>
       <a class="button secondary" href="#watch/price-of-your-dream" id="watch"><svg aria-hidden="true" class="i"><use href="#play"/></svg>Watch films</a>
     </div>
-    <small>Tribute <span>·</span> EUR <span>·</span> Service fees may apply</small>
+    <small>All films and materials on this site are free to access. Support is entirely voluntary and is not required for access or any product or service.<br>Tribute <span>·</span> EUR <span>·</span> Service fees may apply</small>
   </div>
   <div class="media-tools">
     <button id="audio" aria-label="Rain sounds" title="Rain sounds" aria-pressed="false"><span class="meter" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span><span id="audioLabel">Sound off</span></button>
@@ -326,7 +325,7 @@
     <div class="finale" hidden id="songThanks" role="group" aria-label="Thanks for listening">
       <button type="button" id="backToSong" aria-label="Back to music player"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button>
   <div><svg class="i" aria-hidden="true"><use href="#heart"/></svg><h3 tabindex="-1">Every story starts<br>with a single frame.</h3>
-  <p>Your support helps me create the next one.</p>
+  <p>Your optional support helps me create the next one. All films and music are free to access.</p>
   <a href="https://web.tribute.tg/d/XbK" class="button primary" data-support target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#heart"/></svg>Support Still Here</a>
   <small>Via Tribute in EUR · Fees may apply</small>
   <button type="button" class="replay"><svg class="i" aria-hidden="true"><use href="#replay"/></svg> Listen again</button></div>
@@ -367,7 +366,7 @@
 <section class="wrap pl-section" id="city" aria-labelledby="city-title">
   <div class="pl-meta">A thank you to everyone who helps</div>
   <h2 id="city-title">A city of lights</h2>
-  <p class="pl-line">Each donation lights one window. I add the lights by hand after Tribute confirms the payments.</p>
+  <p class="pl-line">Each voluntary contribution lights one window as a symbolic thank-you. I add the lights by hand after Tribute confirms the payments.</p>
   <div class="pl-town"><svg viewBox="0 0 960 510" aria-label="The night skyline" role="group" xmlns="http://www.w3.org/2000/svg"></svg>
     <div class="pl-tally" role="status">Looking for lights…</div>
   </div>
@@ -395,8 +394,8 @@
 </main>
 <div class="wrap hiddenStory"><button id="discover" aria-label="Sit with the little figure in the rain" title="Stay a moment"><canvas id="secret" width="1160" height="370" aria-hidden="true"></canvas><span id="message" aria-live="polite"></span></button></div>
 <footer id="channels"><div class="wrap footer-row">
-  <div><h2>Follow Still Here</h2><p>Watch new shorts on YouTube and Instagram.</p></div>
-  <div class="network"><a href="https://www.youtube.com/@stillherecore" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i"><use href="#youtube"/></svg>@stillherecore</a><a href="https://www.instagram.com/stillhere.again/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i"><use href="#instagram"/></svg>@stillhere.again</a></div>
+  <div><h2>Follow Still Here</h2><p>Watch new shorts on YouTube and Instagram*.</p><p><small>*Instagram is a service of Meta Platforms Inc., whose activities have been recognized as extremist and prohibited in the Russian Federation. Instagram — сервис компании Meta Platforms Inc., деятельность которой признана экстремистской и запрещена в РФ.</small></p></div>
+  <div class="network"><a href="https://www.youtube.com/@stillherecore" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i"><use href="#youtube"/></svg>@stillherecore</a><a href="https://www.instagram.com/stillhere.again/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i"><use href="#link"/></svg>@stillhere.again*</a></div>
 </div><div class="wrap bottom"><a class="brand" href="#home" aria-label="Still Here home"><img width="52" height="48" src="art/mark.svg" alt=""><span>Still Here</span></a><button class="copy-site" data-copy><svg aria-hidden="true" class="i"><use href="#link"/></svg><span>Copy site link</span></button><button class="privacy">Privacy</button><span>© 2026 Still Here</span></div></footer>
 <dialog id="reader" aria-labelledby="reader-title" aria-describedby="reader-text">
   <div class="reader-layout">
@@ -431,7 +430,7 @@
 <dialog id="privacy" aria-labelledby="privacyTitle"><button class="close" aria-label="Close privacy information"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button><h2 id="privacyTitle">Privacy</h2><p>Still Here hosts the films and music on GitHub Pages. This page uses no analytics scripts or tracking cookies.</p><!-- places:privacy -->
 <p>The bench stores your visit count and last meeting time in this browser. You can clear them in your browser’s site data. They stay on this device.</p>
 <!-- /places:privacy -->
-<p>GitHub logs IP addresses for security. YouTube, Instagram and Tribute have their own privacy policies when you open their links.</p></dialog>
+<p>GitHub logs IP addresses for security. YouTube, Instagram* and Tribute have their own privacy policies when you open their links.</p><p>*Instagram is a service of Meta Platforms Inc., whose activities have been recognized as extremist and prohibited in the Russian Federation.</p></dialog>
 <canvas id="ambient" aria-hidden="true"></canvas>
 <dialog id="player" aria-labelledby="filmName">
   <div class="player-panel">
@@ -439,7 +438,7 @@
     <div class="screen"><video playsinline controls preload="none" aria-labelledby="filmName" aria-describedby="summary" controlslist="nodownload"></video>
     <div class="finale" hidden id="filmThanks" role="group" aria-label="Thanks for watching">
   <div><svg class="i" aria-hidden="true"><use href="#heart"/></svg><h3 tabindex="-1">Every story starts<br>with a single frame.</h3>
-  <p>Your support helps me create the next one.</p>
+  <p>Your optional support helps me create the next one. All films and music are free to access.</p>
   <a href="https://web.tribute.tg/d/XbK" class="button primary" data-support target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#heart"/></svg>Support Still Here</a>
   <small>Via Tribute in EUR · Fees may apply</small>
   <div class="after-film">
