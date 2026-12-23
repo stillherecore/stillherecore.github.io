@@ -44,7 +44,7 @@ ${p?feedback:''}
     <a class="pl-tile" href="${p}for-you/${id}/"><img loading="lazy" src="${p}places/art/${id}.jpg" width="600" height="600" alt=""><span>${text}</span></a>`).join('')}
   </div>`;
   const headerLinks=`<div class="wrap pl-jumps" role="navigation" aria-label="Explore Still Here">
-    <a href="#bench">The bench</a><a href="#interactive">Stories</a><a href="#for-someone">Send a card</a><a href="#behind">Behind the scenes</a><a href="#city">Night city</a>
+    <a href="#bench">The bench</a><a href="#interactive">Stories</a><a href="#for-someone">Send a card</a><a href="#city">Night city</a>
   </div>
   <section class="wrap pl-section" id="bench" aria-label="The bench">${bench('','h2')}</section>`;
   const features=`<section class="wrap pl-section" id="interactive" aria-labelledby="interactive-title">
@@ -61,21 +61,10 @@ ${p?feedback:''}
   <p class="pl-line">Pick the words you wish you could say. Send the link to one person.</p>
   ${cardList('')}
 </section>`;
-  const behind=`<section class="wrap pl-section pl-grid pl-studio" id="behind" aria-labelledby="behind-title">
-   <div class="pl-notes"><div class="pl-meta">In production · Animation</div>
-    <h2 id="behind-title">Behind Still Here</h2>
-    <h3>RAGE <span>Part II</span></h3>
-    <p class="pl-lead">It’s Sunday. Watch his eyes as the clock gets close to seven.</p>
-    <p class="pl-line">I’m working on the little movements that give his anger away. Here’s the same shot in two cuts, three seconds each.</p>
-    <div class="pl-row"><button class="pl-action" data-compare>Play both cuts</button><a class="pl-quiet" href="#city">Support the next film ↓</a></div>
-    <p class="pl-fine" role="status" data-error></p>
-   </div>
-   <div class="pl-cuts">${['early','revised'].map((id,i)=>`<figure><video width="540" height="960" preload="none" muted playsinline poster="behind/${id}.webp" src="behind/${id}.mp4" aria-label="${i?'Revised':'Earlier'} cut of RAGE Part II at the desk"></video><figcaption>${i?'Revised cut':'Earlier cut'}</figcaption></figure>`).join('')}</div>
-</section>`;
   const city=`<section class="wrap pl-section" id="city" aria-labelledby="city-title">
   <div class="pl-meta">A thank you to everyone who helps</div>
   <h2 id="city-title">A city of lights</h2>
-  <p class="pl-line">Each donation lights one window. I add the lights by hand after Tribute confirms the payments.</p>
+  <p class="pl-line">Each voluntary contribution lights one window as a symbolic thank-you. I add the lights by hand after Tribute confirms the payments.</p>
   <div class="pl-town"><svg viewBox="0 0 960 510" aria-label="The night skyline" role="group" xmlns="http://www.w3.org/2000/svg"></svg>
     <div class="pl-tally" role="status">Looking for lights…</div>
   </div>
@@ -98,7 +87,7 @@ ${p?feedback:''}
   block('head','  <link rel="canonical"',`<link rel="stylesheet" href="places/places.css?v=1">\n${scripts('',false,true)}`);
   block('visit','<section class="wrap collection" id="films"',headerLinks);
   block('more','<section class="wrap section-block" id="library"',features);
-  block('studio','<section class="wrap creator" id="about"',behind+'\n'+city);
+  block('studio','<section class="wrap creator" id="about"',city);
   block('privacy','<p>GitHub logs IP','<p>The bench stores your visit count and last meeting time in this browser. You can clear them in your browser’s site data. They stay on this device.</p>');
   home=home.replace('<div class="kicker"><span></span>Behind Still Here</div>','<div class="kicker"><span></span>From the creator</div>');
   fs.writeFileSync('index.html',home);
