@@ -10,17 +10,16 @@ const themes={
 };
 const film=$('#player video'),box=$('#player'),music=$('#track'),sky=$('#ambient');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-let songSkin='always-so-calm',source='fragile-minor-key',musicPlaying=false,preview=null;
-const posterList=[...document.querySelectorAll('.film')];
+let songSkin='always-so-calm',source='fragile-minor-key',musicPlaying=false;
 const stage=$('.artwork'),spotlight=$('#discover'),secret=$('#secret');
 let secretStart=null,rest=0;
 function palette(){
- const key=box.open?box.dataset.slug:preview|| (musicPlaying?songSkin:null);
+ const key=box.open?box.dataset.slug:(musicPlaying?songSkin:null);
  document.documentElement.style.setProperty('--glow',(themes[key]||[255,193,89]).join(','));
 }
 window.stillScene={envelopes:{},selectSong(s,k,playing){songSkin=s;source=k;musicPlaying=playing;palette()}};
-box.addEventListener('scenechange',()=>{preview=null;requestAnimationFrame(palette)});
-box.addEventListener('close',()=>{preview=null;palette()});
+box.addEventListener('scenechange',()=>{requestAnimationFrame(palette)});
+box.addEventListener('close',palette);
 new MutationObserver(()=>{
  if(box.open){box.prepend(sky);sky.classList.add('theater')}else{document.body.append(sky);sky.classList.remove('theater')}
  palette()
@@ -29,12 +28,7 @@ if(box.open)box.prepend(sky);
 palette();
 const active=new Set();
 const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)active.add(e.target);else active.delete(e.target)}));
-for(const node of [...posterList,stage,spotlight])observer.observe(node);
-for(const card of posterList){
- const show=()=>{preview=card.dataset.slug;palette()},stop=()=>{if(preview===card.dataset.slug){preview=null;palette()}};
- card.addEventListener('pointerenter',show);card.addEventListener('focus',show);
- for(const type of ['pointerleave','blur','pointercancel','pointerup'])card.addEventListener(type,stop);
-}
+for(const node of [stage,spotlight])observer.observe(node);
 const tau=2*Math.PI, rand=i=>Math.abs(Math.sin(i*12.9347+11)*43758.5453)%1;
 function fit(c){
  const w=c.clientWidth,h=c.clientHeight,r=Math.min(devicePixelRatio||1,c===sky?1.1:1.75);
@@ -60,7 +54,7 @@ function gear(g,x,y,r,a){
 function energy(src,el){return (window.stillScene.envelopes[src]?.[Math.floor(el.currentTime*20)]||0)*.01}
 function paint(c,key,t,power){
  const dims=fit(c);if(!dims||!themes[key])return;
- const [g,w,h]=dims,ambient=c===sky,n=ambient?Math.min(98,Math.round(w/14)+22):c.parentNode===stage?42:19;
+ const [g,w,h]=dims,ambient=c===sky,n=ambient?Math.min(98,Math.round(w/14)+22):42;
  const color=themes[key].join(','),s=ambient?1.65:Math.min(1.3,w/235);
  const calm=key==='always-so-calm',fire=key==='keep-going',rain=key==='survive-alone',gold=key==='making-a-living',leaves=key==='price-of-your-dream';
  const pulse=power*power;
@@ -83,7 +77,7 @@ function paint(c,key,t,power){
     g.save();g.translate(w*x,h*.42);g.scale(x<.5?1:-1,1);g.globalAlpha=.26+pulse*.39;g.fillStyle='#ff4437';g.beginPath();g.moveTo(-w*.058,-h*.042);g.quadraticCurveTo(-w*.04,h*.04,w*.044,h*.011);g.closePath();g.fill();g.restore();
    }
   }else{
-   const eyesY=h*.5-w*(c.parentNode===stage?.13:.245);
+   const eyesY=h*.5-w*.13;
    for(const x of [.4,.6])halo(g,x*w,eyesY,w*.135,color,.26+.1*Math.sin(t*3)+.45*pulse);
   }
  }
@@ -166,19 +160,15 @@ function scene(t){
 }
 spotlight.onclick=()=>{secretStart=performance.now()/1000-(motion.matches?6:0);rest=0;$('#message').textContent='';scene(performance.now()/1000)};
 let last=0,id,prevSky='';
-const cardCanvases=posterList.map(p=>[p,p.querySelector('.dust')]);
 function draw(ms){
  id=requestAnimationFrame(draw);
  if(ms-last<38)return;
  last=ms;const t=ms/1000;
  if(active.has(spotlight)&&!box.open&&(!motion.matches||!secret.dataset.still)){scene(t);secret.dataset.still='1'}
  if(motion.matches)return;
- if(!box.open)for(const [card,c] of cardCanvases){
-  if(active.has(card))paint(c,card.dataset.slug,t,card.dataset.slug===preview?.88:0);
- }
  const soundLevel=musicPlaying?energy(source,music):0;
  if(active.has(stage)&&!box.open)paint(stage.querySelector('canvas'),songSkin,t,soundLevel);
- const key=box.open?box.dataset.slug:preview||(musicPlaying?songSkin:null);
+ const key=box.open?box.dataset.slug:(musicPlaying?songSkin:null);
  if(key)paint(sky,key,t,box.open&&!film.paused?energy(key,film):soundLevel);
  else if(prevSky)fit(sky);prevSky=key;
 }

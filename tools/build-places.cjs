@@ -19,7 +19,7 @@
   const split=(x,actions)=>`<div class="pl-row">${x}${actions||''}</div>`;
   const externalIcon='<svg aria-hidden="true" class="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>';
   const linkOut=(label)=>`<a data-support class="pl-action" href="${tribute}" target="_blank" rel="noopener noreferrer">${label}${externalIcon}</a>`;
-  const scripts=(p,stories=false,city=false)=>['art',...(stories?['stories']:[]),'live',...(city?['city']:[])].map(id=>`<script defer src="${p}places/${id}.js?v=${id==='live'||id==='stories'?3:1}"></script>`).join('\n');
+  const scripts=(p,stories=false,city=false)=>['art',...(stories?['stories']:[]),'live',...(city?['city']:[])].map(id=>`<script defer src="${p}places/${id}.js?v=${id==='city'?2:id==='art'?1:3}"></script>`).join('\n');
   const stage=(p,scene,bg,desc,kind='')=>{
     const [w,h]=({weight:[640,800],bench:[900,600]})[scene]||[600,600];
     return `<div class="pl-stage pl-${scene}" data-scene="${scene}" data-kind="${kind}" style="aspect-ratio:${w}/${h}">
@@ -74,8 +74,10 @@ ${p?feedback:''}
   </section>`;
   const city=`<section class="pl-section" id="city" aria-labelledby="city-title">
   <h2 id="city-title">A city of lights</h2>
-  <p class="pl-line">Each donation lights one window. I switch it on by hand once Tribute confirms your payment.</p>
-  <div class="pl-town"><svg viewBox="0 0 960 510" aria-label="The night skyline" role="group" xmlns="http://www.w3.org/2000/svg"></svg>
+  <p class="pl-line">Each donation lights one window. I turn it on by hand after Tribute confirms the payment.</p>
+  <div class="pl-town">
+    <img src="places/art/river.webp" width="960" height="510" loading="lazy" decoding="async" alt="">
+    <svg viewBox="0 0 960 510" aria-label="Two friends watch the windows across the river" role="group" xmlns="http://www.w3.org/2000/svg"></svg>
     <div class="pl-tally" role="status">Looking for lights…</div>
   </div>
   <div class="pl-district" hidden><button class="pl-quiet" data-prev>← Previous</button><span></span><button class="pl-quiet" data-next>Next →</button></div>
@@ -95,13 +97,12 @@ ${p?feedback:''}
     }else if(home.includes(anchor))home=home.replace(anchor,content+'\n'+anchor);
     else throw Error(anchor);
   }
-  block('head','  <link rel="canonical"',`<link rel="stylesheet" href="places/places.css?v=2">\n${scripts('',true,true)}`);
+  block('head','  <link rel="canonical"',`<link rel="stylesheet" href="places/places.css?v=3">\n${scripts('',true,true)}`);
   block('visit','<section class="wrap section-block" id="library"',homeBench);
   block('letter','  <!-- begin generated wallpapers -->',letter);
   block('more','<section class="wrap section-block" id="library"',features);
-  block('studio','<section class="wrap creator" id="about"',city);
+  block('city','<div class="wrap hiddenStory">',city);
   block('privacy','<p>GitHub logs IP','<p>The bench stores your visit count and last meeting time in this browser. You can clear them in your browser’s site data. They stay on this device.</p>');
-  home=home.replace('<div class="kicker"><span></span>Behind Still Here</div>','<div class="kicker"><span></span>From the creator</div>');
   fs.writeFileSync('index.html',home);
   function page(folder,title,description,poster,content,active,section='for-someone'){
     const p='../'.repeat(folder.split('/').length),url=root+folder+'/',image=root+'places/art/'+poster+'.jpg';
@@ -114,7 +115,7 @@ ${p?feedback:''}
 <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
 <meta property="og:image" content="${image}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${p}art/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${p}films/film.css?v=3"><link rel="stylesheet" href="${p}places/places.css?v=2">
+<link rel="stylesheet" href="${p}films/film.css?v=3"><link rel="stylesheet" href="${p}places/places.css?v=3">
 ${active?scripts(p,folder!=='bench'):''}
 </head>
 <body class="pl-page" style="--tint:255,193,89">

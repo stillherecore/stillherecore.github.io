@@ -94,7 +94,7 @@ function page(film, i) {
           <a href="../${id}.mp4">Open film</a>
         </video>
         <button id="play" hidden aria-label="Watch ${title}, ${duration}">
-          <img width="600" height="800" fetchpriority="high" src="../../${poster.thumb}" alt="">
+          <img width="720" height="1280" fetchpriority="high" src="../${id}.webp" alt="">
           <span>${icon('play')} Watch film <small>${duration}</small></span>
         </button>
         <a id="open-video" hidden href="../${id}.mp4">Open the video file ${icon('arrow')}</a>
@@ -152,7 +152,7 @@ function page(film, i) {
       </div>
     </aside>
     <a class="next" href="../${next.id}/">
-      <img src="../../${next.poster.thumb}" width="105" height="140" loading="lazy" alt="">
+      <img src="../${next.id}.webp" width="720" height="1280" loading="lazy" alt="">
       <div><span class="label">Next film · ${next.duration}</span><h2>${next.title}</h2></div>
       ${icon('arrow')}
     </a>

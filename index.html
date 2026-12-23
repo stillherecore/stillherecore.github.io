@@ -16,14 +16,13 @@
   <meta name="referrer" content="no-referrer">
   <link rel="icon" type="image/svg+xml" href="art/mark.svg">
   <link rel="preload" href="fonts/DMSans_700Bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="still.css?v=6">
+  <link rel="stylesheet" href="still.css?v=7">
   <link rel="preload" as="image" href="art/lettering.svg">
   <link rel="preload" as="image" href="art/ridge.webp">
-  <script defer src="ridge.js?v=1"></script>
+  <script defer src="ridge.js?v=2"></script>
   <script defer src="still.js?v=9"></script>
-  <script defer src="workshop.js?v=1"></script>
 <link rel="stylesheet" href="studio.css?v=6">
-<script defer src="atmosphere.js?v=6"></script>
+<script defer src="atmosphere.js?v=7"></script>
 <script defer src="studio.js?v=7"></script>
   <link rel="stylesheet" href="library.css?v=6">
   <script defer src="collection.js?v=5"></script>
@@ -31,13 +30,13 @@
   <link rel="stylesheet" href="wallpapers/walls.css?v=2">
   <script defer src="wallpapers/walls.js?v=1"></script>
 <!-- places:head -->
-<link rel="stylesheet" href="places/places.css?v=2">
+<link rel="stylesheet" href="places/places.css?v=3">
 <script defer src="places/art.js?v=1"></script>
 <script defer src="places/stories.js?v=3"></script>
 <script defer src="places/live.js?v=3"></script>
-<script defer src="places/city.js?v=1"></script>
+<script defer src="places/city.js?v=2"></script>
 <!-- /places:head -->
-  <link rel="stylesheet" href="home.css?v=2">
+  <link rel="stylesheet" href="home.css?v=3">
   <link rel="canonical" href="https://stillherecore.github.io/">
 </head>
 <body id="home">
@@ -66,14 +65,12 @@
       <a href="#films">Films</a>
       <a href="#interactive">Stories</a>
       <a href="#library">Library</a>
-      <a href="#about">Process</a>
       <details class="menu">
         <summary><span>More</span><svg class="i" aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg><span class="menu-label">Menu</span><svg class="hamburger i" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></summary>
         <div class="menu-links">
-          <a href="#films">Films</a>
-          <a href="#interactive">Interactive stories</a>
-          <a href="#library">Library</a>
-          <a href="#about">Behind the films</a>
+          <a class="menu-main" href="#films">Films</a>
+          <a class="menu-main" href="#interactive">Interactive stories</a>
+          <a class="menu-main" href="#library">Library</a>
           <a href="#for-someone">Send a card</a>
           <a href="#bench">The bench</a>
           <a href="#city">Night city</a>
@@ -123,15 +120,15 @@
   <div class="section-title"><h2 id="filmsTitle">Short films</h2>
   <a class="channel" aria-label="Latest on YouTube" href="https://www.youtube.com/@stillherecore/shorts" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i"><use href="#youtube"/></svg><span>Latest on YouTube</span><svg aria-hidden="true" class="i"><use href="#up-right"/></svg></a>
   <div class="shelf-controls" hidden>
-    <button type="button" aria-label="Previous posters" disabled><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
-    <button type="button" aria-label="Next posters"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+    <button type="button" aria-label="Previous films" disabled><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+    <button type="button" aria-label="Next films"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
   </div></div>
   <div class="shelf">
     <article class="film-card">
     <a class="film" id="film-price-of-your-dream" href="#watch/price-of-your-dream" aria-label="Watch They Never See the Price of Your Dream, 0:53" data-summary="What would you give up to keep one small dream alive?" data-slug="price-of-your-dream">
       <div class="cover">
-        <img src="art/price-of-your-dream.webp" width="600" height="800" alt="A tiny golden sprout lights up the hands of a kneeling figure in an orchard." decoding="async">
-        <canvas class="dust" aria-hidden="true"></canvas><span class="time">0:53</span>
+        <img src="films/price-of-your-dream.webp" width="720" height="1280" alt="A figure bends down beside a glowing seedling in an orchard at dusk." decoding="async">
+        <span class="time">0:53</span>
         <span class="start"><svg aria-hidden="true" class="i"><use href="#play"/></svg></span>
       </div>
       <h3>They Never See the Price of Your Dream</h3>
@@ -141,8 +138,8 @@
     <article class="film-card">
     <a class="film" id="film-making-a-living" href="#watch/making-a-living" aria-label="Watch The Price of Making a Living, 0:38" data-summary="The coins keep coming. So does the weight from above." data-slug="making-a-living">
       <div class="cover">
-        <img src="art/making-a-living.webp" width="600" height="800" alt="Two workers hold up a platform while a crowned figure sits among gold coins." decoding="async">
-        <canvas class="dust" aria-hidden="true"></canvas><span class="time">0:38</span>
+        <img src="films/making-a-living.webp" width="720" height="1280" alt="Three workers brace under a press while coins pile up above them." decoding="async">
+        <span class="time">0:38</span>
         <span class="start"><svg aria-hidden="true" class="i"><use href="#play"/></svg></span>
       </div>
       <h3>The Price of Making a Living</h3>
@@ -152,8 +149,8 @@
     <article class="film-card">
     <a class="film" id="film-keep-going" href="#watch/keep-going" aria-label="Watch Someone Needs You to Keep Going, 0:36" data-summary="When you’re struggling to stand, you rarely notice who’s watching." data-slug="keep-going">
       <div class="cover">
-        <img src="art/keep-going.webp" width="600" height="800" alt="A figure surrounded by red flames strains under a stack of cracked slabs." decoding="async">
-        <canvas class="dust" aria-hidden="true"></canvas><span class="time">0:36</span>
+        <img src="films/keep-going.webp" width="720" height="1280" alt="A kneeling figure holds up slabs marked Work, Debt, Failure, Fear, Loneliness and Time." decoding="async">
+        <span class="time">0:36</span>
         <span class="start"><svg aria-hidden="true" class="i"><use href="#play"/></svg></span>
       </div>
       <h3>Someone Needs You to Keep Going</h3>
@@ -163,8 +160,8 @@
     <article class="film-card">
     <a class="film" id="film-survive-alone" href="#watch/survive-alone" aria-label="Watch We Were Never Meant to Survive Alone, 0:44" data-summary="How much strength does it take to reach for someone else?" data-slug="survive-alone">
       <div class="cover">
-        <img src="art/survive-alone.webp" width="600" height="800" alt="Two figures reach for each other across the edge of a cliff." decoding="async">
-        <canvas class="dust" aria-hidden="true"></canvas><span class="time">0:44</span>
+        <img src="films/survive-alone.webp" width="720" height="1280" alt="A climber hangs from a ledge beside two exhausted companions." decoding="async">
+        <span class="time">0:44</span>
         <span class="start"><svg aria-hidden="true" class="i"><use href="#play"/></svg></span>
       </div>
       <h3>We Were Never Meant to Survive Alone</h3>
@@ -174,8 +171,8 @@
     <article class="film-card">
     <a class="film" id="film-always-so-calm" href="#watch/always-so-calm" aria-label="Watch “You’re Always So Calm.”, 0:57" data-summary="Everyone at the office sees his composure. Nobody sees what happens after work." data-slug="always-so-calm">
       <div class="cover">
-        <img src="art/always-so-calm.webp" width="600" height="800" alt="A calm office worker stands in front of a towering shadow with glowing red eyes." decoding="async">
-        <canvas class="dust" aria-hidden="true"></canvas><span class="time">0:57</span>
+        <img src="films/always-so-calm.webp" width="720" height="1280" alt="An office worker kneels with a cloth as a man in a tie tips a mug over the floor." decoding="async">
+        <span class="time">0:57</span>
         <span class="start"><svg aria-hidden="true" class="i"><use href="#play"/></svg></span>
       </div>
       <h3>“You’re Always So Calm.”</h3>
@@ -209,50 +206,6 @@
   </div>
 </section>
 <!-- /places:more -->
-<section class="wrap workshop" id="about" aria-labelledby="artist">
-  <div class="work-copy">
-    <div class="kicker">After work</div>
-    <h2 id="artist">Behind Still Here</h2>
-    <p>I make these films after work. My characters have two white eyes and no mouth. To show you how someone’s day went, I have to get the way they sit down just right.</p>
-    <div class="switch-study" role="group" aria-label="Animation studies">
-      <button aria-pressed="true" data-study="cuts">The office</button>
-      <button aria-pressed="false" data-study="bones">The cliff</button>
-    </div>
-    <div id="cut-note">
-      <h3>Sunday, 6:57 PM</h3>
-      <p>Watch his eyes at 6:57. In the first cut he’s still alert. In the revision he can barely keep them open. Three minutes later, he has to smile.</p>
-    </div>
-    <div id="pose-note" hidden>
-      <h3>One step from the edge</h3>
-      <p>Watch his knees as he sits. His weight shifts forward first. The scarf keeps moving long after his shoulders settle.</p>
-    </div>
-  </div>
-  <div class="work-screen">
-    <div id="cuts" class="comparison">
-      <video muted playsinline preload="none" poster="behind/revised.webp" src="behind/revised.mp4" aria-label="Revised office shot"></video>
-      <video muted playsinline preload="none" poster="behind/early.webp" src="behind/early.mp4" aria-label="Early office shot"></video>
-      <span class="cut-label">Early</span><span class="cut-label right">Revised</span>
-      <i aria-hidden="true"></i>
-      <input type="range" min="0" max="100" value="44" aria-label="Reveal more of the early cut">
-    </div>
-    <div id="bones" class="comparison" hidden>
-      <canvas width="720" height="960" aria-label="The live cliff character and its joint positions"></canvas>
-      <span class="cut-label">Rig</span><span class="cut-label right">Final</span>
-      <i aria-hidden="true"></i>
-      <input type="range" min="0" max="100" value="50" aria-label="Reveal more of the character rig">
-    </div>
-    <div class="work-controls">
-      <button type="button" id="compare-play"><svg class="i" aria-hidden="true"><use href="#play"/></svg><span>Play both</span></button>
-      <span>Drag to compare</span>
-    </div>
-    <label class="timeline" id="frame-selector">
-      <span class="sr">Office shot, frame</span>
-      <input id="office-frame" type="range" min="1" max="92" value="1" step="1">
-      <span id="frame-number">92 frames</span>
-    </label>
-    <p role="status" id="compare-status"></p>
-  </div>
-</section>
 <!-- places:visit -->
 <section class="wrap pl-section" id="bench" aria-label="The bench"><div class="pl-grid pl-meet">
     <div class="pl-stage pl-bench" data-scene="bench" data-kind="" style="aspect-ratio:900/600">
@@ -269,11 +222,13 @@
 
     </div></div></section>
 <!-- /places:visit -->
-<!-- places:studio -->
+<!-- places:city -->
 <section class="pl-section" id="city" aria-labelledby="city-title">
   <h2 id="city-title">A city of lights</h2>
-  <p class="pl-line">Each donation lights one window. I switch it on by hand once Tribute confirms your payment.</p>
-  <div class="pl-town"><svg viewBox="0 0 960 510" aria-label="The night skyline" role="group" xmlns="http://www.w3.org/2000/svg"></svg>
+  <p class="pl-line">Each donation lights one window. I turn it on by hand after Tribute confirms the payment.</p>
+  <div class="pl-town">
+    <img src="places/art/river.webp" width="960" height="510" loading="lazy" decoding="async" alt="">
+    <svg viewBox="0 0 960 510" aria-label="Two friends watch the windows across the river" role="group" xmlns="http://www.w3.org/2000/svg"></svg>
     <div class="pl-tally" role="status">Looking for lights…</div>
   </div>
   <div class="pl-district" hidden><button class="pl-quiet" data-prev>← Previous</button><span></span><button class="pl-quiet" data-next>Next →</button></div>
@@ -285,7 +240,7 @@
   </div>
   <p class="pl-fine support-note">All films and materials on this site are free to access. Support is entirely voluntary and is not required for access or any product or service.</p>
 </section>
-<!-- /places:studio -->
+<!-- /places:city -->
 <div class="wrap hiddenStory"><button id="discover" aria-label="Sit with the little figure in the rain" title="Stay a moment"><canvas id="secret" width="1160" height="370" aria-hidden="true"></canvas><span id="message" aria-live="polite"></span></button></div>
 </div>
 <section class="wrap section-block" id="library" aria-labelledby="library-title" hidden>

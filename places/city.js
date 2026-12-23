@@ -1,71 +1,140 @@
 'use strict';
 (function(){
-  const {g,many,box,oval,path,star,rand,scarf,line}=globalThis.StillArt.util;
-  // The slot order must stay stable after launch. A new district reuses the skyline.
+  const {g,many,box,oval,path,rand}=globalThis.StillArt.util;
+  // Left edge, facade width, waterline, columns, rows, storey height, side wall.
+  // Keep the blocks and the column/row order stable. Each district has the
+  // same 185 addresses, including districts created before the river scene.
   const buildings=[
-    [-14,3,6],[91,4,9],[228,3,5],[333,4,7],[470,3,5],[575,4,6],[712,3,8],[817,5,5]
+    [-3,97,391,3,6,29,10], [108,114,369,4,9,23,14],
+    [236,84,352,3,5,22,12], [332,78,342,4,7,18,8],
+    [577,65,344,3,5,19,10], [652,99,357,4,6,23,12],
+    [763,84,376,3,8,26,13], [860,109,395,5,5,26,10]
   ];
   const slots=[];
-  buildings.forEach(([left,columns,rows])=>{
-    for(let i=0;i<columns;i++)for(let j=0;j<rows;j++){
-      slots.push([left+(left<0?28+29*i:left===817?15+27*i:21+32*i),365-27*j]);
+  buildings.forEach(([left,width,water,cols,rows,step],block)=>{
+    const pitch=(width-8)/cols;
+    for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+      slots.push({block,x:left+4+(i+.5)*pitch,y:water-(j+1)*step,dx:pitch,dy:step});
     }
   });
   const capacity=slots.length;
   const order=slots.map((_,i)=>i).sort((a,b)=>rand(a*9+16)-rand(b*9+16));
-  const orderOf=slots.map((_,i)=>order.indexOf(i));
+  const orderOf=[];
+  order.forEach((slot,i)=>orderOf[slot]=i);
+  const ink='#060e18',rim='#8798a0';
+  const fill=(d,c=ink,a=1)=>path(d,'none',0,c,a);
+  const use=(id,x=0,y=0)=>`<use href="#river-${id}" x="${x}" y="${y}"/>`;
+  const defs=`<defs>
+    <linearGradient id="river-wall" x2=".12" y2="1"><stop stop-color="#213142"/><stop offset=".48" stop-color="#142132"/><stop offset="1" stop-color="#091420"/></linearGradient>
+    <linearGradient id="river-side" x2=".25" y2="1"><stop stop-color="#526376"/><stop offset=".88" stop-color="#142436"/></linearGradient>
+    <linearGradient id="river-shade" x2="0" y2="1"><stop stop-color="#030810" stop-opacity=".85"/><stop offset="1" stop-color="#071220" stop-opacity="0"/></linearGradient>
+    <linearGradient id="river-gold" x2=".2" y2="1"><stop stop-color="#ffac46"/><stop offset=".67" stop-color="#fff3a7"/><stop offset="1" stop-color="#ffc368"/></linearGradient>
+    <radialGradient id="river-gleam"><stop stop-color="#fff2b1"/><stop offset=".3" stop-color="#ffb547" stop-opacity=".48"/><stop offset="1" stop-color="#ee8120" stop-opacity="0"/></radialGradient>
+    <g id="river-sash">
+      <path d="M-9 10V-11H9V10" fill="#060d17"/>
+      <path d="M-7 8V-8H7V8" fill="inherit"/>
+      <path d="M0 -9V9M-7 -3H7" stroke="#060d17" stroke-opacity=".78" stroke-width="1.25"/>
+      <path d="M-10 10H10" stroke="#7f93a8" stroke-opacity=".41"/>
+    </g>
+    <g id="river-loft">
+      <path d="M-11 8V-8Q0 -14 11 -8V8Z" fill="#060d17"/>
+      <path d="M-9 6V-7Q0 -11 9 -7V6Z" fill="inherit"/>
+      <path d="M-3 -9V7M3 -9V7M-9 -2H9" stroke="#070f1c" stroke-opacity=".85" stroke-width="1.25"/>
+      <path d="M-12 8H12" stroke="#606f81"/>
+    </g>
+    <g id="river-balcony">
+      <use href="#river-sash"/>
+      <path d="M-12 3H12V11H-12ZM-8 3V11M-4 3V11M0 3V11M4 3V11M8 3V11" stroke="#040c15" stroke-width="1.15" fill="none"/>
+      <path d="M-13 12H13" stroke="#020b14" stroke-width="2.6"/>
+      <path d="M-12 2H12" stroke="#7b929c"/>
+    </g>
+    <g id="river-aerial">
+      <path d="M0 0V-51M-13 -32L12 -39M-10 -23L9 -28M-10 -36V-29M9 -41V-35M-8 -25V-20M6 -30V-25M0 -17L12 0" fill="none" stroke="#081320" stroke-width="1.6"/>
+    </g>
+    <g id="river-tank">
+      <path d="M-13 0V-24H13V0M-13 0L13 -23M-13 -23L13 0" stroke="#07111b" stroke-width="3"/>
+      <path d="M-19 -22V-49L0 -60L19 -49V-22Z" fill="#0a1520"/>
+      <path d="M13 -49L0 -60L19 -49V-22H13Z" fill="#293d4a"/>
+      <path d="M-21 -48H21M-20 -41H20M-20 -27H20M-20 -22H20" stroke="#050e18" stroke-width="2"/>
+      <path d="M2 -60L22 -49" stroke="#889299"/>
+    </g>
+  </defs>`;
+  function roof(i,w){
+    const stack=(x,h)=>box(x,-h,8,h,ink)+box(x-1,-h-2,10,3,ink);
+    switch(i){
+      case 0:return stack(23,36)+stack(38,28)+fill('M-3 0L14 -23H70L93 0Z')+use('aerial',58,-19);
+      case 1:return box(12,-18,47,19,ink)+use('tank',77)+use('aerial',22,-15);
+      case 2:return stack(15,48)+stack(27,30)+fill('M0 0L20 -19V-4L42 -19V-4L63 -19V-4L83 -19V0Z');
+      case 3:return box(14,-12,w-28,13,'#0e1c2a')+box(29,-21,w-58,10,ink)+use('aerial',32,-20);
+      case 4:return fill('M-4 0L31 -26L69 0Z')+stack(14,24);
+      case 5:return box(57,-25,30,26,ink)+use('aerial',73,-22)+stack(20,14)+stack(34,12);
+      case 6:return stack(7,21)+box(20,-19,43,20,'#0f1b28')+box(11,-9,65,10,ink)+use('aerial',42,-16);
+      case 7:return g(use('tank'),39,0,-1,1)+stack(81,27);
+    }
+  }
+  function block([x,w,water,cols,rows,step,depth],i){
+    const left=i<4, h=(rows+.82)*step, side=left?w:0, edge=left?depth:-depth;
+    const distant=i===3||i===4;
+    let wall=box(0,0,w,h,'url(#river-wall)')+
+      fill(`M${side} 0l${edge} 6v${h-10}l${-edge} 4Z`,'url(#river-side)')+
+      path(`M${side} 3l${edge} 5`,rim,1)+roof(i,w)+
+      box(-2,-3,w+4,6,ink)+path(`M-1 -3H${w+1}`,rim,1,'none',.85)+box(0,3,w,13,'url(#river-shade)');
+    // Vertical piers, staggered cornices, flues and a few rust marks.
+    if(i===1||i===3||i===6){
+      wall+=many(cols-1,n=>box(1.7+(w-8)*(n+1)/cols,0,4,h,'#0d1724'));
+    }else{
+      wall+=many(rows-1,n=>box(-1,(1.32+n)*step,w+2,2,ink));
+    }
+    const pipe=left?3:w-4;
+    wall+=path(`M${pipe} 0v${h*.6}l3 5v${h*.4-5}`,ink,2.4);
+    wall+=many(13,n=>path(`M${Math.round(rand(89*i+n)*w)} 4v${Math.round(rand(7*n+2)*h*.8)}`,ink,1+n%4,'none',.15));
+    wall+=box(-3,h-9,w+8,9,ink)+box(-3,h-10,w+8,1,'#405267');
+    if(distant)wall+=g(box(0,0,w,h,'#7794a1'),0,0,1,1,0,.12);
+    const reflection=box(0,h,w,h*.24,'url(#river-shade)')+
+      many(9,n=>path(`M${Math.round(rand(89*i+n)*w-17)} ${h+4+3*n}h${Math.round(rand(n)*26+4)}`,ink,1+n%4,'none',.5));
+    return g(wall+reflection,x,water-h);
+  }
+  function room(slot,n,total,base){
+    const {block,x,y,dx,dy}=slot, id=base+orderOf[n]+1;
+    const sx=Math.min(.94,dx/31),sy=dy/29;
+    const style=['balcony','sash','loft','sash','loft','balcony','sash','loft'][block];
+    const sash=use(style);
+    if(id>total){
+      const glass=['#1b2d40','#111e2c','#142536','#233649'][Math.floor(rand(n+134)*4)];
+      return `<g transform="translate(${x} ${y}) scale(${sx} ${sy})" fill="${glass}">${sash}</g>`;
+    }
+    const water=buildings[block][2];
+    const glow=oval(0,0,dx*1.25,dy*1.4,'url(#river-gleam)',.83);
+    const waves=many(7,k=>path(`M${Math.round(x+rand(id+k)*10-12)} ${Math.round(water+4+k*5+rand(k+id)*6)}h${Math.round(4+rand(id+k*9)*17)}`,'#ffcb71',k%3===0?1.8:1,'none',.48-k*.06));
+    const lantern=g(sash,0,0,sx,sy);
+    return `<g class="river-glint" pointer-events="none">${waves}</g><g transform="translate(${x} ${y})" class="pl-lit" role="button" aria-label="Window ${id}" data-window="${id}" tabindex="0">
+      <g pointer-events="none" fill="url(#river-gold)">${glow}${lantern}</g>
+      <rect x="${-dx/2}" y="${-dy/2}" width="${dx}" height="${dy}" fill="transparent"/></g>`;
+  }
+  function foreground(){
+    // Two silhouettes share the end of the pier, directly in the moon's path.
+    const dark='#040b12';
+    function friend(x,y,s,tilt,colour,flip){
+      const body=fill('M-14 3Q-11 -9 -12 -24C-10 -38 10 -36 12 -23L16 3Z',dark)+
+        path('M-8 -25Q-18 -16 -22 2M8 -24Q10 -15 20 2',dark,7);
+      const head=oval(0,-50,20.4,20.4,'#a8b8b8')+oval(-.1,-49.3,20,20,dark);
+      const tails=fill('M-5 -32 C-22 -33 -30 -21 -52 -28 C-36 -14 -18 -27 -4 -26Z',colour)+
+        fill('M-8 -31 Q-17 -27 -22 -12 Q-20 -22 -5 -27Z',colour);
+      return g(body+head+g(`<g class="river-scarf">${tails}</g>`,0,0,flip,1)+path('M-11 -31Q-4 -28 11 -31',colour,5),x,y,s,s,tilt);
+    }
+    const railing=path('M0 422L291 442M0 440L291 454M960 414L698 440M960 435L698 454',dark,5)+
+      many(5,i=>path(`M${29+65*i} ${419+4.5*i}v49M${706+60*i} ${437-6*i}v50`,dark,7));
+    return railing+fill('M0 462L374 473L420 458H566L609 473L960 455V510H0Z',dark)+
+      path('M388 469L419 458H567L602 472','#3f5263',1.8)+
+      many(4,i=>path(`M${417-i*21} ${463+i*8}H${571+i*21}`,'#14212e',1.5))+
+      friend(473,456,1,3,'#da352a',1)+friend(516,456,.87,-8,'#5da6b6',-1)+
+      box(418,458,149,5,dark);
+  }
   function town(total,district=0){
-    const base=capacity*district;
-    let art=`<defs>
-      <linearGradient id="twilight" x2="0" y2="1"><stop stop-color="#081125"/><stop offset=".38" stop-color="#243f64"/><stop offset=".61" stop-color="#766887"/><stop offset=".75" stop-color="#dc9275"/><stop offset="1" stop-color="#223655"/></linearGradient>
-      <radialGradient id="haze"><stop stop-color="#d5faff" stop-opacity=".85"/><stop offset=".32" stop-color="#93d4ff" stop-opacity=".28"/><stop offset="1" stop-color="#a2c2ff" stop-opacity="0"/></radialGradient>
-      <radialGradient id="lamp"><stop stop-color="#fffab4"/><stop offset=".26" stop-color="#ffd66f" stop-opacity=".72"/><stop offset="1" stop-color="#fca23f" stop-opacity="0"/></radialGradient>
-      <linearGradient id="facade" x2=".28" y2="1"><stop stop-color="#1b304a"/><stop offset="1" stop-color="#0d1a2c"/></linearGradient>
-      <linearGradient id="river" x2="0" y2="1"><stop stop-color="#2a3c56"/><stop offset=".6" stop-color="#172a45"/><stop offset="1" stop-color="#0e1728"/></linearGradient>
-    </defs>`+box(0,0,960,510,'url(#twilight)');
-    art+=many(167,i=>oval(rand(i*71)*960,rand(i+182)*242,.45+rand(i),.45+rand(i),'#ffe9cb',rand(i)+.08));
-    art+=`<g class="pl-stars">${many(13,i=>star(58+rand(i*4)*836,18+rand(i+64)*127,1.3+rand(i+91)*4))}</g>`;
-    art+=oval(647,105,182,182,'url(#haze)')+oval(647,105,37,37,'#fff6d8');
-    art+=many(11,i=>oval(634+rand(i*11)*33,88+rand(i+26)*36,1+rand(23*i)*7,2+rand(i*3)*6,'#ebd4ab',.36));
-    art+=many(12,i=>path(`M${rand(i)*1000-140} ${118+rand(i+1)*169}q71 -7 95 -4t115 8q-109 2 -210 -4Z`,'none',0,'#e1dded',.09));
-    for(let tier=0;tier<2;tier++){
-      art+=many(30,i=>{
-        const top=117+tier*81+rand(i+21*tier)*138+Math.max(0,110-Math.abs(i*35-647)*.64);
-        const c=tier?'#1f3353':'#344365';
-        return g(box(0,0,38,331,c)+box(6,-6,26,8,c)+path('M15 0v-22',c,2),i*35-17,top,1,1,0,tier?.74:.52);
-      });
-    }
-    for(const [i,[x,cols,rows]] of buildings.entries()){
-      const y=365-(rows-1)*27-22,w=cols*32+4;
-      art+=box(x,y,w,395-y,'url(#facade)')+box(x+w-9,y,9,395-y,'#09162a')+
-        box(x-1,y-6,w+2,7,'#0e1c32')+box(x-1,y-6,w+2,1.5,'#7990a0');
-      if(i%3===0)art+=g(path('M8 3V-17H31V3M10 0L28 -17M10 -17L29 0','#101a30',3)+box(0,-46,40,30,'#101a30',3)+path('M-3 -45L20 -58L43 -45Z','none',0,'#0d192e'),x+24,y-6);
-      if(i%3===1)art+=g(box(-19,-18,42,18,'#0e1c32')+path('M0 0V-63M-15 -43L17 -51M-9 -33L12 -39M0 -43l14 23','#09172a',2),x+w*.61,y-6);
-      art+=box(x+8,y-14,13,9,'#12203a');
-    }
-    art+=box(0,388,960,122,'url(#river)')+box(0,388,960,5,'#091323');
-    art+=many(139,i=>oval(960*rand(i),397+rand(i+211)*117,2+rand(i+80)*23,.4+rand(i*3),'#82adc4',.09+rand(i)*.27));
-    for(const [slot,[x,y]] of slots.entries()){
-      const id=base+orderOf[slot]+1,lit=id<=total;
-      const frame=box(-10,-10,20,20,'#354965',1)+box(-10,-11,20,20,'#07101f',1)+
-        box(-8,-9,16,16,lit?'#ffe386':'#0b172a')+box(-.85,-10,1.7,18,lit?'#b87837':'#1c2b43');
-      if(!lit)art+=g(frame,x,y);
-      else {
-        const flare=oval(0,0,38,37,'url(#lamp)',.74);
-        const streak=many(6,i=>oval(x+rand(id+i)*11,397+i*9+rand(i+id)*4,4+rand(id+i*9)*13,1.1,'#ffcb71',.35-i*.042));
-        art+=`<g transform="translate(${x} ${y})" class="pl-lit" role="button" aria-label="Window ${id}" data-window="${id}" tabindex="0"><g pointer-events="none">${flare}${frame}</g><rect x="-15" y="-13" width="30" height="26" fill="transparent"/></g>`+streak;
-      }
-    }
-    // The pair by the river is part of the foreground, separate from the numbered windows.
-    art+=path('M0 488Q125 449 288 475T630 498Q769 467 960 474V510H0Z','none',0,'#060d1b');
-    art+=path('M0 69Q182 166 410 -10M0 70Q200 149 480 -10M761 -12Q842 54 960 64','#050d1c',2.4);
-    art+=many(6,i=>path('M0 0q5 -2 8 4q2 -7 9 -7','#0c182b',2.4).replace('M0 0',`M${423+i*22} ${i<3?127-i*9:99+(i-3)*6}`));
-    function figure(x,y,s,c,flip){
-      return g(line('M-10 -58L-12 -4h-9M9 -54L15 -4h5',14,'#5d6e83')+
-        line('M0 -53V-107',30,'#5d6e83')+line('M-7 -94L-30 -57M7 -96L38 -57',11,'#5d6e83')+
-        scarf(0,-106,4,c)+oval(0,-143,43,43,'#a5acc1')+oval(0,-142,42,42,'#050c17'),x,y,s*flip,s);
-    }
-    return art+figure(181,473,.43,'#e05351',1)+figure(212,473,.38,'#76cbe3',-1);
+    const wires=path('M-8 65Q49 119 130 107M-8 89Q68 138 130 107M-5 75Q37 116 55 145M805 111Q867 211 977 134M805 115Q869 195 981 122',ink,1.3);
+    const birds=many(5,i=>g(path('M-8 -2Q-4 -3 0 2Q2 -3 8 -4',ink,1.7),526+14*i,[247,239,241,230,222][i],.44+rand(i)*.45));
+    return defs+wires+birds+buildings.map(block).join('')+
+      slots.map((slot,n)=>room(slot,n,total,district*capacity)).join('')+foreground();
   }
   if(typeof document==='undefined'){module.exports={town,capacity};return}
   const $=s=>document.querySelector(s),svg=$('.pl-town svg'),tally=$('.pl-tally'),thanks=$('[data-thanks]');
@@ -78,7 +147,12 @@
     const note=notes[id],name=typeof note?.name==='string'?note.name.slice(0,60):'';
     const msg=typeof note?.message==='string'?note.message.slice(0,200):'';
     thanks.textContent=`Window ${id} · Thank you${name?', '+name:''} for keeping the lights on.`+(msg?` “${msg}”`:'');
-    for(const win of svg.querySelectorAll('[data-window]'))win.classList.toggle('chosen',Number(win.dataset.window)===id);
+    for(const win of svg.querySelectorAll('[data-window]')){
+      const selected=Number(win.dataset.window)===id;
+      win.classList.toggle('chosen',selected);
+      win.setAttribute('aria-pressed',String(selected));
+      win.setAttribute('tabindex',selected?'0':'-1');
+    }
     $('[data-back]').disabled=id===1;$('[data-later]').disabled=id===total;
   }
   function draw(d){
@@ -96,7 +170,14 @@
     e.preventDefault();show(Number(win.dataset.window));
   }
   svg.addEventListener('click',pick);
-  svg.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')pick(e)});
+  svg.addEventListener('keydown',e=>{
+    if(e.key===' '||e.key==='Enter')pick(e);
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();
+      show(current+(e.key==='ArrowRight'?1:-1));
+      svg.querySelector('.chosen')?.focus({preventScroll:true});
+    }
+  });
   $('[data-prev]').onclick=()=>show(district*capacity);
   $('[data-next]').onclick=()=>show((district+1)*capacity+1);
   $('[data-back]').onclick=()=>show(current-1);
@@ -109,7 +190,7 @@
     if(!Number.isSafeInteger(data.count)||data.count<0)throw Error('Invalid count');
     total=data.count;notes=data.notes||{};
     tally.textContent=total===0?'0 windows lit':`${total} ${total===1?'window':'windows'} lit`;
-    if(!total){thanks.textContent='The first window is waiting.';return}
+    if(!total){tally.hidden=true;thanks.textContent='The first window is waiting.';return}
     draw(Math.floor((total-1)/capacity));show(total);
   }).catch(()=>{tally.textContent='Lights unavailable';thanks.textContent='Please reload to see the latest lights.'});
 })();

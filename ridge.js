@@ -1,6 +1,5 @@
 'use strict';
 // World coordinates are in the 1152 × 471 layout of the opening shot.
-// The same articulated figure is used by the pose viewer in the workshop.
 window.stillRidge = (()=>{
   const {sin,cos,PI,max,min,hypot,sqrt}=Math;
   const mix=(a,b,u)=>a+(b-a)*u;
@@ -88,20 +87,10 @@ window.stillRidge = (()=>{
     }
     return {hip,neck,head,legs,arms,look:(face*2-1)*(1-glance),angle:mix(-.36,.1,glance)+.4*face+.08*sin(t*1.5),sit};
   }
-  function actor(c,t,p,rig=false){
+  function actor(c,t,p){
     c.save();c.lineCap='round';c.lineJoin='round';
     const {hip,neck,head,legs,arms,look,angle}=p;
     const ink='#090709',light='#ffb08d';
-    if(rig){
-      for(const path of [legs[0],legs[1],arms[0],arms[1],[hip,neck,head],[arms[0][0],arms[1][0]]]){
-        line(c,path,1.5,'#c7c7c6');
-        for(const [x,y] of path){oval(c,x,y,3.8,3.8,'#f76051');oval(c,x,y,1.7,1.7,ink)}
-      }
-      c.translate(...head);c.rotate(angle);
-      c.lineWidth=1.5;c.strokeStyle='#e3e3da';c.beginPath();c.arc(0,0,35,0,PI*2);c.stroke();
-      line(c,[[look*16,-31],[look*16,31]],1,'#919195');line(c,[[-34,10],[34,10]],1,'#919195');
-      c.restore();return;
-    }
     function limb(path,w){
       line(c,path,w+.95,'#f78a6d');line(c,path,w,ink);
     }
@@ -157,5 +146,5 @@ window.stillRidge = (()=>{
     oval(c,p.hip[0]+8,333,53,4,'#080508a0');
     actor(c,clock,p);c.restore();
   }
-  return {frame,actor,pose,plate};
+  return {frame};
 })();

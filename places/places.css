@@ -18,7 +18,7 @@
 .pl-section{position:relative;padding-block:clamp(42px,5vw,86px);border-top:1px solid var(--line);scroll-margin-top:0}
 .pl-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5.25vw,90px)}
 .pl-grid>*{min-width:0}
-.pl-meta,.pl-tally,.pl-cuts figcaption,.pl-district span{font:400 clamp(.78rem,1vw,.94rem)/1.4 Mono,monospace;text-transform:uppercase;letter-spacing:.085em;color:var(--honey)}
+.pl-meta,.pl-tally,.pl-district span{font:400 clamp(.78rem,1vw,.94rem)/1.4 Mono,monospace;text-transform:uppercase;letter-spacing:.085em;color:var(--honey)}
 .pl-meta{margin-bottom:13px}
 .pl-section h2{font-size:clamp(2.6rem,4vw,4.95rem);text-wrap:balance;letter-spacing:.015em}
 .pl-section h3{margin:0;font:400 clamp(2.05rem,3vw,3.8rem)/1.03 Screen,Impact,sans-serif;letter-spacing:.02em}
@@ -50,18 +50,10 @@
 .pl-films span{font-weight:700;color:var(--honey)}
 .pl-cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.7vw,28px)}
 .pl-cards span{display:block;margin-top:13px;font-size:clamp(1rem,1.25vw,1.45rem);font-weight:700;line-height:1.35;letter-spacing:-.012em;text-wrap:balance}
-.pl-studio{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-.pl-studio h3{margin-top:22px}
-.pl-studio h3 span{color:var(--honey)}
-.pl-studio .pl-line{max-width:42ch}
-.pl-cuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,555px);justify-self:center}
-.pl-cuts figure{margin:0}
-.pl-cuts video{width:100%;height:auto;border-radius:13px;background:#102131}
-.pl-cuts figcaption{margin-top:12px;color:#c7d7e6;text-align:center}
 .pl-town{margin-top:25px}
 .pl-town svg{display:block;width:100%;height:auto;aspect-ratio:960/510}
 .pl-lit{cursor:pointer}
-.pl-lit:hover rect:last-child,.pl-lit.chosen>rect,.pl-lit:focus-visible>rect{stroke:#fff9b4;stroke-width:2px;rx:4px}
+.pl-lit:hover>rect,.pl-lit.chosen>rect,.pl-lit:focus-visible>rect{stroke:#fff9b4;stroke-width:2px;rx:4px}
 .pl-tally{position:absolute;top:4%;left:2%;padding:7px 12px;background:#060f20e6;border:1px solid #acbede44;border-radius:7px;pointer-events:none}
 .pl-district{justify-content:center;gap:4vw;flex-wrap:wrap;margin-top:10px}
 .pl-city-foot{justify-content:space-between;margin-top:22px;gap:18px 42px;align-items:flex-start}
@@ -116,9 +108,6 @@
  .pl-cards span{font-size:1rem;margin-top:10px}
  .pl-cards .pl-tile:last-child{grid-column:span 2;display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:14px}
  .pl-cards .pl-tile:last-child span{margin:0}
- .pl-studio{display:flex;flex-direction:column;align-items:stretch}
- .pl-studio .pl-cuts{max-width:400px;margin:auto}
- .pl-studio h3{margin-top:16px}
  .pl-city-foot{flex-direction:column}
  .pl-city-foot>div:last-child{width:100%}
  .pl-city-foot .pl-fine{max-width:none;text-align:center}
