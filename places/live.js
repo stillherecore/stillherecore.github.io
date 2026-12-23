@@ -1,16 +1,21 @@
 'use strict';
 (function(){
-  const $=s=>document.querySelector(s), A=globalThis.StillArt;
-  const stage=$('.pl-stage[data-scene]'), pause=$('.pl-motion'), mode=stage.dataset.scene;
+  const A=globalThis.StillArt;
+  const shared=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  shared.setAttribute('width',0);shared.setAttribute('height',0);shared.style.position='absolute';
+  shared.setAttribute('aria-hidden','true');shared.innerHTML=A.defs;document.body.appendChild(shared);
+  document.querySelectorAll('.pl-stage[data-scene]').forEach(stage=>{
+  const root=stage.closest('section, article, main'), $=s=>root.querySelector(s);
+  const pause=$('.pl-motion'),mode=stage.dataset.scene;
   const opt={kind:stage.dataset.kind,time:0,after:0,choice:''};
-  stage.querySelector('svg').insertAdjacentHTML('afterbegin',A.defs);
   const layer=$('.pl-layer'), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let t=1.6,visible=true,last=0,raf=0,stopped=reduced,advance=()=>{},stills=false;
-  // Only one scene is active on a page. No ticking while off screen or in a hidden tab.
+  let t=1.6,visible=!('IntersectionObserver' in window),last=0,raf=0,stopped=reduced,advance=()=>{},stills=false;
+  // Each stage owns its clock and input. Only visible scenes tick.
   function paint(){layer.innerHTML=A[mode](t,opt)}
+  let obscured=false;
   function frame(now){
     raf=0;
-    if(document.hidden||!visible||stopped||stills)return;
+    if(document.hidden||!visible||stopped||stills||obscured)return;
     if(!last||now-last>=49){
       const dt=last?Math.min(.13,(now-last)/1000):0;
       last=now;t+=dt;advance(dt);paint();
@@ -18,7 +23,7 @@
     run();
   }
   function run(){
-    if(!document.hidden&&visible&&!stopped&&!stills&&!raf)raf=requestAnimationFrame(frame);
+    if(!document.hidden&&visible&&!stopped&&!stills&&!raf&&!obscured)raf=requestAnimationFrame(frame);
   }
   function motion(stop){
     stopped=stop;last=0;
@@ -26,6 +31,10 @@
     pause.setAttribute('aria-label',label);pause.title=label;pause.textContent=stopped?'▶':'II';
     run();
   }
+  const modalObserver=new MutationObserver(()=>{
+    obscured=!!document.querySelector('dialog[open]');last=0;run();
+  });
+  document.querySelectorAll('dialog').forEach(d=>modalObserver.observe(d,{attributes:true,attributeFilter:['open']}));
   pause.onclick=()=>motion(!stopped);
   if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{
     visible=e.isIntersecting;last=0;run();
@@ -33,7 +42,7 @@
   document.addEventListener('visibilitychange',()=>{last=0;run()});
   const send=$('[data-share]');
   if(send)send.onclick=async()=>{
-    const url=$('link[rel="canonical"]').href, title=$('h1').textContent;
+    const url=document.querySelector('link[rel=canonical]').href, title=document.querySelector('h1').textContent;
     const status=$('.pl-feedback');
     status.textContent='';
     if(navigator.share){
@@ -42,6 +51,25 @@
     try{await navigator.clipboard.writeText(url);status.textContent='Link copied.'}
     catch{window.prompt('Copy this link',url)}
   };
+  if(mode==='card' && $('[data-letter]')){
+    const link=$('[data-preview]'),status=$('.pl-feedback'),share=$('[data-letter]');
+    for(const choice of root.querySelectorAll('[data-card]'))choice.onclick=()=>{
+      $('[data-card][aria-pressed=true]').setAttribute('aria-pressed','false');
+      choice.setAttribute('aria-pressed','true');
+      opt.kind=choice.dataset.card;
+      $('img').src='places/art/'+choice.dataset.bg+'.webp';
+      $('svg').setAttribute('aria-label',choice.dataset.alt);
+      link.href='for-you/'+opt.kind+'/';
+      status.textContent='';paint();
+    };
+    share.onclick=async()=>{
+      const url=link.href;
+      if(navigator.share)try{await navigator.share({title:'Still Here',url});return}
+      catch(e){if(e.name==='AbortError')return}
+      try{await navigator.clipboard.writeText(url);status.textContent='Card link copied.'}
+      catch{window.prompt('Copy the link',url)}
+    };
+  }
   if(mode==='bench'){
     const key='still-here.bench.1', count=$('[data-count]'),caption=$('[data-caption]'),sit=$('[data-sit]');
     const words=['','We can sit here without saying a thing.','I brought two this time.','Come a little closer. It’s starting to rain.',
@@ -92,17 +120,18 @@
   }
   if(mode==='weight'||mode==='train'){
     const prompt=$('[data-prompt]'),opening=prompt.textContent,buttons=$('[data-options]'),end=$('[data-end]');
-    const hold=$('[data-hold]'),start=$('[data-start]'),choices=[...document.querySelectorAll('[data-pick]')];
+    const hold=$('[data-hold]'),start=$('[data-start]'),choices=[...root.querySelectorAll('[data-pick]')];
     let held=false,auto=false,started=false;
+    opt.pressure=0;
     const say=msg=>{if(prompt.textContent!==msg)prompt.textContent=msg};
     function finish(msg){
       stills=true;pause.hidden=true;
       buttons.hidden=true;end.hidden=false;say(msg);
     }
     $('[data-again]').onclick=()=>{
-      opt.time=opt.after=0;opt.choice='';held=auto=started=stills=false;
+      opt.pressure=0;opt.time=opt.after=0;opt.choice='';held=auto=started=stills=false;
       end.hidden=true;buttons.hidden=pause.hidden=false;
-      $('.pl-feedback').textContent='';say(opening);
+      if($('.pl-feedback'))$('.pl-feedback').textContent='';say(opening);
       if(start){start.hidden=false;choices.forEach(b=>b.hidden=true)}
       if(hold)hold.style.setProperty('--held','0%');
       paint();motion(reduced);(hold||start).focus({preventScroll:true});
@@ -126,12 +155,19 @@
       hold.onkeydown=e=>{
         if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)press()}
       };
+      hold.onclick=e=>{if(e.detail===0&&!held&&!opt.time)$('[data-auto]').click()};
       hold.onkeyup=release;hold.onblur=release;
       window.addEventListener('blur',release);
       document.addEventListener('visibilitychange',()=>{if(document.hidden)release()});
-      $('[data-auto]').onclick=()=>{auto=true;motion(false)};
+      $('[data-auto]').onclick=()=>{
+        // A single, deliberate action also works for users who cannot hold.
+        auto=true;motion(false);
+      };
       advance=dt=>{
-        if(!auto&&!held&&opt.time<6)return;
+        if(!auto&&!held&&opt.time<6){
+          opt.pressure=Math.min(1,opt.pressure+dt*.22);return;
+        }
+        opt.pressure=Math.max(0,opt.pressure-dt*1.1);
         opt.time+=dt;
         if(opt.time<6){
           hold.style.setProperty('--held',`${opt.time/6*100}%`);
@@ -162,28 +198,5 @@
     }
   }
   paint();motion(stopped);
-  const compare=$('[data-compare]');
-  if(compare){
-    const cuts=[...document.querySelectorAll('.pl-cuts video')],error=$('[data-error]');
-    let playing=false,version=0;
-    function stop(){
-      playing=false;version++;
-      cuts.forEach(v=>v.pause());compare.textContent='Replay both cuts';
-    }
-    compare.onclick=async()=>{
-      if(playing){stop();return}
-      const token=++version;
-      error.textContent='';playing=true;compare.textContent='Stop';
-      try{
-        await Promise.all(cuts.map(v=>{v.muted=true;v.currentTime=0;return v.play()}));
-        if(playing&&token===version)cuts.forEach(v=>{v.currentTime=0});
-      }catch{
-        if(token!==version)return;
-        stop();cuts.forEach(v=>{v.controls=true});
-        error.textContent='Use the play buttons to watch the cuts separately.';
-      }
-    };
-    cuts.forEach(v=>v.addEventListener('ended',()=>{if(playing&&cuts.every(c=>c.ended))stop()}));
-    document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()});
-  }
+  });
 })();

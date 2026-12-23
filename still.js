@@ -24,6 +24,10 @@ for(const button of $$('[data-copy]')) {
   let timer;
   button.onclick=async()=>{
     const url=new URL(player.open ? $('#filmExplore').href : './',location.href);
+    if(player.open && navigator.share){
+      try{await navigator.share({title:titles[index],url:url.href});return}
+      catch(e){if(e.name==='AbortError')return}
+    }
     try{
       await navigator.clipboard.writeText(url.href);
       label.textContent='Copied!';
@@ -65,11 +69,17 @@ document.addEventListener('visibilitychange',()=>{
   refreshAudio();
 });
 
+const end=$('#filmThanks'), nextPoster=$('#watch-next');
+let endTimer;
+function hideEnd(){
+  clearTimeout(endTimer);end.hidden=true;
+  video.controls=true;
+}
 function openFilm(n,auto){
   if(n<0)return;
   index=n;
   $('#track').pause();
-  $('#filmThanks').hidden=true;
+  hideEnd();
   const slugNow=films[n].dataset.slug;
   $('#toTrack').hidden=!document.querySelector('[data-version="'+slugNow+'"]');
   player.dataset.slug=slugNow;
@@ -114,10 +124,24 @@ $('#next').onclick=()=>goFilm((index+1)%films.length);
 video.addEventListener('error',()=>{
   if(video.getAttribute('src'))$('#playbackError').hidden=false;
 });
-video.addEventListener('ended',()=>{ status('Film finished. Next film: '+titles[(index+1)%films.length]); });
+nextPoster.onclick=()=>$('#next').click();
+for(const evt of ['play','seeking','emptied'])video.addEventListener(evt, hideEnd);
+video.addEventListener('ended',()=>{
+  clearTimeout(endTimer);
+  const old=index,n=(index+1)%films.length;
+  video.controls=false;
+  endTimer=setTimeout(()=>{
+    if(!player.open||old!==index||!video.ended)return;
+    nextPoster.querySelector('img').src=films[n].querySelector('img').src;
+    nextPoster.querySelector('span').textContent=titles[n];
+    nextPoster.setAttribute('aria-label','Play next film, '+titles[n]);
+    end.hidden=false;
+    status('Film finished. Next film: '+titles[n]);
+  },2000);
+});
 player.addEventListener('close',()=>{
   video.pause();
-  $('#filmThanks').hidden=true;
+  hideEnd();
   video.removeAttribute('src');
   video.removeAttribute('poster');
   video.load();
@@ -178,11 +202,11 @@ shelf.addEventListener('scroll',updateShelf,{passive:true});
 new ResizeObserver(updateShelf).observe(shelf);
 updateShelf();
 
-// The red moon is a still with light rain. Only request the umbrella loop on demand.
+// Pause the opening shot offscreen. The umbrella loop only loads on request.
 const shot=$('#shelter'), rain=$('#rain'), panorama=$('.scene picture');
 const motion=$('#motion'), swap=$('#swap'), preference=matchMedia('(prefers-reduced-motion: reduce)');
 let paused=preference.matches,shown=false,umbrella=false;
-let request=0,last=0;
+let request=0,last=0,topOffset=0;
 $('.media-tools').hidden=false;
 const ctx=rain.getContext('2d');
 const streaks=Array.from({length:92},()=>[Math.random(),Math.random(),Math.random()]);
@@ -192,7 +216,9 @@ function rainfall(now){
   const seconds=Math.min((now-last)/1000,.08);
   last=now;
   const w=rain.width,h=rain.height;
+  ctx.globalAlpha=1;
   ctx.clearRect(0,0,w,h);
+  window.stillRidge.frame(ctx,w,h,topOffset,seconds,innerWidth<=760);
   ctx.strokeStyle='#e2dce0';
   for(const drop of streaks){
     const depth=drop[2],speed=seconds*(.62+depth*.7);
@@ -206,9 +232,10 @@ function rainfall(now){
 }
 new ResizeObserver(([entry])=>{
   const {width,height}=entry.contentRect;
-  if(!width)return;
-  rain.width=Math.min(1600,Math.round(width));
+  if(!width||!height)return;
+  rain.width=Math.min(1920,Math.round(width*Math.min(devicePixelRatio,2)));
   rain.height=Math.round(height*rain.width/width);
+  topOffset=panorama.offsetTop*rain.width/width;
 }).observe($('.scene'));
 function label(button,text){
   button.title=text;
@@ -217,7 +244,7 @@ function label(button,text){
 function syncMotion(){
   const run=!paused && shown && !document.hidden && !player.open && !reader.open && !$('#privacy').open;
   cancelAnimationFrame(request);
-  if(run && !umbrella)request=requestAnimationFrame(rainfall);
+  if(run && !umbrella){last=performance.now();request=requestAnimationFrame(rainfall)}
   if(!run || !umbrella)shot.pause();
   else if(shot.paused)shot.play().catch(error=>{
     if(error.name==='AbortError'||!umbrella)return;
@@ -244,38 +271,4 @@ const modalObserver=new MutationObserver(()=>{syncMotion();refreshAudio()});
 for(const modal of $$('dialog'))modalObserver.observe(modal,{attributes:true,attributeFilter:['open']});
 syncMotion();
 
-// Draw an original animation study from articulated running poses.
-const sketch=$('#runner'),g=sketch.getContext('2d');
-function line(color,width,...points){
-  g.strokeStyle=color;g.lineWidth=width;g.lineCap='round';g.lineJoin='round';
-  g.beginPath();g.moveTo(...points[0]);points.slice(1).forEach(p=>g.lineTo(...p));g.stroke();
-}
-function run(x,y,phase,opacity){
-  g.save();g.translate(x,y);g.globalAlpha=opacity;g.rotate(.15);
-  const alpha=phase/4*Math.PI;
-  const point=([x,y],r,t)=>[x+r*Math.sin(t),y+r*Math.cos(t)];
-  const hip=[-8,20],shoulder=[7,-55];
-  for(let leg of [-1,1]){
-    let a=alpha+(leg===1?Math.PI:0);
-    const knee=point(hip,64,.28+.95*Math.cos(a));
-    const ankle=point(knee,68,Math.cos(a+.48)-.85-.53*Math.sin(a));
-    const arm=point(shoulder,55,-.35-1.11*Math.cos(a));
-    const elbow=point(arm,47,1.13-1.11*Math.cos(a));
-    const color=leg===1?'#e1e0e0':'#939196';
-    line(color,14,hip,knee,ankle,[ankle[0]+16,ankle[1]]);
-    line(color,12,shoulder,arm,elbow);
-  }
-  line('#f4f2ee',19,hip,shoulder);
-  g.fillStyle='#080809';g.strokeStyle='#eee';g.lineWidth=3.5;g.beginPath();g.arc(16,-110,53,0,Math.PI*2);g.fill();g.stroke();
-  line('#fff',7,[33,-113],[34,-98]);line('#fff',7,[54,-113],[55,-98]);
-  g.fillStyle='#f2372a';g.beginPath();g.moveTo(20,-68);
-  g.bezierCurveTo(-40,-104,-80,-29,-159,-75+phase*6);
-  g.lineTo(-128,-49+phase*5);g.lineTo(-143,-51+phase*6);
-  g.bezierCurveTo(-82,-10,-10,-81,20,-53);g.fill();
-  line('#fa352b',15,[-13,-67],[28,-59]);g.restore();
-}
-for(let n=0;n<6;n++)line('#ffffff10',1.8,[75,96+n*62],[883,96+n*62]);
-for(let n=0;n<10;n++)line('#ffffff0e',1,[105+n*82,60],[105+n*82,450]);
-line('#ffffff33',1.5,[60,411],[900,411]);
-run(180,261,1,.16);run(354,262,2,.32);run(536,254,3,.54);run(740,237,4,1);
 })();

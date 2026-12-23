@@ -11,7 +11,9 @@
   const slugs = {characters:'meet', art:'art'};
   let shelf, current, lastFocus, noticeTimer, startTouch, musicWasPlaying;
   const walls = $('#wallpapers');
-  const hasShelf = key => key === 'wallpapers' || Object.prototype.hasOwnProperty.call(shelves,key);
+  const panels={wallpapers:walls, music:$('#music'), 'for-someone':$('#for-someone')};
+  const front=$('#front');
+  const hasShelf = key => Object.prototype.hasOwnProperty.call(panels,key) || Object.prototype.hasOwnProperty.call(shelves,key);
   const href = (kind, item) => '#' + slugs[kind] + '/' + item.id;
   function element(tag, classes, text) {
     const node = document.createElement(tag);
@@ -20,10 +22,11 @@
     return node;
   }
   function showShelf(kind) {
+    library.hidden=false;front.hidden=true;
     if (shelf === kind) return;
     shelf = kind;
-    walls.hidden = kind !== 'wallpapers';
-    grid.hidden = !walls.hidden;
+    for(const [name,node] of Object.entries(panels))node.hidden=name!==kind;
+    grid.hidden = Object.prototype.hasOwnProperty.call(panels,kind);
     library.dataset.shelf = kind;
     tabs.forEach(a => a.setAttribute('aria-current', String(a.hash === '#' + kind)));
     if (grid.hidden) return;
@@ -110,9 +113,16 @@
       key = key.startsWith('art/') ? 'art' : 'library';
       history.replaceState(null,'','#' + key);
     }
+    if (key.startsWith('music/')||key==='fragile-minor-key')key='music';
     if (hasShelf(key) || key === 'library') {
       showShelf(key === 'library' ? homeShelf : key);
       library.scrollIntoView({block:'start',behavior:'instant'});
+    }else if(!key.startsWith('watch/') && front.hidden){
+      library.hidden=true;front.hidden=false;
+      track.pause();
+      const section=document.getElementById(key);
+      if(section && front.contains(section))section.scrollIntoView({block:'start',behavior:'instant'});
+      else window.scrollTo({top:0,behavior:'instant'});
     }
   }
   function move(delta) {
@@ -143,6 +153,7 @@
     e.preventDefault();
     history.replaceState(null,'',a.hash);
     showShelf(a.hash.slice(1));
+    a.scrollIntoView({inline:'nearest',block:'nearest'});
   }));
   $('#reader-related').addEventListener('click',e => {
     if (!localClick(e)) return;
@@ -208,6 +219,6 @@
     catch { window.prompt('Copy the link',url); }
   };
   window.addEventListener('hashchange',route);
-  if (!decodeHash() && !hasShelf(location.hash.slice(1))) showShelf(homeShelf);
+  // Keep hidden panels out of the browsing and focus order.
   route();
 })();

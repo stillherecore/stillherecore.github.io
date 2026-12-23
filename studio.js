@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const player=$('#player'),film=$('#player video'),audio=$('#track'),song=$('#music');
 const current=$('#elapsed'),length=$('#length'),seek=$('#seek'),play=$('#listen'),end=$('#songThanks');
-const clipEnd=$('#filmThanks'),versions=all('[data-version]'),playlist=versions.map(b=>b.dataset.version);
+const versions=all('[data-version]'),playlist=versions.map(b=>b.dataset.version);
 const names=Object.fromEntries(all('.film').map(f=>[f.dataset.slug,f.querySelector('h3').textContent]));
 const full='fragile-minor-key',route='#music/'+full,master='music/'+full+'.mp3';
 const edit={
@@ -57,7 +57,7 @@ function syncPlayer(){
  const playing=!audio.paused&&!audio.ended,clean=source===full;
  $('#mix').setAttribute('aria-pressed',String(!clean));$('#clean').setAttribute('aria-pressed',String(clean));
  play.setAttribute('aria-label',playing?'Pause music':'Play music');icon(play,playing?'pause':'play');
- $('#modeCaption').textContent=clean?'Full track · No film sound effects':names[active]+' · Film mix';
+ $('#modeCaption').textContent=clean?'Full track':names[active]+' · Film mix';
  $('.artwork img').src='art/'+active+'.webp';$('.artwork').dataset.slug=active;
  $('#openScene').href='#watch/'+active;
  versions.forEach((v,i)=>{
@@ -146,16 +146,23 @@ function deepLink(){
  song.scrollIntoView({behavior:'instant'});
 }
 window.addEventListener('hashchange',deepLink);
-film.addEventListener('playing',()=>{clipEnd.hidden=true});
-film.addEventListener('ended',()=>{
- clipEnd.hidden=false;clipEnd.querySelector('h3').focus({preventScroll:true});
-});
-clipEnd.querySelector('.replay').onclick=()=>{clipEnd.hidden=true;film.currentTime=0;film.play().catch(()=>{})};
+$('#filmThanks .replay').onclick=()=>{
+  $('#filmThanks').hidden=true;film.controls=true;film.currentTime=0;
+  film.play().catch(()=>{});
+};
 $('#toTrack').onclick=e=>{
  e.preventDefault();active=player.dataset.slug;
  const stamp=film.ended?0:film.currentTime;film.pause();
- history.replaceState(null,'',route);player.close();
- song.scrollIntoView({behavior:'instant'});change(full,toMusic(active,stamp),true);
+ history.replaceState(null,'','#music');player.close();
+ window.dispatchEvent(new Event('hashchange'));
+ change(full,toMusic(active,stamp),true);
 };
+// Keep download metadata out of the listening queue.
+const downloads=$('.downloads');
+for(const a of all('.mix-download')){
+ const title=a.parentElement.querySelector('span').textContent;
+ a.insertAdjacentText('afterbegin',title+' · M4A');
+ downloads.append(a);
+}
 syncPlayer();syncTime(0);deepLink();
 })();

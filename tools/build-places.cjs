@@ -19,7 +19,7 @@
   const split=(x,actions)=>`<div class="pl-row">${x}${actions||''}</div>`;
   const externalIcon='<svg aria-hidden="true" class="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>';
   const linkOut=(label)=>`<a data-support class="pl-action" href="${tribute}" target="_blank" rel="noopener noreferrer">${label}${externalIcon}</a>`;
-  const scripts=(p,stories=false,city=false)=>['art',...(stories?['stories']:[]),'live',...(city?['city']:[])].map(id=>`<script defer src="${p}places/${id}.js?v=${id==='live'?2:1}"></script>`).join('\n');
+  const scripts=(p,stories=false,city=false)=>['art',...(stories?['stories']:[]),'live',...(city?['city']:[])].map(id=>`<script defer src="${p}places/${id}.js?v=${id==='live'||id==='stories'?3:1}"></script>`).join('\n');
   const stage=(p,scene,bg,desc,kind='')=>{
     const [w,h]=({weight:[640,800],bench:[900,600]})[scene]||[600,600];
     return `<div class="pl-stage pl-${scene}" data-scene="${scene}" data-kind="${kind}" style="aspect-ratio:${w}/${h}">
@@ -45,21 +45,34 @@ ${p?feedback:''}
     <a class="pl-tile" href="${p}for-you/${id}/"><img loading="lazy" src="${p}places/art/${id}.jpg" width="600" height="600" alt=""><span>${text}</span></a>`).join('')}
   </div>`;
   const homeBench=`<section class="wrap pl-section" id="bench" aria-label="The bench">${bench('','h2')}</section>`;
-  const features=`<section class="wrap pl-section" id="interactive" aria-labelledby="interactive-title">
-  <h2 id="interactive-title">Interactive stories</h2>
-  <div class="pl-films">${films.map(([id,title,scene,bg,desc,tease])=>`
-    <a class="pl-tile" href="stories/${id}/">
-      <img width="600" height="600" loading="lazy" src="places/art/${id}.jpg" alt="">
-      <div><h3>${title}</h3><p>${tease}</p><span>${scene==='weight'?'Hold to help':'Choose an ending'} →</span></div>
-    </a>`).join('')}
+  const features=`<section id="interactive" aria-labelledby="interactive-title">
+  <div class="wrap trial">
+    ${stage('','weight','trench','A figure buckles under a slab of concrete.')}
+    <div class="trial-lines">
+      <div class="kicker">Your turn</div>
+      <h2 id="interactive-title">The Weight</h2>
+      <p data-prompt class="pl-lead" role="status">How long can he hold it alone?</p>
+      <div class="pl-row" data-options>
+        <button class="pl-action" data-hold>Hold to help</button>
+        <button class="pl-quiet" data-auto>Help with one tap</button>
+      </div>
+      <div class="pl-row" data-end hidden>${again}<a class="pl-quiet" href="stories/the-weight/">Open story ${externalIcon}</a></div>
+      <a class="next-story" href="stories/one-more-stop/"><span>Next story</span> One More Stop →</a>
+    </div>
   </div>
-</section>
-<section class="wrap pl-section" id="for-someone" aria-labelledby="someone-title">
-  <h2 id="someone-title">Send a card</h2>
-  <p class="pl-line">Choose an animation and send someone the link.</p>
-  ${cardList('')}
 </section>`;
-  const city=`<section class="wrap pl-section" id="city" aria-labelledby="city-title">
+  const letter=`<section id="for-someone" class="pl-grid" aria-labelledby="someone-title" hidden>
+    ${stage('','card','quay',cards[0][3],'shelter')}
+    <div>
+      <div class="kicker">Send a card</div>
+      <h3 id="someone-title">What do you want to say?</h3>
+      <div class="phrases">${cards.map(([id,text,bg,desc],i)=>`<button type="button" data-card="${id}" data-bg="${bg}" data-alt="${desc}" aria-pressed="${!i}">${text}</button>`).join('')}</div>
+      <div class="pl-row"><button class="pl-action" data-letter>Share this card</button>
+      <a class="pl-quiet" href="for-you/shelter/" data-preview>Preview ${externalIcon}</a></div>
+      <div role="status" class="pl-feedback"></div>
+    </div>
+  </section>`;
+  const city=`<section class="pl-section" id="city" aria-labelledby="city-title">
   <h2 id="city-title">A city of lights</h2>
   <p class="pl-line">Each donation lights one window. I switch it on by hand once Tribute confirms your payment.</p>
   <div class="pl-town"><svg viewBox="0 0 960 510" aria-label="The night skyline" role="group" xmlns="http://www.w3.org/2000/svg"></svg>
@@ -82,8 +95,9 @@ ${p?feedback:''}
     }else if(home.includes(anchor))home=home.replace(anchor,content+'\n'+anchor);
     else throw Error(anchor);
   }
-  block('head','  <link rel="canonical"',`<link rel="stylesheet" href="places/places.css?v=2">\n${scripts('',false,true)}`);
+  block('head','  <link rel="canonical"',`<link rel="stylesheet" href="places/places.css?v=2">\n${scripts('',true,true)}`);
   block('visit','<section class="wrap section-block" id="library"',homeBench);
+  block('letter','  <!-- begin generated wallpapers -->',letter);
   block('more','<section class="wrap section-block" id="library"',features);
   block('studio','<section class="wrap creator" id="about"',city);
   block('privacy','<p>GitHub logs IP','<p>The bench stores your visit count and last meeting time in this browser. You can clear them in your browser’s site data. They stay on this device.</p>');

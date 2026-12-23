@@ -84,12 +84,12 @@
       scarf(dx,neck,t,c)+head(dx+7,neck-48+jitter,t,.74,31*strain-17+sin(t*2)*2,0,44)+
       line(`M${dx-4} ${neck+3}L${dx-63} ${neck-32}L${dx-53} ${-reach*raise+7}h-18`,15),x,ground,mirror,1);
   }
-  function weight(t,{time=0}={}){
+  function weight(t,{time=0,pressure=0}={}){
     const p=time, zoom=ease(p,11,16.3), lift=ease(p,0,2.4),friends=ease(p,6.1,10.8);
     const land=[0,2.85,4.7,6.38];
     const hit=land.slice(1).reduce((a,d)=>a+(p>=d?Math.exp(-(p-d)*8):0),0);
     const load=land.slice(1).reduce((a,d)=>a+ease(p,d,d+.17),0);
-    const y=458-63*lift+load*21-65*friends+hit*21+shake(t,(1-friends)*2);
+    const y=429+46*pressure-34*lift+load*21-65*friends+hit*21+shake(t,(1-friends)*2);
     const floor=639;
     let world=glow(320,y,329,.25+friends*.38);
     // Each group supports a separate beam revealed as the camera moves back.
