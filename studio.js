@@ -38,7 +38,7 @@ function renderWave(){
    let value=0;for(let x=j;x<k;x++)value+=(v[x]||0)**2;
    const ht=Math.max(2,Math.sqrt(value/(k-j))*.00465*h);
    const cx=(i+.5)*step;
-   ctx.strokeStyle=cx<=w*f?'#ffc159':'#46617c';
+   ctx.strokeStyle=cx<=w*f?'#ff7265':'#636367';
    ctx.beginPath();ctx.moveTo(cx,h/2-ht);ctx.lineTo(cx,h/2+ht);ctx.stroke();
  }
  const x=Math.min(w-6,Math.max(6,f*w));
@@ -84,7 +84,7 @@ function change(id,at,autoplay){
  if(autoplay)resume();
 }
 function toMusic(id,seconds){
- const pair=edit[id].cuts.filter(([start])=>seconds>=start).at(-1);
+ const pair=edit[id].cuts.filter(([start])=>seconds>=start).pop();
  return Math.max(0,seconds+pair[1]);
 }
 function toMovie(id,seconds){

@@ -17,15 +17,16 @@
     ['one-more-stop','One More Stop','train','set-3','A late train, a passenger and a bag on the last free seat.','Your stop is next. Someone needs a seat.']
   ];
   const split=(x,actions)=>`<div class="pl-row">${x}${actions||''}</div>`;
-  const linkOut=(label)=>`<a data-support class="pl-action" href="${tribute}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
-  const scripts=(p,stories=false,city=false)=>['art',...(stories?['stories']:[]),'live',...(city?['city']:[])].map(id=>`<script defer src="${p}places/${id}.js?v=1"></script>`).join('\n');
+  const externalIcon='<svg aria-hidden="true" class="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>';
+  const linkOut=(label)=>`<a data-support class="pl-action" href="${tribute}" target="_blank" rel="noopener noreferrer">${label}${externalIcon}</a>`;
+  const scripts=(p,stories=false,city=false)=>['art',...(stories?['stories']:[]),'live',...(city?['city']:[])].map(id=>`<script defer src="${p}places/${id}.js?v=${id==='live'?2:1}"></script>`).join('\n');
   const stage=(p,scene,bg,desc,kind='')=>{
     const [w,h]=({weight:[640,800],bench:[900,600]})[scene]||[600,600];
     return `<div class="pl-stage pl-${scene}" data-scene="${scene}" data-kind="${kind}" style="aspect-ratio:${w}/${h}">
       <img src="${p}places/art/${bg}.webp" width="${w}" height="${h}" alt="" ${p?'fetchpriority="high"':'loading="lazy"'}>
       <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${desc}" xmlns="http://www.w3.org/2000/svg"><g class="pl-layer"></g></svg>
 ${scene==='bench'?'<button class="pl-hit" tabindex="-1" aria-hidden="true">Sit down</button>':''}
-      <button class="pl-motion" aria-label="Pause animation" title="Pause animation">Ⅱ</button>
+      <button class="pl-motion" aria-label="Pause animation" title="Pause animation">II</button>
     </div>`;
   };
   const again=`<button class="pl-action" data-again>Play again</button>`;
@@ -36,19 +37,16 @@ ${scene==='bench'?'<button class="pl-hit" tabindex="-1" aria-hidden="true">Sit d
     <div class="pl-notes"><div class="pl-meta" data-count>By the water</div>
       <${tag}>Stay a little longer</${tag}>
       <p class="pl-lead" role="status" data-caption>There’s room for one more.</p>
-      ${split('<button class="pl-action" data-sit>Sit with me</button>',p?share('Share bench'):'<a class="pl-quiet" href="bench/">Open the bench ↗</a>')}
+      ${split('<button class="pl-action" data-sit>Sit with me</button>',p?share('Share bench'):'<a class="pl-quiet" href="bench/">Open the bench'+externalIcon+'</a>')}
       <p class="pl-fine" data-memory>Come back in half an hour or tomorrow. This browser remembers your visits.</p>
 ${p?feedback:''}
     </div></div>`;
   const cardList=p=>`<div class="pl-cards">${cards.map(([id,text])=>`
     <a class="pl-tile" href="${p}for-you/${id}/"><img loading="lazy" src="${p}places/art/${id}.jpg" width="600" height="600" alt=""><span>${text}</span></a>`).join('')}
   </div>`;
-  const headerLinks=`<div class="wrap pl-jumps" role="navigation" aria-label="Explore Still Here">
-    <a href="#bench">The bench</a><a href="#interactive">Stories</a><a href="#for-someone">Send a card</a><a href="#city">Night city</a>
-  </div>
-  <section class="wrap pl-section" id="bench" aria-label="The bench">${bench('','h2')}</section>`;
+  const homeBench=`<section class="wrap pl-section" id="bench" aria-label="The bench">${bench('','h2')}</section>`;
   const features=`<section class="wrap pl-section" id="interactive" aria-labelledby="interactive-title">
-  <div class="pl-meta">You’re in the film</div><h2 id="interactive-title">Interactive stories</h2>
+  <h2 id="interactive-title">Interactive stories</h2>
   <div class="pl-films">${films.map(([id,title,scene,bg,desc,tease])=>`
     <a class="pl-tile" href="stories/${id}/">
       <img width="600" height="600" loading="lazy" src="places/art/${id}.jpg" alt="">
@@ -57,14 +55,13 @@ ${p?feedback:''}
   </div>
 </section>
 <section class="wrap pl-section" id="for-someone" aria-labelledby="someone-title">
-  <div class="pl-meta">Animated cards</div><h2 id="someone-title">For someone</h2>
-  <p class="pl-line">Pick the words you wish you could say. Send the link to one person.</p>
+  <h2 id="someone-title">Send a card</h2>
+  <p class="pl-line">Choose an animation and send someone the link.</p>
   ${cardList('')}
 </section>`;
   const city=`<section class="wrap pl-section" id="city" aria-labelledby="city-title">
-  <div class="pl-meta">A thank you to everyone who helps</div>
   <h2 id="city-title">A city of lights</h2>
-  <p class="pl-line">Each voluntary contribution lights one window as a symbolic thank-you. I add the lights by hand after Tribute confirms the payments.</p>
+  <p class="pl-line">Each donation lights one window. I switch it on by hand once Tribute confirms your payment.</p>
   <div class="pl-town"><svg viewBox="0 0 960 510" aria-label="The night skyline" role="group" xmlns="http://www.w3.org/2000/svg"></svg>
     <div class="pl-tally" role="status">Looking for lights…</div>
   </div>
@@ -75,6 +72,7 @@ ${p?feedback:''}
     </div>
     <div>${linkOut('Light a window')}<p class="pl-fine">Tribute · EUR · Service fees may apply</p></div>
   </div>
+  <p class="pl-fine support-note">All films and materials on this site are free to access. Support is entirely voluntary and is not required for access or any product or service.</p>
 </section>`;
   function block(name,anchor,html){
     const start=`<!-- places:${name} -->`,end=`<!-- /places:${name} -->`,content=`${start}\n${html}\n${end}`;
@@ -84,8 +82,8 @@ ${p?feedback:''}
     }else if(home.includes(anchor))home=home.replace(anchor,content+'\n'+anchor);
     else throw Error(anchor);
   }
-  block('head','  <link rel="canonical"',`<link rel="stylesheet" href="places/places.css?v=1">\n${scripts('',false,true)}`);
-  block('visit','<section class="wrap collection" id="films"',headerLinks);
+  block('head','  <link rel="canonical"',`<link rel="stylesheet" href="places/places.css?v=2">\n${scripts('',false,true)}`);
+  block('visit','<section class="wrap section-block" id="library"',homeBench);
   block('more','<section class="wrap section-block" id="library"',features);
   block('studio','<section class="wrap creator" id="about"',city);
   block('privacy','<p>GitHub logs IP','<p>The bench stores your visit count and last meeting time in this browser. You can clear them in your browser’s site data. They stay on this device.</p>');
@@ -97,17 +95,17 @@ ${p?feedback:''}
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title} · Still Here</title>
-<meta name="description" content="${description}"><meta name="theme-color" content="#060e18">
+<meta name="description" content="${description}"><meta name="theme-color" content="#0b0b0c">
 <link rel="canonical" href="${url}"><meta property="og:url" content="${url}"><meta property="og:type" content="website">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
 <meta property="og:image" content="${image}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${p}art/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${p}films/film.css?v=2"><link rel="stylesheet" href="${p}places/places.css?v=1">
+<link rel="stylesheet" href="${p}films/film.css?v=3"><link rel="stylesheet" href="${p}places/places.css?v=2">
 ${active?scripts(p,folder!=='bench'):''}
 </head>
 <body class="pl-page" style="--tint:255,193,89">
 <header><a class="brand" href="${p}"><img width="52" height="48" src="${p}art/mark.svg" alt=""> Still Here</a>
-<a class="all" href="${section==='for-someone'&&active?'../':p+'#'+section}">${section==='interactive'?'All stories':section==='for-someone'&&active?'All cards':'Home'} ↗</a></header>
+<a class="all" href="${section==='for-someone'&&active?'../':p+'#'+section}">${section==='interactive'?'All stories':section==='for-someone'&&active?'All cards':'Home'}${externalIcon}</a></header>
 <main>${content}
 ${active?'<noscript>Please enable JavaScript to play this scene.</noscript>':''}</main>
 <footer><a href="${p}#films">Films</a><a href="${p}#music">Music</a><a href="${p}#city">Night city</a></footer>
@@ -121,7 +119,7 @@ ${active?'<noscript>Please enable JavaScript to play this scene.</noscript>':''}
     const content=`<article class="pl-grid pl-letter">
     ${stage('../../','card',bg,desc,kind)}
     <div class="pl-notes"><div class="pl-meta">For you</div><h1>${text}</h1>
-    ${split('<button class="pl-action" data-share>Share this card ↗</button>',`<a class="pl-quiet" href="../${cards[(i+1)%cards.length][0]}/">Next card →</a>`)}
+    ${split('<button class="pl-action" data-share>Share this card'+externalIcon+'</button>',`<a class="pl-quiet" href="../${cards[(i+1)%cards.length][0]}/">Next card →</a>`)}
     ${feedback}<p class="pl-fine">Send a link to this animation. No account needed.</p>
     </div></article>`;
     page('for-you/'+kind,text,desc,kind,content,true);

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 796 194" fill="#faf6ed">
+  <title>Still Here</title>
+  <defs>
+    <!-- Small gaps left by the bristles, in the direction of the strokes. -->
+    <pattern id="ink" width="79" height="113" patternUnits="userSpaceOnUse">
+      <path fill="#343434" d="M7 2l-.4 38L6 10zM59 19l-2 17 2-2-2 13zM31 49l2-7-2 27zM2 85l.8-12-2 26zM74 75l-1 25 2-16zM12 61l.5 9 .5-12zM44 97l-1 14 2-7zM38 31l-1 4 2-2z"/>
+      <path fill="#949494" d="M49 11l1 20-2 19zM68 13v13l-1 5zM10 80v23l-1-8zM28 66l-2 30 1-3zM31 79l-1 2v3zM34 77l.5 16-2 3zM66 91l2-13-2 24zM18 10l-2 37 2-16z"/>
+    </pattern>
+    <filter id="edge" x="-4%" y="-8%" width="108%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".36 .12" numOctaves="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <mask id="dry" maskUnits="userSpaceOnUse" x="-30" y="-25" width="820" height="250">
+      <path fill="white" d="M-30-25h820v250h-820z"/>
+      <path fill="url(#ink)" d="M-30-25h820v250h-820z"/>
+    </mask>
+    <path id="L" d="M2 8L7 9 8 5 31 1 29 10 34 4 29 55 27 122 67 114 60 118 70 116 65 134 68 135 61 147 27 153 28 151 0 159 3 154 -2 156 0 48 3 25ZM33 24l-2 79 4-68zM17 158l39-7-32 8z"/>
+    <path id="E" d="M3 9L75 0 70 4 77 3 67 27 31 34 29 65 65 57 59 61 65 61 63 77 60 78 59 87 27 94 26 122 72 115 64 120 71 119 62 142 44 148 45 146 4 156 6 153 -4 157 -1 117 2 38 -2 37ZM3 5L54 0 8 7zM-4 44l-1 60 3-44zM35 37l27-7-24 8zM27 156l34-9-23 8z"/>
+  </defs>
+  <g transform="translate(43 24) rotate(-1.35) skewX(-11)" filter="url(#edge)">
+   <g mask="url(#dry)">
+    <path d="M83 11L81 35 78 31 75 43 70 33Q52 19 34 40C23 56 85 74 79 107 77 141 43 163 11 157L7 153 3 155 -2 121 4 126 2 120Q25 139 45 117C61 100 -5 83 3 45 9 16 53 -10 83 11ZM5 28Q16 10 42 5L19 15ZM-1 135l7 25-4-1zM75 132l9-29-3 17zM73 40l3 11 2-9z"/>
+    <path transform="translate(86 2)" d="M2 8L90 0 85 4 92 3 85 26 55 31 51 108 49 150 45 147 25 158 24 154 18 161 22 101 24 35 -2 40 1 34 -3 35ZM50 156l5-90 1 39zM2 4l51-4-43 6zM17 87l4-45 1 10z"/>
+    <path transform="translate(182 1) rotate(1)" d="M1 7L6 8 8 5 32 0 30 13 34 5 29 80 27 148 23 146 21 151 -3 159 0 143 -5 155 -2 67 1 44ZM30 139l4-75 1 25zM-4 21l-1 50 3-42z"/>
+    <use xlink:href="#L" x="226" y="0"/>
+    <use xlink:href="#L" transform="translate(300 3) rotate(-1)"/>
+    <path transform="translate(407 1)" d="M0 10L32 1 29 62 55 56 55 8 84 1 81 13 86 5 80 87 79 150 75 147 52 157 52 146 48 161 52 87 27 94 25 150 22 148 -5 160 -4 129 -1 99 -7 99 -4 70 0 69ZM-4 14l-2 46 3-22zM33 8l-1 40 3-33zM83 140l3-58v29z"/>
+    <use xlink:href="#E" x="502" y="2"/>
+    <path fill-rule="evenodd" transform="translate(587 0)" d="M0 11C40 -2 79 -5 79 34 78 62 59 80 44 88L79 143 70 140 74 147 46 159 48 156 26 108 24 149 18 149 -4 159 -2 113 1 39 -5 40ZM30 32L27 68C51 58 61 25 30 32ZM-3 13l-4 25 1-23zM51 92l21 32-19-33zM56 3Q84 7 82 43 87 5 56 3z"/>
+    <use xlink:href="#E" transform="translate(674 1) scale(.93 1)"/>
+   </g>
+  </g>
+</svg>

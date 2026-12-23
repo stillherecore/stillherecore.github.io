@@ -17,7 +17,6 @@ let secretStart=null,rest=0;
 function palette(){
  const key=box.open?box.dataset.slug:preview|| (musicPlaying?songSkin:null);
  document.documentElement.style.setProperty('--glow',(themes[key]||[255,193,89]).join(','));
- document.body.dataset.scene=key||'';
 }
 window.stillScene={envelopes:{},selectSong(s,k,playing){songSkin=s;source=k;musicPlaying=playing;palette()}};
 box.addEventListener('scenechange',()=>{preview=null;requestAnimationFrame(palette)});

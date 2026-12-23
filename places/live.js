@@ -1,7 +1,7 @@
 'use strict';
 (function(){
   const $=s=>document.querySelector(s), A=globalThis.StillArt;
-  const stage=$('[data-scene]'), pause=$('.pl-motion'), mode=stage.dataset.scene;
+  const stage=$('.pl-stage[data-scene]'), pause=$('.pl-motion'), mode=stage.dataset.scene;
   const opt={kind:stage.dataset.kind,time:0,after:0,choice:''};
   stage.querySelector('svg').insertAdjacentHTML('afterbegin',A.defs);
   const layer=$('.pl-layer'), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -23,7 +23,7 @@
   function motion(stop){
     stopped=stop;last=0;
     const label=stopped?'Play animation':'Pause animation';
-    pause.setAttribute('aria-label',label);pause.title=label;pause.textContent=stopped?'▶':'Ⅱ';
+    pause.setAttribute('aria-label',label);pause.title=label;pause.textContent=stopped?'▶':'II';
     run();
   }
   pause.onclick=()=>motion(!stopped);

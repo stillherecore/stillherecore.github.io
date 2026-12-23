@@ -11,7 +11,7 @@
   const slugs = {characters:'meet', art:'art'};
   let shelf, current, lastFocus, noticeTimer, startTouch, musicWasPlaying;
   const walls = $('#wallpapers');
-  const hasShelf = key => key === 'wallpapers' || Object.hasOwn(shelves,key);
+  const hasShelf = key => key === 'wallpapers' || Object.prototype.hasOwnProperty.call(shelves,key);
   const href = (kind, item) => '#' + slugs[kind] + '/' + item.id;
   function element(tag, classes, text) {
     const node = document.createElement(tag);

@@ -74,7 +74,7 @@ export function buildWalls({films, home, root, support, external, icon}) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#060e18">
+  <meta name="theme-color" content="#0b0b0c">
   <meta name="referrer" content="no-referrer">
   <title>Phone Wallpapers — Still Here</title>
   <meta name="description" content="${desc}">
@@ -88,8 +88,8 @@ export function buildWalls({films, home, root, support, external, icon}) {
   <meta property="og:image:alt" content="Five Still Here phone wallpapers">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="../fonts/BebasNeue_400Regular.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="../films/film.css?v=2">
-  <link rel="stylesheet" href="walls.css?v=1">
+  <link rel="stylesheet" href="../films/film.css?v=3">
+  <link rel="stylesheet" href="walls.css?v=2">
   <script defer src="walls.js?v=1"></script>
 </head>
 <body class="walls-page" style="--tint:255,193,89">

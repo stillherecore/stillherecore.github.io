@@ -54,8 +54,10 @@ function refreshAudio(){
     });
   }
   $('#audio').setAttribute('aria-pressed',String(ambience));
-  $('#audioLabel').textContent=ambience?'Sound on':'Sound off';
+  $('#audio use').setAttribute('href',ambience?'#volume':'#mute');
+  $('#audio').title=ambience?'Mute rain':'Listen to rain';
 }
+refreshAudio();
 $('#audio').onclick=()=>{ambience=!ambience;if(ambience)$('#track').pause();refreshAudio()};
 $('#track').addEventListener('play',()=>{ambience=false;refreshAudio()});
 document.addEventListener('visibilitychange',()=>{
@@ -141,37 +143,105 @@ function fromLocation(){
 window.addEventListener('hashchange',fromLocation);
 fromLocation();
 
-// Autoplay only a silent inline background. The poster also covers a failed or deferred load.
-const shot=$('#shelter'),motion=$('#motion'),preference=matchMedia('(prefers-reduced-motion: reduce)');
-let paused=preference.matches,shown=true;
-shot.defaultMuted=shot.muted=true;
-function updateMotion(){
-  const moving=!shot.paused&&!shot.ended;
-  const label=moving?'Pause animation':'Play animation';
-  motion.setAttribute('aria-label',label);
-  motion.title=label;
-  motion.querySelector('use').setAttribute('href',moving?'#pause':'#play');
+// When the menu is closed, let ordinary links and Escape keep their native behavior.
+const menu = $('.menu');
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target) || event.target.closest('a')) menu.open=false;
+});
+document.addEventListener('focusin', event => {
+  if (!menu.contains(event.target)) menu.open=false;
+});
+menu.addEventListener('keydown', event => {
+  if (event.key==='Escape' && menu.open) {
+    menu.open=false;
+    menu.querySelector('summary').focus();
+  }
+});
+
+// Move by the real poster spacing so the next tap still works after a swipe.
+const shelf = $('.shelf'), controls = $('.shelf-controls');
+const [previous, next] = controls.querySelectorAll('button');
+function updateShelf(){
+  const limit=shelf.scrollWidth-shelf.clientWidth;
+  controls.hidden=limit<=1;
+  previous.disabled=shelf.scrollLeft<=1;
+  next.disabled=shelf.scrollLeft>=limit-1;
+}
+function stepShelf(direction){
+  if(films.length<2)return;
+  const step=films[1].getBoundingClientRect().left-films[0].getBoundingClientRect().left;
+  shelf.scrollBy({left:step*direction,behavior:preference.matches?'auto':'smooth'});
+}
+previous.onclick=()=>stepShelf(-1);
+next.onclick=()=>stepShelf(1);
+shelf.addEventListener('scroll',updateShelf,{passive:true});
+new ResizeObserver(updateShelf).observe(shelf);
+updateShelf();
+
+// The red moon is a still with light rain. Only request the umbrella loop on demand.
+const shot=$('#shelter'), rain=$('#rain'), panorama=$('.scene picture');
+const motion=$('#motion'), swap=$('#swap'), preference=matchMedia('(prefers-reduced-motion: reduce)');
+let paused=preference.matches,shown=false,umbrella=false;
+let request=0,last=0;
+$('.media-tools').hidden=false;
+const ctx=rain.getContext('2d');
+const streaks=Array.from({length:92},()=>[Math.random(),Math.random(),Math.random()]);
+function rainfall(now){
+  request=requestAnimationFrame(rainfall);
+  if(now-last<40)return;
+  const seconds=Math.min((now-last)/1000,.08);
+  last=now;
+  const w=rain.width,h=rain.height;
+  ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle='#e2dce0';
+  for(const drop of streaks){
+    const depth=drop[2],speed=seconds*(.62+depth*.7);
+    drop[1]=(drop[1]+speed)%1;
+    const x=drop[0]*(w+.32*h)-drop[1]*.32*h,y=drop[1]*h;
+    const length=h*(.016+depth*.039);
+    ctx.globalAlpha=.05+depth*.12;
+    ctx.lineWidth=.5+depth*.65;
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-length*.32,y+length);ctx.stroke();
+  }
+}
+new ResizeObserver(([entry])=>{
+  const {width,height}=entry.contentRect;
+  if(!width)return;
+  rain.width=Math.min(1600,Math.round(width));
+  rain.height=Math.round(height*rain.width/width);
+}).observe($('.scene'));
+function label(button,text){
+  button.title=text;
+  button.setAttribute('aria-label',text);
 }
 function syncMotion(){
-  if(paused||!shown||document.hidden||player.open||reader.open) shot.pause();
-  else if(shot.paused) shot.play().catch(e=>{
-    if(e.name!=='AbortError')updateMotion();
+  const run=!paused && shown && !document.hidden && !player.open && !reader.open && !$('#privacy').open;
+  cancelAnimationFrame(request);
+  if(run && !umbrella)request=requestAnimationFrame(rainfall);
+  if(!run || !umbrella)shot.pause();
+  else if(shot.paused)shot.play().catch(error=>{
+    if(error.name==='AbortError'||!umbrella)return;
+    paused=true;
+    syncMotion();
   });
-  updateMotion();
+  label(motion,paused?'Play animation':'Pause animation');
+  motion.querySelector('use').setAttribute('href',paused?'#play':'#pause');
 }
-shot.addEventListener('play',updateMotion);
-shot.addEventListener('pause',updateMotion);
-shot.addEventListener('error',()=>{motion.hidden=true});
-motion.addEventListener('click',()=>{
-  paused=!shot.paused;
+swap.onclick=()=>{
+  umbrella=!umbrella;
+  panorama.hidden=rain.hidden=umbrella;
+  shot.hidden=!umbrella;
+  if(umbrella && !shot.hasAttribute('poster'))shot.poster='art/shelter.webp';
+  label(swap,umbrella?'Show red moon scene':'Show umbrella scene');
   syncMotion();
-});
+};
+motion.onclick=()=>{paused=!paused;syncMotion()};
 preference.addEventListener('change',()=>{paused=preference.matches;syncMotion()});
 document.addEventListener('visibilitychange',syncMotion);
 window.addEventListener('pageshow',syncMotion);
-new IntersectionObserver(es=>{shown=es[0].isIntersecting;syncMotion()}).observe(shot);
-const modalObserver = new MutationObserver(()=>{syncMotion();refreshAudio()});
-for(const modal of [player, reader]) modalObserver.observe(modal,{attributes:true,attributeFilter:['open']});
+new IntersectionObserver(([entry])=>{shown=entry.isIntersecting;syncMotion()}).observe($('.scene'));
+const modalObserver=new MutationObserver(()=>{syncMotion();refreshAudio()});
+for(const modal of $$('dialog'))modalObserver.observe(modal,{attributes:true,attributeFilter:['open']});
 syncMotion();
 
 // Draw an original animation study from articulated running poses.
