@@ -416,3 +416,8 @@ footer .footer-row{align-items:flex-start}
 .trial .weight-end .pl-quiet{margin:0}
 .trial .weight-end .next-story{margin:0}
 .hero.umbrella #visit{display:none}
+
+.film-sequel{display:flex;align-items:center;width:fit-content;min-height:44px;font-weight:700;color:var(--accent)}
+.film-sequel:hover{color:white}
+.film-sequel .i{width:15px;margin-right:6px}
+.film-sequel span{font:.78rem Mono,monospace;color:var(--ash);margin-left:10px}

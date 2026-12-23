@@ -3,8 +3,9 @@
   const $ = s => document.querySelector(s);
   const video = $('video'), audio = $('audio'), play = $('#play');
   const theatre = $('.theatre');
-  StillAfter(video,$('.feature'),'../../').select(theatre.dataset.film);
-  const stop = () => { video.pause(); audio.pause(); };
+  const ending=StillAfter(video,$('.feature'),'../../',playSequel);
+  ending.select(theatre.dataset.film);
+  const stop = () => { video.pause(); audio?.pause(); };
   const exposeControls = () => {
     play.hidden = true;
     video.controls = true;
@@ -14,8 +15,8 @@
     $('#open-video').hidden = false;
   };
   video.addEventListener('error', mediaError);
-  video.addEventListener('play', () => { audio.pause(); exposeControls(); });
-  audio.addEventListener('play', () => video.pause());
+  video.addEventListener('play', () => { audio?.pause(); exposeControls(); });
+  audio?.addEventListener('play', () => video.pause());
   window.addEventListener('pagehide', stop);
   document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); });
   for (const link of document.querySelectorAll('[data-support]')) link.addEventListener('click', stop);
@@ -32,7 +33,41 @@
     };
   }
 
-  const url = $('link[rel="canonical"]').href;
+  let url = $('link[rel="canonical"]').href;
+  const partTwo = $('.part-two');
+  function playSequel(){
+    stop();
+    ending.reset();
+    ending.select('rage-part-ii');
+    theatre.dataset.film='rage-part-ii';
+    url=partTwo.href;
+    history.replaceState(null,'',url);
+    $('link[rel="canonical"]').href=url;
+    document.title='RAGE · Part II — Still Here';
+    $('#title').innerHTML='RAGE · <span>Part II</span>';
+    $('.opening .label').textContent='Short film / 1:25';
+    $('#intro').textContent=partTwo.dataset.intro;
+    // Keep the first film's soundtrack, artwork and downloads on its own page.
+    for(const node of document.querySelectorAll('.wall-set,.portrait,.extras,.next'))node.hidden=true;
+    const back=document.createElement('a');
+    back.href='../always-so-calm/';back.textContent='Watch Part I';
+    $('.feature nav').replaceChildren(back);
+    $('#notice').textContent='';
+    $('#open-video').hidden=true;
+    $('#open-video').href='../rage-part-ii.mp4';
+    video.poster='../rage-part-ii.webp';
+    video.src='../rage-part-ii.mp4';
+    video.querySelector('a').href=video.src;
+    exposeControls();
+    video.focus({preventScroll:true});
+    video.play().catch(()=>{if(video.error)mediaError()});
+    theatre.scrollIntoView({block:'nearest'});
+  }
+  if(partTwo)for(const link of [partTwo,$('.next')])link.onclick=event=>{
+    if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    playSequel();
+  };
   const notice = $('#notice');
   let timer;
   async function copy() {

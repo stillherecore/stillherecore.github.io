@@ -3,8 +3,8 @@
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const player = $('#player'), video = $('#player video'), reader = $('#reader');
-const films = $$('.film');
-const titles = films.map(f => f.querySelector('h3').textContent);
+const films = $$('.film, .film-sequel');
+const titles = films.map(f => f.dataset.title || f.querySelector('h3').textContent);
 const initialTitle = document.title;
 let index = -1;
 let origin = location.hash.startsWith('#watch/') ? '#films' : location.hash;
@@ -67,7 +67,7 @@ document.addEventListener('visibilitychange',()=>{
   refreshAudio();
 });
 
-const ending=StillAfter(video,player,'./');
+const ending=StillAfter(video,player,'./',()=>goFilm(films.indexOf($('.film-sequel'))));
 // A section link replaces the current screening. Closing the dialog must not
 // undo that navigation or leave a stale video on the browser's Back stack.
 for(const a of [$('.city-link'),$('#filmThanks')])a.addEventListener('click',event=>{
@@ -98,6 +98,7 @@ function openFilm(n,auto){
   $('#filmExplore').href='films/'+slug+'/';
   document.title=titles[n]+' — Still Here';
   $('#summary').textContent=summary;
+  $('#next').firstChild.textContent=slug==='always-so-calm'?'Part II ':'Next film ';
   $('#next').setAttribute('aria-label','Next film, '+titles[(n+1)%films.length]);
   $('#playbackError').hidden=true;
   $('#direct').href=path;

@@ -42,9 +42,19 @@ const films = [...home.matchAll(/<a class="film" (.*?)<\/a>/gs)].map(([,card]) =
 assert.equal(films.length, Object.keys(palettes).length);
 const external = 'target="_blank" rel="noopener noreferrer"';
 const wallSection = buildWalls({films, home, root, support, external, icon});
+// The two parts share one shelf card. Only the original has a bonus collection.
+const sequelLink=home.match(/<a class="film-sequel" [^>]+>/)[0];
+const sequel={
+  id:'rage-part-ii', title:sequelLink.match(/data-title="([^"]+)"/)[1], duration:'1:25',
+  summary:sequelLink.match(/data-summary="([^"]+)"/)[1],
+  poster:{src:'films/rage-part-ii.webp',alt:'The Quiet One poses with his boss for a team photo.'}
+};
+for(const extension of ['webp','mp4'])assert(existsSync('films/'+sequel.id+'.'+extension));
+films.push(sequel);
 function page(film, i) {
   const {id,title,summary,duration,hero,poster,mix} = film;
-  const [accent,tint] = palettes[id];
+  const first=id==='always-so-calm', second=film===sequel;
+  const [accent,tint] = second?['Part II','255,120,115']:palettes[id];
   const next = films[(i+1)%films.length];
   const url = root+'films/'+id+'/';
   const audioType = mix ? 'Film mix' : 'Film audio';
@@ -66,9 +76,9 @@ function page(film, i) {
   <meta property="og:title" content="${htmlTitle}">
   <meta property="og:description" content="${summary}">
   <meta property="og:image" content="${root}${poster.src}">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1086">
-  <meta property="og:image:height" content="1448">
+  <meta property="og:image:type" content="${second?'image/webp':'image/jpeg'}">
+  <meta property="og:image:width" content="${second?720:1086}">
+  <meta property="og:image:height" content="${second?1280:1448}">
   <meta property="og:image:alt" content="${esc(poster.alt)}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="../../fonts/BebasNeue_400Regular.woff" as="font" type="font/woff" crossorigin>
@@ -76,8 +86,8 @@ function page(film, i) {
   <link rel="stylesheet" href="../../wallpapers/walls.css?v=2">
   <script defer src="../../wallpapers/walls.js?v=1"></script>
   <link rel="stylesheet" href="../after.css?v=1">
-  <script defer src="../after.js?v=1"></script>
-  <script defer src="../film.js?v=2"></script>
+  <script defer src="../after.js?v=2"></script>
+  <script defer src="../film.js?v=3"></script>
 </head>
 <body style="--tint:${tint}">
   <header>
@@ -113,9 +123,9 @@ function page(film, i) {
         <span id="notice" role="status"></span>
       </div>
       <nav aria-label="Explore this film">
-        <a href="#wallpaper">Wallpaper</a><a href="#character">Character</a><a href="#sound">Sound</a><a href="#poster">Poster</a>
+        ${second?'<a href="../always-so-calm/">Watch Part I</a>':`${first?`<a class="part-two" href="../rage-part-ii/" data-intro="${sequel.summary}">Watch Part II</a>`:''}<a href="#wallpaper">Wallpaper</a><a href="#character">Character</a><a href="#sound">Sound</a><a href="#poster">Poster</a>`}
       </nav>
-    </section>${wallSection(film)}
+    </section>${second?'':`${wallSection(film)}
     <section class="portrait" id="character" aria-labelledby="name">
       <a href="../../#meet/${hero.id}" class="picture" aria-label="View portrait of ${esc(hero.title)}">
         <img src="../../${hero.src}" loading="lazy" alt="${esc(hero.alt)}">
@@ -150,7 +160,7 @@ function page(film, i) {
           <a href="../../${poster.src}" download="Still Here - ${id} - Poster.jpg" class="action">${icon('downloadIcon')} Save JPG</a>
         </div>
       </section>
-    </div>
+    </div>`}
     <aside>
       <div><h2>Support Still Here</h2><p>Your support helps me make the next film.</p></div>
       <div class="support">
