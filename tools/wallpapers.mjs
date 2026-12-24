@@ -91,6 +91,8 @@ export function buildWalls({films, home, root, support, external, icon}) {
   <link rel="stylesheet" href="../films/film.css?v=3">
   <link rel="stylesheet" href="walls.css?v=2">
   <script defer src="walls.js?v=1"></script>
+  <link rel="stylesheet" href="/analytics.css?v=1">
+  <script defer src="/analytics.js?v=1"></script>
 </head>
 <body class="walls-page" style="--tint:255,193,89">
   <header>
@@ -106,6 +108,7 @@ export function buildWalls({films, home, root, support, external, icon}) {
     <a href="../#music">Music</a>
     <a href="https://www.youtube.com/@stillherecore" ${external}>YouTube</a>
     <a href="https://www.instagram.com/stillhere.again/" ${external}>Instagram</a>
+    <a class="sh-privacy-link" href="/privacy/">Privacy</a>
   </footer>
 </body>
 </html>

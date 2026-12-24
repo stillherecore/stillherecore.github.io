@@ -88,6 +88,8 @@ function page(film, i) {
   <link rel="stylesheet" href="../after.css?v=1">
   <script defer src="../after.js?v=2"></script>
   <script defer src="../film.js?v=3"></script>
+  <link rel="stylesheet" href="/analytics.css?v=1">
+  <script defer src="/analytics.js?v=1"></script>
 </head>
 <body style="--tint:${tint}">
   <header>
@@ -178,6 +180,7 @@ function page(film, i) {
     <a href="../../#films">All films</a>
     <a href="https://www.youtube.com/@stillherecore" ${external}>YouTube</a>
     <a href="https://www.instagram.com/stillhere.again/" ${external}>Instagram</a>
+    <a class="sh-privacy-link" href="/privacy/">Privacy</a>
   </footer>
 </body>
 </html>
