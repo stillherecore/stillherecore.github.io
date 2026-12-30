@@ -149,23 +149,26 @@ main h2,main .pl-section h2,footer h2{font:700 clamp(1.8rem,2.5vw,2.7rem)/1.15 D
 .film:hover .start,.film:focus-visible .start{color:var(--base);background:var(--paper)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.film:hover img{transform:scale(1.025)}}
 @media(max-width:920px){
-  .shelf{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:30%;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--gutter));padding:4px var(--gutter) 8px;scroll-padding-left:var(--gutter)}
-  .shelf::-webkit-scrollbar{display:none}
-  .film-card{scroll-snap-align:start}
-  .shelf-controls{display:flex}
-  .shelf-controls button{width:42px;height:42px}
-  .shelf-controls button:disabled{opacity:.34;cursor:default}
-  .shelf-controls button:first-child{margin-right:9px}
-  .shelf-controls button:first-child .i{transform:rotate(180deg)}
-  .channel{display:none}
+  .shelf{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}
 }
 @media(max-width:760px){
   main h2,main .pl-section h2,footer h2{font-size:clamp(1.55rem,6.5vw,2.15rem)}
   .collection{padding-top:11px;padding-bottom:26px}
-  .section-title{margin-bottom:10px}
-  .shelf{grid-auto-columns:41%}
+  .section-title{margin-bottom:10px;flex-wrap:wrap;gap:4px 16px}
+  .channel{font-size:.875rem;white-space:nowrap}
+  .shelf{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
+  .film h3{margin-right:40px}
+  .film-more{width:44px;margin-right:-5px}
 }
-@media(max-width:530px){.shelf{grid-auto-columns:47%}}
+@media(max-width:530px){
+  .section-title{align-items:flex-start;flex-direction:column;gap:0}
+}
+.public-releases{margin-top:24px}
+.public-releases h3{font-size:1.04rem;margin-bottom:8px}
+.public-releases ul{list-style:none;padding:0;margin:0}
+.public-releases a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;border-bottom:1px solid var(--line);font-size:.95rem}
+.public-releases a:hover{color:var(--accent)}
+.public-releases a small{white-space:nowrap;color:var(--ash)}
 
 /* Keep the colour in the illustrations. The surrounding controls use ink and paper. */
 :root{--honey:var(--paper);--mist:var(--ash)}
